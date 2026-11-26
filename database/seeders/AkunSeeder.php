@@ -42,7 +42,7 @@ class AkunSeeder extends Seeder
 
         return [
             [
-                'email' => 'admin@smartcity.ac.id',
+                'email' => 'smartcity1945@gmail.com',
                 'fullname' => 'Administrator SmartCity',
                 'nip' => '000000000',
                 'role' => 'admin',

@@ -39,7 +39,7 @@
         <div class="form-text">Format JPG, PNG, WEBP, GIF, atau BMP, maksimal 4 MB.</div>
         @if ($news->thumbnail_path)
             <div class="mt-2">
-                <img class="adm-preview" src="{{ asset('storage/' . $news->thumbnail_path) }}" alt="{{ $news->judul }}">
+                <img class="adm-preview" src="{{ \App\Support\DatasetFile::url($news->thumbnail_path) }}" alt="{{ $news->judul }}">
                 <div class="small text-muted mt-1">Thumbnail saat ini. Unggah file baru untuk mengganti.</div>
             </div>
         @endif

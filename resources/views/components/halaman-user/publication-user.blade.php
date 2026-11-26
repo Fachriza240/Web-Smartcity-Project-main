@@ -403,7 +403,7 @@
             <article class="pub-article" data-aos="fade-up">
                 <div class="pub-article__img-wrap">
                     @if($publication->thumbnail_path)
-                        <img src="{{ asset('storage/' . $publication->thumbnail_path) }}"
+                        <img src="{{ \App\Support\DatasetFile::url($publication->thumbnail_path) }}"
                              alt="{{ $publication->judul }}">
                     @else
                         <div class="pub-article__img-placeholder">

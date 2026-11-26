@@ -63,7 +63,7 @@
                                     <tr>
                                         <td>
                                             @if($publication->thumbnail_path)
-                                                <img class="adm-thumb" src="{{ asset('storage/' . $publication->thumbnail_path) }}" alt="{{ $publication->judul }}">
+                                                <img class="adm-thumb" src="{{ \App\Support\DatasetFile::url($publication->thumbnail_path) }}" alt="{{ $publication->judul }}">
                                             @else
                                                 <div class="adm-thumb is-empty">
                                                     <i class="bi bi-journal-text text-secondary"></i>

@@ -1169,7 +1169,7 @@
                             <div class="card-image">
                                 @if($prog->thumbnail_path)
                                     <img
-                                        src="{{ asset('storage/'.$prog->thumbnail_path) }}"
+                                        src="{{ \App\Support\DatasetFile::url($prog->thumbnail_path) }}"
                                         alt="{{ $prog->judul }}"
                                         loading="lazy"
                                     >
@@ -1239,9 +1239,9 @@
                                 $imgSrc = null;
 
                                 if (!empty($proj->gallery_paths) && count($proj->gallery_paths) > 0) {
-                                    $imgSrc = asset('storage/' . $proj->gallery_paths[0]);
+                                    $imgSrc = \App\Support\DatasetFile::url($proj->gallery_paths[0]);
                                 } elseif ($proj->thumbnail_path) {
-                                    $imgSrc = asset('storage/' . $proj->thumbnail_path);
+                                    $imgSrc = \App\Support\DatasetFile::url($proj->thumbnail_path);
                                 }
                             @endphp
 

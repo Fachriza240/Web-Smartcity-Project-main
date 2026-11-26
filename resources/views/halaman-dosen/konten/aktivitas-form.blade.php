@@ -32,7 +32,7 @@
             <i class="bi bi-info-circle-fill" aria-hidden="true"></i>
             <span>
                 Aktivitas dipakai dalam penilaian potensi dosen (DSS). Isi data sesuai kenyataan karena Admin dapat memeriksa dan mengubahnya.
-                Hanya aktivitas tahun {{ $tahunMulai }} sampai {{ date('Y') }} yang dihitung.
+                Aktivitas bertahun {{ $tahunMulai }} sampai {{ date('Y') }} dihitung. Jika tahun belum diisi, data tetap dinilai sesuai informasi yang tersedia.
             </span>
         </div>
 
@@ -46,15 +46,17 @@
         <form action="{{ $isCreate ? route('dosen.aktivitas.store') : route('dosen.aktivitas.update', $aktivitas) }}"
             method="POST" novalidate data-validate data-aktivitas-form>
             @csrf
+<x-dataset-source :record="$aktivitas" />
+<div class="alert alert-info" role="note">Hanya judul yang wajib diisi. Usahakan semua data dilengkapi, terutama dosen terkait, kategori atau jenis, tahun atau tanggal, skala, peran, serta SDG dan pilar Smart City untuk mendukung penilaian potensi dosen. Data dapat dilengkapi kembali melalui Edit.</div>
             @unless ($isCreate)
                 @method('PUT')
             @endunless
 
             <div class="row g-3">
                 <div class="col-md-6" data-field>
-                    <label for="jenis" class="form-label">Jenis Aktivitas <span class="text-danger">*</span></label>
+                    <label for="jenis" class="form-label">Jenis Aktivitas </label>
                     <select id="jenis" name="jenis" class="form-select @error('jenis') is-invalid @enderror"
-                        data-label="Jenis aktivitas" data-rules="required">
+                        data-label="Jenis aktivitas" data-rules="">
                         <option value="">Pilih jenis</option>
                         @foreach (AktivitasDosen::jenisList() as $key => $label)
                             <option value="{{ $key }}" @selected(old('jenis', $aktivitas->jenis) === $key)>{{ $label }}</option>
@@ -64,25 +66,25 @@
                 </div>
 
                 <div class="col-md-6" data-field>
-                    <label for="tahun" class="form-label">Tahun <span class="text-danger">*</span></label>
+                    <label for="tahun" class="form-label">Tahun </label>
                     <input type="number" id="tahun" name="tahun" class="form-control @error('tahun') is-invalid @enderror"
                         value="{{ old('tahun', $aktivitas->tahun) }}" min="2000" max="{{ date('Y') }}"
-                        data-label="Tahun" data-rules="required|range:2000,{{ date('Y') }}">
+                        data-label="Tahun" data-rules="range:2000,{{ date('Y') }}">
                     <div class="field-error" data-error-for="tahun">@error('tahun'){{ $message }}@enderror</div>
                 </div>
 
                 <div class="col-12" data-field>
-                    <label for="judul" class="form-label">Judul atau Nama Kegiatan <span class="text-danger">*</span></label>
-                    <input type="text" id="judul" name="judul" class="form-control @error('judul') is-invalid @enderror"
+                    <label for="judul" class="form-label">Judul atau Nama Kegiatan  <span class="text-danger">*</span></label>
+                    <input type="text" id="judul" name="judul" required class="form-control @error('judul') is-invalid @enderror"
                         value="{{ old('judul', $aktivitas->judul) }}" placeholder="Contoh: Sistem Pemantauan Kualitas Udara Berbasis IoT"
                         data-label="Judul" data-rules="required|min:5|max:255|safe">
                     <div class="field-error" data-error-for="judul">@error('judul'){{ $message }}@enderror</div>
                 </div>
 
                 <div class="col-md-6" data-field data-show-for="penelitian,abdimas" hidden>
-                    <label for="skala" class="form-label">Skala <span class="text-danger">*</span></label>
+                    <label for="skala" class="form-label">Skala </label>
                     <select id="skala" name="skala" class="form-select @error('skala') is-invalid @enderror"
-                        data-label="Skala" data-rules="required">
+                        data-label="Skala" data-rules="">
                         <option value="">Pilih skala</option>
                         @foreach (AktivitasDosen::skalaList() as $key => $label)
                             <option value="{{ $key }}" @selected(old('skala', $aktivitas->skala) === $key)>{{ $label }}</option>
@@ -92,9 +94,9 @@
                 </div>
 
                 <div class="col-md-6" data-field data-show-for="penelitian,abdimas,produk" hidden>
-                    <label for="peran" class="form-label">Peran Anda <span class="text-danger">*</span></label>
+                    <label for="peran" class="form-label">Peran Anda </label>
                     <select id="peran" name="peran" class="form-select @error('peran') is-invalid @enderror"
-                        data-label="Peran" data-rules="required">
+                        data-label="Peran" data-rules="">
                         <option value="">Pilih peran</option>
                         @foreach (AktivitasDosen::peranList() as $key => $label)
                             <option value="{{ $key }}" @selected(old('peran', $aktivitas->peran) === $key)>{{ $label }}</option>
@@ -104,9 +106,9 @@
                 </div>
 
                 <div class="col-md-6" data-field data-show-for="produk,kolaborasi,kepemimpinan" hidden>
-                    <label for="sub_jenis" class="form-label"><span data-sub-label>Pilihan</span> <span class="text-danger">*</span></label>
+                    <label for="sub_jenis" class="form-label"><span data-sub-label>Pilihan</span> </label>
                     <select id="sub_jenis" name="sub_jenis" class="form-select @error('sub_jenis') is-invalid @enderror"
-                        data-label="Pilihan jenis" data-rules="required">
+                        data-label="Pilihan jenis" data-rules="">
                         <option value="">Pilih</option>
                     </select>
                     <div class="field-error" data-error-for="sub_jenis">@error('sub_jenis'){{ $message }}@enderror</div>
@@ -116,7 +118,7 @@
                     <label for="mitra" class="form-label">Mitra atau Sumber Dana <span class="text-danger" data-mitra-mark hidden>*</span></label>
                     <input type="text" id="mitra" name="mitra" class="form-control @error('mitra') is-invalid @enderror"
                         value="{{ old('mitra', $aktivitas->mitra) }}" placeholder="Contoh: Dinas Perhubungan Kota Bandung"
-                        data-label="Mitra" data-rules="min:2|max:150|safe">
+                        data-label="Mitra" data-rules="min:2|max:2000|safe">
                     <div class="field-error" data-error-for="mitra">@error('mitra'){{ $message }}@enderror</div>
                 </div>
 

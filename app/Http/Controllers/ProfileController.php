@@ -47,6 +47,7 @@ class ProfileController extends Controller
 
         try {
             $data = $request->validate([
+                ...\App\Support\DosenProfile::rules(),
                 'fullname' => ['required', 'string', 'min:3', 'max:100', new PersonName],
                 'email' => ['required', 'string', 'email:rfc', 'min:6', 'max:254', Rule::unique('users', 'email')->ignore($user->id)],
                 'nip' => ['nullable', 'regex:/^[0-9]+$/', 'digits_between:4,30', Rule::unique('users', 'nip')->ignore($user->id)],

@@ -1,7 +1,7 @@
 @props(['record'])
 
 <input type="hidden" name="dss_classification_form" value="1">
-<p class="form-text">Pilih minimal satu SDG atau satu pilar Smart City.</p>
+<p class="form-text">Lengkapi SDG dan pilar Smart City sesuai karya atau kegiatan. Keduanya dapat diisi kemudian.</p>
 <div class="row g-3 mb-3">
     @foreach (['sdgs' => ['Tujuan Pembangunan Berkelanjutan (SDG)', config('sdg')], 'smart_city_pillars' => ['Pilar Smart City', \App\Models\AktivitasDosen::bidangSmartCityList()]] as $field => [$label, $options])
         @php

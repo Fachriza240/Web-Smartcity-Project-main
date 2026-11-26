@@ -55,7 +55,7 @@ class SeederLengkapTest extends TestCase
         $this->assertSame(14, User::count());
         $this->assertSame(5, User::where('registration_status', User::STATUS_PENDING)->count());
         $this->assertSame(2, User::where('registration_status', User::STATUS_REJECTED)->whereNotNull('rejection_reason')->count());
-        $this->assertSame('admin', $this->akun('admin@smartcity.ac.id')->role);
+        $this->assertSame('admin', $this->akun('smartcity1945@gmail.com')->role);
         $this->assertSame('content_creator', $this->akun('creator@smartcity.ac.id')->role);
 
         foreach (User::all() as $user) {
@@ -210,7 +210,7 @@ class SeederLengkapTest extends TestCase
         }
 
         foreach ([
-            'admin@smartcity.ac.id' => '/beranda-admin',
+            'smartcity1945@gmail.com' => '/beranda-admin',
             'creator@smartcity.ac.id' => '/beranda-creator',
             'creator.pending@smartcity.ac.id' => '/creator/status',
         ] as $email => $tujuan) {
@@ -270,7 +270,7 @@ class SeederLengkapTest extends TestCase
         $this->actingAs($this->akun('creator@smartcity.ac.id'))->get('/beranda-creator')->assertOk()
             ->assertDontSee('Belum terdapat data.');
 
-        $admin = $this->akun('admin@smartcity.ac.id');
+        $admin = $this->akun('smartcity1945@gmail.com');
         $this->actingAs($admin)->get('/beranda-admin')->assertOk()->assertSee('Registrasi Menunggu');
         $this->actingAs($admin)->get('/admin/validasi-registrasi?status=pending')->assertOk()
             ->assertSee('dosen.pending3@smartcity.ac.id')->assertSee('creator.pending2@smartcity.ac.id');
@@ -282,7 +282,7 @@ class SeederLengkapTest extends TestCase
     {
         $this->seed();
 
-        $this->actingAs($this->akun('admin@smartcity.ac.id'));
+        $this->actingAs($this->akun('smartcity1945@gmail.com'));
 
         foreach (Program::all() as $item) {
             $this->put("/admin/programs/{$item->id}", $item->only(['judul', 'deskripsi', 'urutan', 'status']))->assertSessionHasNoErrors()->assertSessionHas('success');

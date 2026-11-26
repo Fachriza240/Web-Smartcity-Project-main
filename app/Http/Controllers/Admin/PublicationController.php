@@ -137,28 +137,31 @@ class PublicationController extends Controller
         DssClassification::prepare($request);
         $data = $request->validate([
             ...DssClassification::rules(),
-            'submission_type' => ['required', 'in:member,non_member'],
+            'submission_type' => ['nullable', 'in:member,non_member'],
             'user_id' => [
                 'nullable',
-                'required_if:submission_type,member',
+
                 Rule::exists('users', 'id')->where('role', 'dosen'),
             ],
             'recommended_by' => ['nullable', 'string', 'min:3', 'max:100', new PersonName],
             'judul' => ['required', 'string', 'min:5', 'max:200', new SafeText],
-            'penulis' => ['required', 'string', 'min:3', 'max:255', new PersonName],
-            'tahun' => ['required', 'integer', 'min:1900', 'max:' . (date('Y') + 1)],
-            'abstrak' => ['required', 'string', 'min:20', 'max:5000', new SafeText],
-            'kategori' => ['required', Rule::in(Publication::categories())],
+            'penulis' => ['nullable', 'string', 'min:3', 'max:255', new PersonName],
+            'tahun' => ['nullable', 'integer', 'min:1900', 'max:' . (date('Y') + 1)],
+            'abstrak' => ['nullable', 'string', 'min:20', 'max:5000', new SafeText],
+            'kategori' => ['nullable', Rule::in(Publication::categories())],
             'penerbit' => ['nullable', 'string', 'min:2', 'max:200', new SafeText],
             'doi' => ['nullable', 'string', 'max:255', 'regex:/^[A-Za-z0-9.\/:_()\-]+$/'],
-            'pdf' => [$publication ? 'nullable' : 'required', 'file', 'mimes:pdf', 'max:20480'],
+            'pdf' => ['nullable', 'file', 'mimes:pdf', 'max:20480'],
             'thumbnail' => ['nullable', 'image', 'max:4096'],
             'status' => [
                 'nullable',
-                'required_if:submission_type,non_member',
+
                 Rule::in(Publication::statuses()),
             ],
         ]);
+
+        $data['submission_type'] = $data['submission_type'] ?? 'non_member';
+        $data['status'] = $data['status'] ?? 'Publish';
 
         if ($data['submission_type'] === 'non_member') {
             $data['user_id'] = null;

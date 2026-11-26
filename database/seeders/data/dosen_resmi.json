@@ -1,0 +1,146 @@
+[
+    {
+        "source_row": 9,
+        "fullname": "Dr. Andrew Brian Osmond, S.T., M.T.",
+        "email": "abosmond@telkomuniversity.ac.id",
+        "nip": null,
+        "prodi": "Program Studi S1 Teknik Komputer (FTE)",
+        "fakultas": "FTE"
+    },
+    {
+        "source_row": 10,
+        "fullname": "Anranur Uwaisy Marchiningrum, S.Kom., M.T.",
+        "email": "anranurumarchi@telkomuniversity.ac.id",
+        "nip": "23960043",
+        "prodi": "Program Studi D4 Sistem Informasi Kota Cerdas (FIT)",
+        "fakultas": "FIT"
+    },
+    {
+        "source_row": 12,
+        "fullname": "Cahyana, S.t., M.kom.",
+        "email": "cahyanayana@telkomuniversity.ac.id",
+        "nip": "14780039",
+        "prodi": "Program Studi D3 Rekayasa Perangkat Lunak Aplikasi (FIT)",
+        "fakultas": "FIT"
+    },
+    {
+        "source_row": 13,
+        "fullname": "Dindin Dimyati, S.Sos., M.M.",
+        "email": "rakeanwastu@telkomuniversity.ac.id",
+        "nip": "26700002",
+        "prodi": "Program Studi S1 Ilmu Komunikasi (fks)",
+        "fakultas": "FKS"
+    },
+    {
+        "source_row": 15,
+        "fullname": "Dr Inne Gartina Husein, S.kom., M.t.",
+        "email": "inne@tass.telkomuniversity.ac.id",
+        "nip": null,
+        "prodi": "Program Studi D4 Sistem Informasi Kota Cerdas (fit)",
+        "fakultas": "FIT"
+    },
+    {
+        "source_row": 16,
+        "fullname": "Dr Iphov Kumala Sriwana, S.t., M.si",
+        "email": "iphovkumala@telkomuniversity.ac.id",
+        "nip": null,
+        "prodi": "Program Studi S2 Teknik Industri (fri)",
+        "fakultas": "FRI"
+    },
+    {
+        "source_row": 17,
+        "fullname": "Dr. Arfive Gandhi, S.t., M.t.i",
+        "email": "arfivegandhi@telkomuniversity.ac.id",
+        "nip": null,
+        "prodi": "Program Studi S1 Rekayasa Perangkat Lunak (fif)",
+        "fakultas": "FIF"
+    },
+    {
+        "source_row": 19,
+        "fullname": "Dr. Ir. Ratna Lindawati Lubis, M.m.",
+        "email": "ratnalnugroho@telkomuniversity.ac.id",
+        "nip": null,
+        "prodi": "Program Studi S2 Manajemen (feb)",
+        "fakultas": "FEB"
+    },
+    {
+        "source_row": 21,
+        "fullname": "Dr. Tita Melia Milyane, S.sos., M.m.pd.",
+        "email": "titameliamilyane@telkomuniversity.ac.id",
+        "nip": null,
+        "prodi": "Program Studi S2 Ilmu Komunikasi (FKS)",
+        "fakultas": "FKS"
+    },
+    {
+        "source_row": 24,
+        "fullname": "Hardian Kokoh Pambudi",
+        "email": "hkpambudi@telkomuniversity.ac.id",
+        "nip": "20890016",
+        "prodi": "Program Studi S1 Teknik Logistik (fri)",
+        "fakultas": "FRI"
+    },
+    {
+        "source_row": 26,
+        "fullname": "Iqbal Santosa, S.si, Mti",
+        "email": "iqbals@telkomuniversity.ac.id",
+        "nip": "20880001",
+        "prodi": "Program Studi S1 Sistem Informasi (fri)",
+        "fakultas": "FRI"
+    },
+    {
+        "source_row": 30,
+        "fullname": "Mohammad As'ad Rosyadi, S.Pd., M.T.",
+        "email": "mohammadasadrosyadi@telkomuniversity.ac.id",
+        "nip": "25980013",
+        "prodi": "Program Studi D4 Sistem Informasi Kota Cerdas (fit)",
+        "fakultas": "FIT"
+    },
+    {
+        "source_row": 37,
+        "fullname": "Shinta Yulia Puspitasari, S.T., M.T.",
+        "email": "shintayulia@telkomuniversity.ac.id",
+        "nip": "18880124",
+        "prodi": "Program Studi S1 Informatika (fif)",
+        "fakultas": "FIF"
+    },
+    {
+        "source_row": 38,
+        "fullname": "Siska Komala Sari, S.t., M.t.",
+        "email": "siskaks@telkomuniversity.ac.id",
+        "nip": "07810044",
+        "prodi": "Program Studi D3 Sistem Informasi (fit)",
+        "fakultas": "FIT"
+    },
+    {
+        "source_row": 39,
+        "fullname": "Suryatiningsih, S.T., M.T., OCA",
+        "email": "suryatiningsih@telkomuniversity.ac.id",
+        "nip": null,
+        "prodi": "Program Studi D3 Sistem Informasi (fit)",
+        "fakultas": "FIT"
+    },
+    {
+        "source_row": 42,
+        "fullname": "Wawa Wikusna, S.t., M.kom.",
+        "email": "wikusna@telkomuniversity.ac.id",
+        "nip": "14740031",
+        "prodi": "Program Studi D3 Sistem Informasi (fit)",
+        "fakultas": "FIT"
+    },
+    {
+        "source_row": 44,
+        "fullname": "Yudha Prambudia, S.t., M.sc., Ph.d.",
+        "email": "prambudia@telkomuniversity.ac.id",
+        "nip": null,
+        "prodi": "Program Studi S1 Teknik Industri (fri)",
+        "fakultas": "FRI"
+    },
+    {
+        "source_row": 46,
+        "fullname": "Dr. Yuli Adam Prasetyo, ST., MT.",
+        "email": "adam@telkomuniversity.ac.id",
+        "nip": null,
+        "prodi": "S1 Sistem Informasi",
+        "fakultas": "FRI"
+    }
+]

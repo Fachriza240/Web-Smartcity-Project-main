@@ -154,6 +154,8 @@ Route::middleware(['auth', 'approved'])->prefix('{panel}')->where(['panel' => 'a
     Route::post('/validasi-registrasi/{id}/nonaktifkan', [ValidationController::class, 'deactivate'])->name('validasi.deactivate');
     Route::post('/validasi-registrasi/{id}/aktifkan', [ValidationController::class, 'activate'])->name('validasi.activate');
 
+    Route::get('/hki/{hki}', [AdminHkiController::class, 'show'])->whereNumber('hki')->name('hki.show');
+
     Route::resource('/publications', AdminPublicationController::class)->except(['show']);
 
     foreach ([
@@ -210,3 +212,4 @@ Route::middleware(['auth', 'approved'])->prefix('{panel}')->where(['panel' => 'a
 
     Route::get('/settings', [SettingsController::class, 'index'])->name('settings');
 });
+Route::get('/hki/{hki}', \App\Http\Controllers\HkiDetailController::class)->whereNumber('hki')->name('hki.show');

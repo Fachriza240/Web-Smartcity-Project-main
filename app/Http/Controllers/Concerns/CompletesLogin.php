@@ -15,7 +15,7 @@ trait CompletesLogin
 {
     protected function proceedLogin(Request $request, User $user, bool $remember = false)
     {
-        if (! config('login.email_confirmation') || $user->role !== 'dosen') {
+        if (! config('login.email_confirmation') || $user->role !== 'dosen' || $user->skip_login_confirmation) {
             return $this->completeLogin($request, $user, $remember);
         }
 

@@ -47,7 +47,7 @@
                                     <tr>
                                         <td>
                                             @if($partner->logo_path)
-                                                <img class="adm-logo" src="{{ asset('storage/'.$partner->logo_path) }}"
+                                                <img class="adm-logo" src="{{ \App\Support\DatasetFile::url($partner->logo_path) }}"
                                                      alt="{{ $partner->nama }}">
                                             @else
                                                 <div class="adm-thumb is-empty">

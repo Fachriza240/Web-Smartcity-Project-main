@@ -36,6 +36,7 @@ class AktivitasDosen extends Model
     ];
 
     protected $casts = [
+        'dataset_payload' => 'array',
         'sdgs' => 'array',
         'smart_city_pillars' => 'array',
         'tahun' => 'integer',
@@ -129,6 +130,9 @@ class AktivitasDosen extends Model
 
     public function getLabelBidangAttribute(): string
     {
+        if ($this->smart_city_pillars !== null) {
+            return collect($this->smart_city_pillars)->map(fn ($key) => self::bidangSmartCityList()[$key] ?? $key)->implode(', ') ?: '-';
+        }
         if (! $this->bidang_smart_city) {
             return '-';
         }

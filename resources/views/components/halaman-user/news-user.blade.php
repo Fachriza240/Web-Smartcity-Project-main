@@ -346,7 +346,7 @@
             <article class="news-article" data-aos="fade-up">
                 <div class="news-article__img-wrap">
                     @if($item->thumbnail_path)
-                        <img src="{{ asset('storage/'.$item->thumbnail_path) }}"
+                        <img src="{{ \App\Support\DatasetFile::url($item->thumbnail_path) }}"
                              alt="{{ $item->judul }}">
                     @else
                         <div class="news-article__img-placeholder">

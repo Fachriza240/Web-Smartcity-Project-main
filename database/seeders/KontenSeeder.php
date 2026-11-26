@@ -52,7 +52,7 @@ class KontenSeeder extends Seeder
     {
         $cari = fn () => array_map(
             fn (string $email) => User::query()->where(User::emailCredential($email))->first(),
-            ['admin@smartcity.ac.id', 'dosenA@smartcity.ac.id', 'dosenB@smartcity.ac.id']
+            ['smartcity1945@gmail.com', 'dosenA@smartcity.ac.id', 'dosenB@smartcity.ac.id']
         );
 
         $pengguna = $cari();

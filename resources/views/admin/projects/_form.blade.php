@@ -53,7 +53,7 @@
         <div class="form-text">Format JPG, PNG, WEBP, GIF, atau BMP, maksimal 4 MB.</div>
         @if ($project->thumbnail_path)
             <div class="mt-2">
-                <img class="adm-preview adm-preview--sm" src="{{ asset('storage/' . $project->thumbnail_path) }}" alt="Thumbnail">
+                <img class="adm-preview adm-preview--sm" src="{{ \App\Support\DatasetFile::url($project->thumbnail_path) }}" alt="Thumbnail">
                 <div class="small text-muted mt-1">Thumbnail saat ini. Unggah file baru untuk mengganti.</div>
             </div>
         @endif
@@ -80,7 +80,7 @@
     @if ($project->exists && ! empty($project->gallery_paths))
         <div class="d-flex flex-wrap gap-2 mt-2">
             @foreach ($project->gallery_paths as $img)
-                <img class="adm-preview-gallery" src="{{ asset('storage/' . $img) }}" alt="Galeri">
+                <img class="adm-preview-gallery" src="{{ \App\Support\DatasetFile::url($img) }}" alt="Galeri">
             @endforeach
         </div>
         <div class="small text-muted mt-1">Galeri saat ini ({{ count($project->gallery_paths) }} foto). Unggah file baru untuk mengganti semua.</div>
@@ -100,7 +100,7 @@
     @if ($project->dokumen_path)
         <div class="small mt-1">
             Dokumen saat ini:
-            <a href="{{ asset('storage/' . $project->dokumen_path) }}" target="_blank" rel="noopener">Unduh</a>
+            <a href="{{ \App\Support\DatasetFile::url($project->dokumen_path) }}" target="_blank" rel="noopener">Unduh</a>
             <span class="text-muted">Unggah file baru untuk mengganti.</span>
         </div>
     @endif

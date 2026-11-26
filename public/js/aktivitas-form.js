@@ -66,10 +66,9 @@
         isiSubJenis(jenis);
 
         if (mitraEl) {
-            var wajib = (config.mitraWajib || []).indexOf(jenis) !== -1;
-            mitraEl.setAttribute('data-rules', (wajib ? 'required|' : '') + 'min:2|max:150|safe');
+            mitraEl.setAttribute('data-rules', 'min:2|max:2000|safe');
             if (mitraMark) {
-                mitraMark.hidden = !wajib;
+                mitraMark.hidden = true;
             }
         }
     }

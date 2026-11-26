@@ -28,7 +28,7 @@
 
                     <aside class="sc-pub__aside">
                         @if ($publication->thumbnail_path)
-                            <img src="{{ asset('storage/'.$publication->thumbnail_path) }}" alt="Sampul {{ $publication->judul }}" class="sc-pub__thumb">
+                            <img src="{{ \App\Support\DatasetFile::url($publication->thumbnail_path) }}" alt="Sampul {{ $publication->judul }}" class="sc-pub__thumb">
                         @endif
                         <dl class="sc-pub__facts">
                             <div>
@@ -48,9 +48,13 @@
                                 <dd>{{ $publication->tahun }}</dd>
                             </div>
                         </dl>
+                        @if ($publication->pdf_path)
                         <a href="{{ route('publications.download', $publication) }}" class="sc-btn sc-btn--primary sc-pub__download">
                             <i class="bi bi-download" aria-hidden="true"></i> Unduh PDF
                         </a>
+                        @else
+                            <p class="sc-panel__muted">PDF belum tersedia.</p>
+                        @endif
                         <a href="{{ route('publications.index') }}" class="sc-btn sc-btn--outline sc-pub__download">
                             <i class="bi bi-arrow-left" aria-hidden="true"></i> Kembali
                         </a>

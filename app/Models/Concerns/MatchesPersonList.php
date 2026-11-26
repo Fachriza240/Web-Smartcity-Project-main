@@ -13,18 +13,23 @@ trait MatchesPersonList
         $name = trim(preg_replace('/\s+/u', ' ', $user->fullname));
 
         return $query->where(function (Builder $query) use ($user, $column, $name) {
-            $query->where('user_id', $user->id);
+            $query->where('user_id', $user->id)
+                ->orWhereJsonContains('smartcity_contributors', (int) $user->id);
 
             if ($name === '') {
                 return;
             }
 
-            $query->orWhere($column, $name)
+            $query->orWhere(function (Builder $query) use ($column, $name) {
+                $query->whereNull('smartcity_contributors')->where(function (Builder $query) use ($column, $name) {
+                    $query->where($column, $name)
                 ->orWhere($column, 'like', $name.',%')
                 ->orWhere($column, 'like', '%,'.$name)
                 ->orWhere($column, 'like', '%, '.$name)
                 ->orWhere($column, 'like', '%,'.$name.',%')
                 ->orWhere($column, 'like', '%, '.$name.',%');
+                });
+            });
         });
     }
 

@@ -26,44 +26,46 @@
         <form action="{{ $isCreate ? route('dosen.publikasi.store') : route('dosen.publikasi.update', $publication) }}"
             method="POST" enctype="multipart/form-data" novalidate data-validate>
             @csrf
+<x-dataset-source :record="$publication" />
+<div class="alert alert-info" role="note">Hanya judul yang wajib diisi. Usahakan semua data dilengkapi, terutama dosen terkait, kategori atau jenis, tahun atau tanggal, skala, peran, serta SDG dan pilar Smart City untuk mendukung penilaian potensi dosen. Data dapat dilengkapi kembali melalui Edit.</div>
             @unless ($isCreate)
                 @method('PUT')
             @endunless
 
             <div class="row g-3">
                 <div class="col-lg-9" data-field>
-                    <label for="judul" class="form-label">Judul <span class="text-danger">*</span></label>
-                    <input type="text" id="judul" name="judul" class="form-control @error('judul') is-invalid @enderror"
+                    <label for="judul" class="form-label">Judul  <span class="text-danger">*</span></label>
+                    <input type="text" id="judul" name="judul" required class="form-control @error('judul') is-invalid @enderror"
                         value="{{ old('judul', $publication->judul) }}" placeholder="Judul lengkap publikasi"
                         data-label="Judul" data-rules="required|min:5|max:200|safe">
                     <div class="field-error" data-error-for="judul">@error('judul'){{ $message }}@enderror</div>
                 </div>
                 <div class="col-lg-3" data-field>
-                    <label for="tahun" class="form-label">Tahun <span class="text-danger">*</span></label>
+                    <label for="tahun" class="form-label">Tahun </label>
                     <input type="number" id="tahun" name="tahun" class="form-control @error('tahun') is-invalid @enderror"
                         value="{{ old('tahun', $publication->tahun ?? date('Y')) }}" min="1900" max="{{ date('Y') + 1 }}"
-                        data-label="Tahun" data-rules="required|range:1900,{{ date('Y') + 1 }}">
+                        data-label="Tahun" data-rules="range:1900,{{ date('Y') + 1 }}">
                     <div class="field-error" data-error-for="tahun">@error('tahun'){{ $message }}@enderror</div>
                 </div>
 
                 <div class="col-12" data-field>
-                    <label for="penulis" class="form-label">Penulis <span class="text-danger">*</span></label>
+                    <label for="penulis" class="form-label">Penulis </label>
                     <input type="text" id="penulis" name="penulis" class="form-control @error('penulis') is-invalid @enderror"
                         value="{{ old('penulis', $publication->penulis) }}" placeholder="Nama penulis, pisahkan dengan koma"
-                        data-label="Penulis" data-rules="required|min:3|max:255|name">
+                        data-label="Penulis" data-rules="min:3|max:255|name">
                     <div class="field-error" data-error-for="penulis">@error('penulis'){{ $message }}@enderror</div>
                 </div>
 
                 <div class="col-12" data-field>
-                    <label for="abstrak" class="form-label">Abstrak <span class="text-danger">*</span></label>
+                    <label for="abstrak" class="form-label">Abstrak </label>
                     <textarea id="abstrak" name="abstrak" rows="6" class="form-control @error('abstrak') is-invalid @enderror"
-                        placeholder="Ringkasan isi publikasi" data-label="Abstrak" data-rules="required|min:20|max:5000|safe">{{ old('abstrak', $publication->abstrak) }}</textarea>
+                        placeholder="Ringkasan isi publikasi" data-label="Abstrak" data-rules="min:20|max:5000|safe">{{ old('abstrak', $publication->abstrak) }}</textarea>
                     <div class="field-error" data-error-for="abstrak">@error('abstrak'){{ $message }}@enderror</div>
                 </div>
 
                 <div class="col-md-6" data-field>
-                    <label for="kategori" class="form-label">Kategori <span class="text-danger">*</span></label>
-                    <select id="kategori" name="kategori" class="form-select @error('kategori') is-invalid @enderror" data-label="Kategori" data-rules="required">
+                    <label for="kategori" class="form-label">Kategori </label>
+                    <select id="kategori" name="kategori" class="form-select @error('kategori') is-invalid @enderror" data-label="Kategori" data-rules="">
                         <option value="">Pilih kategori</option>
                         @foreach ($categories as $cat)
                             <option value="{{ $cat }}" @selected(old('kategori', $publication->kategori) === $cat)>{{ $cat }}</option>
@@ -94,13 +96,13 @@
                 </div>
 
                 <div class="col-md-6">
-                    <label for="pdf" class="form-label">File PDF @if ($isCreate)<span class="text-danger">*</span>@endif</label>
+                    <label for="pdf" class="form-label">File PDF @if ($isCreate)@endif</label>
                     <input type="file" id="pdf" name="pdf" class="form-control @error('pdf') is-invalid @enderror" accept=".pdf,application/pdf"
-                        data-label="File PDF" data-rules="{{ $isCreate ? 'required|' : '' }}file:pdf|filesize:20480">
+                        data-label="File PDF" data-rules="{{ $isCreate ? '' : '' }}file:pdf|filesize:20480">
                     <div class="form-text">
                         Format PDF, maksimal 20 MB.
                         @if ($publication->pdf_path)
-                            File saat ini: <a href="{{ asset('storage/'.$publication->pdf_path) }}" target="_blank" rel="noopener">lihat PDF</a>
+                            File saat ini: <a href="{{ \App\Support\DatasetFile::url($publication->pdf_path) }}" target="_blank" rel="noopener">lihat PDF</a>
                         @endif
                     </div>
                     <div class="field-error" data-error-for="pdf">@error('pdf'){{ $message }}@enderror</div>
@@ -111,7 +113,7 @@
                         data-label="Thumbnail" data-rules="file:jpg,jpeg,png,webp,gif,bmp|filesize:4096">
                     <div class="form-text">Gambar JPG, PNG, WEBP, GIF, atau BMP, maksimal 4 MB.</div>
                     @if ($publication->thumbnail_path)
-                        <img src="{{ asset('storage/'.$publication->thumbnail_path) }}" alt="Thumbnail saat ini" class="dsn-thumb-preview">
+                        <img src="{{ \App\Support\DatasetFile::url($publication->thumbnail_path) }}" alt="Thumbnail saat ini" class="dsn-thumb-preview">
                     @endif
                     <div class="field-error" data-error-for="thumbnail">@error('thumbnail'){{ $message }}@enderror</div>
                 </div>

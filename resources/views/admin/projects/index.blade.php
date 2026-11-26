@@ -57,7 +57,7 @@
                                     <tr>
                                         <td>
                                             @if($project->thumbnail_path)
-                                                <img class="adm-thumb" src="{{ asset('storage/' . $project->thumbnail_path) }}"
+                                                <img class="adm-thumb" src="{{ \App\Support\DatasetFile::url($project->thumbnail_path) }}"
                                                      alt="{{ $project->judul }}">
                                             @else
                                                 <div class="adm-thumb is-empty">

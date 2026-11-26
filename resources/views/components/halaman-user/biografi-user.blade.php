@@ -45,7 +45,7 @@
         <div class="sc-bio-hero__grid">
             <div class="sc-bio-hero__photo">
                 @if ($profile['foto'])
-                    <img src="{{ asset('storage/'.$profile['foto']) }}" alt="Foto {{ $profile['nama'] }}">
+                    <img src="{{ \App\Support\DatasetFile::url($profile['foto']) }}" alt="Foto {{ $profile['nama'] }}">
                 @else
                     <span aria-hidden="true">{{ mb_strtoupper(mb_substr($profile['nama'], 0, 1)) }}</span>
                 @endif
@@ -111,6 +111,7 @@
             </aside>
 
             <div class="sc-bio__main">
+                @unless ($isSample)<x-dosen-profile-fields :user="$lecturer" />@endunless
                 <div class="sc-panel">
                     <h2 class="sc-panel__title">Tentang</h2>
                     @forelse ($profile['bio'] as $paragraph)
@@ -171,7 +172,7 @@
                                 <li class="sc-list__item">
                                     <span class="sc-list__year">{{ $item->jenis_sertifikat }}</span>
                                     <div>
-                                        <h3 class="sc-list__title">{{ $item->judul_sertifikat }}</h3>
+                                        <h3 class="sc-list__title"><a href="{{ route('hki.show', $item) }}">{{ $item->judul_sertifikat }}</a></h3>
                                         <p class="sc-list__meta">No. {{ $item->nomor_sertifikat }}{{ $item->tgl_terbit ? ', terbit '.$item->tgl_terbit->translatedFormat('d F Y') : '' }}</p>
                                     </div>
                                 </li>

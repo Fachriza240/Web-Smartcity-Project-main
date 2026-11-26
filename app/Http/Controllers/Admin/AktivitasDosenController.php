@@ -56,8 +56,8 @@ class AktivitasDosenController extends Controller
 
         return view('admin.aktivitas-dosen.create', [
             'aktivitas' => new AktivitasDosen([
-                'tahun' => (int) date('Y'),
-                'peran' => 'anggota',
+                'tahun' => null,
+                'peran' => null,
                 'status' => AktivitasDosen::STATUS_PUBLISH,
             ]),
             'dosens' => $this->dosenTerdaftar(),
@@ -126,13 +126,13 @@ class AktivitasDosenController extends Controller
     {
         return [
             'user_id' => [
-                'required',
+                'nullable',
                 'integer',
                 Rule::exists('users', 'id')
                     ->where('role', 'dosen')
                     ->where('registration_status', User::STATUS_APPROVED),
             ],
-            'status' => ['required', Rule::in(AktivitasDosen::statuses())],
+            'status' => ['nullable', Rule::in(AktivitasDosen::statuses())],
         ];
     }
 

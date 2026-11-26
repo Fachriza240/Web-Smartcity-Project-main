@@ -361,7 +361,7 @@
                             @foreach($featured->gallery_paths as $img)
                                 <div class="carousel-item {{ $isFirst ? 'active' : '' }}">
                                     <div class="carousel-image-container">
-                                        <img src="{{ asset('storage/' . $img) }}"
+                                        <img src="{{ \App\Support\DatasetFile::url($img) }}"
                                              alt="{{ $featured->judul }}">
                                         <div class="carousel-caption">
                                             <h5>{{ $featured->judul }}</h5>
@@ -375,7 +375,7 @@
                             <div class="carousel-item active">
                                 <div class="carousel-image-container">
                                     @if($featured->thumbnail_path)
-                                        <img src="{{ asset('storage/' . $featured->thumbnail_path) }}"
+                                        <img src="{{ \App\Support\DatasetFile::url($featured->thumbnail_path) }}"
                                              alt="{{ $featured->judul }}">
                                     @else
                                         <div class="proj-carousel-placeholder">
@@ -422,7 +422,7 @@
                     <div class="proj-card" id="proyek-{{ $project->id }}" data-aos="fade-up" data-aos-delay="{{ $loop->index * 100 }}">
                         <div class="proj-card__img-wrap">
                             @if($project->thumbnail_path)
-                                <img src="{{ asset('storage/' . $project->thumbnail_path) }}"
+                                <img src="{{ \App\Support\DatasetFile::url($project->thumbnail_path) }}"
                                      alt="{{ $project->judul }}">
                             @else
                                 <div class="proj-card__img-placeholder">
@@ -454,7 +454,7 @@
                             @endif
 
                             @if($project->dokumen_path)
-                                <a href="{{ asset('storage/' . $project->dokumen_path) }}"
+                                <a href="{{ \App\Support\DatasetFile::url($project->dokumen_path) }}"
                                    target="_blank"
                                    class="proj-card__doc-btn">
                                     <i class="bi bi-file-earmark-text"></i>

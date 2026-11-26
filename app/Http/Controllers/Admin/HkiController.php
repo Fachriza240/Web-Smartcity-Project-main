@@ -40,6 +40,12 @@ class HkiController extends Controller
         ]);
     }
 
+    public function show(Hki $hki)
+    {
+        $this->authorizeAdmin();
+        return view('admin.hki.show', compact('hki'));
+    }
+
     public function create()
     {
         $this->authorizeAdmin();
@@ -65,7 +71,7 @@ class HkiController extends Controller
         app(PublicFileService::class)->save(new Hki, $data, [
             'file_sertifikat' => [$request->file('file_sertifikat'), 'hki/sertifikat'],
         ], function (Hki $saved, array $previous) use ($notifier) {
-            $notifier->sync($saved, Auth::user(), $previous['pencipta'] ?? null);
+            $notifier->sync($saved, Auth::user(), $previous['pencipta'] ?? null, isset($previous['smartcity_contributors']) ? json_decode($previous['smartcity_contributors'], true) : null, $previous['user_id'] ?? null);
         });
 
         return redirect()->route('admin.hki.index')
@@ -94,7 +100,7 @@ class HkiController extends Controller
         app(PublicFileService::class)->save($hki, $data, [
             'file_sertifikat' => [$request->file('file_sertifikat'), 'hki/sertifikat'],
         ], function (Hki $saved, array $previous) use ($notifier) {
-            $notifier->sync($saved, Auth::user(), $previous['pencipta'] ?? null);
+            $notifier->sync($saved, Auth::user(), $previous['pencipta'] ?? null, isset($previous['smartcity_contributors']) ? json_decode($previous['smartcity_contributors'], true) : null, $previous['user_id'] ?? null);
         });
 
         return redirect()->route('admin.hki.index')
@@ -120,32 +126,36 @@ class HkiController extends Controller
         DssClassification::prepare($request);
         $data = $request->validate([
             ...DssClassification::rules(),
+            ...\App\Support\HkiParticipants::rules(),
             'nomor_sertifikat' => [
-                'required',
+                'nullable',
                 'string',
                 'min:3',
                 'max:100',
                 'regex:/^[A-Za-z0-9.\/\-\s]+$/',
                 Rule::unique('hkis', 'nomor_sertifikat')->ignore($hki?->id),
             ],
-            'tgl_terbit' => ['required', 'date'],
+            'tgl_terbit' => ['nullable', 'date'],
             'judul_sertifikat' => ['required', 'string', 'min:5', 'max:200', new SafeText],
-            'jenis_sertifikat' => ['required', Rule::in(Hki::JENIS)],
-            'pencipta' => ['required', 'string', 'min:3', 'max:255', new PersonName],
-            'submission_type' => ['required', 'in:member,non_member'],
+            'jenis_sertifikat' => ['nullable', Rule::in(Hki::JENIS)],
+            'pencipta' => ['nullable', 'string', 'min:3', 'max:2000', new PersonName],
+            'submission_type' => ['nullable', 'in:member,non_member'],
             'user_id' => [
                 'nullable',
-                'required_if:submission_type,member',
+
                 Rule::exists('users', 'id')->where('role', 'dosen'),
             ],
             'recommended_by' => ['nullable', 'string', 'min:3', 'max:100', new PersonName],
             'file_sertifikat' => ['nullable', 'file', 'mimes:pdf,doc,docx', 'max:10240'],
             'status' => [
                 'nullable',
-                'required_if:submission_type,non_member',
+
                 Rule::in(Hki::statuses()),
             ],
         ]);
+
+        $data['submission_type'] = $data['submission_type'] ?? 'non_member';
+        $data['status'] = $data['status'] ?? 'Publish';
 
         if ($data['submission_type'] === 'non_member') {
             $data['user_id'] = null;
@@ -154,7 +164,7 @@ class HkiController extends Controller
             $data['status'] = Hki::STATUS_PUBLISH;
         }
 
-        return $data;
+        return \App\Support\HkiParticipants::prepare($data, $request, $hki);
     }
 
     private function approvedDosens()

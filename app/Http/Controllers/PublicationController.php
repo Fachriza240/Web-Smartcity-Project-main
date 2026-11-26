@@ -68,6 +68,13 @@ class PublicationController extends Controller
             404
         );
 
+        if ($publication->pdf_path && filter_var($publication->pdf_path, FILTER_VALIDATE_URL)) {
+            $scheme = parse_url($publication->pdf_path, PHP_URL_SCHEME);
+            abort_unless(in_array($scheme, ['http', 'https'], true), 404);
+
+            return redirect()->away($publication->pdf_path);
+        }
+
         abort_unless(
             $publication->pdf_path
                 && Storage::disk('public')->exists($publication->pdf_path),

@@ -349,7 +349,8 @@ class NotifikasiHkiTest extends TestCase
             'nomor_sertifikat' => 'EC00202400004',
             'submission_type' => 'non_member',
             'recommended_by' => 'Pengusul Luar',
-        ]))->assertSessionHasErrors('status');
+        ]))->assertSessionHasNoErrors();
+        $this->assertSame(Hki::STATUS_PUBLISH, Hki::where('nomor_sertifikat', 'EC00202400004')->value('status'));
     }
 
     public function test_form_dosen_dan_admin_tidak_menawarkan_draft_untuk_konten_dosen(): void

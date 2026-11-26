@@ -53,7 +53,7 @@
     <div class="form-text">Format JPG, PNG, WEBP, GIF, atau BMP, maksimal 4 MB.</div>
     @if ($partner->exists && $partner->logo_path)
         <div class="mt-2">
-            <img class="adm-logo-lg" src="{{ asset('storage/'.$partner->logo_path) }}" alt="{{ $partner->nama }}">
+            <img class="adm-logo-lg" src="{{ \App\Support\DatasetFile::url($partner->logo_path) }}" alt="{{ $partner->nama }}">
             <div class="small text-muted mt-1">Logo saat ini. Unggah file baru untuk mengganti.</div>
         </div>
     @endif

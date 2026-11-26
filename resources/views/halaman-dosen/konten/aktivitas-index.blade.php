@@ -10,7 +10,7 @@
         <i class="bi bi-info-circle-fill" aria-hidden="true"></i>
         <span>
             Data aktivitas dipakai pada penilaian potensi dosen (DSS) CoE Smart City.
-            Hanya aktivitas tahun <strong>{{ $tahunMulai }}</strong> sampai <strong>{{ date('Y') }}</strong> yang dihitung.
+            Aktivitas bertahun <strong>{{ $tahunMulai }}</strong> sampai <strong>{{ date('Y') }}</strong> dihitung. Jika tahun belum diisi, data tetap dinilai sesuai informasi yang tersedia.
             Publikasi dan HKI diambil otomatis dari menu masing-masing, jadi tidak perlu diinput ulang di sini.
         </span>
     </div>

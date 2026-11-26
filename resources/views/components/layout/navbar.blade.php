@@ -141,7 +141,7 @@
                     <div class="dropdown sc-user-dropdown">
                         <button type="button" class="sc-avatar-btn dropdown-toggle" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Menu akun">
                             @if ($user->foto)
-                                <img src="{{ asset('storage/'.$user->foto) }}" alt="" class="sc-avatar">
+                                <img src="{{ \App\Support\DatasetFile::url($user->foto) }}" alt="" class="sc-avatar">
                             @else
                                 <span class="sc-avatar sc-avatar--initial">{{ mb_strtoupper(mb_substr($user->fullname, 0, 1)) }}</span>
                             @endif

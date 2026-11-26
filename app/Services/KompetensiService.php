@@ -27,7 +27,9 @@ class KompetensiService
 
         $publikasi = Publication::published()
             ->forDosen($user)
-            ->whereBetween('tahun', [$mulai, now()->year])
+            ->where(fn ($query) => $query
+                ->whereNull('tahun')
+                ->orWhereBetween('tahun', [$mulai, now()->year]))
             ->get(['judul', 'kategori', 'tahun', 'sdgs', 'smart_city_pillars'])
             ->map(fn ($p) => [
                 'sdgs' => $p->sdgs ?? [],
@@ -39,8 +41,11 @@ class KompetensiService
 
         $hki = Hki::published()
             ->forDosen($user)
-            ->whereDate('tgl_terbit', '>=', $mulai . '-01-01')
-            ->whereDate('tgl_terbit', '<=', now()->toDateString())
+            ->where(fn ($query) => $query
+                ->whereNull('tgl_terbit')
+                ->orWhere(fn ($dated) => $dated
+                    ->whereDate('tgl_terbit', '>=', $mulai . '-01-01')
+                    ->whereDate('tgl_terbit', '<=', now()->toDateString())))
             ->get(['judul_sertifikat', 'jenis_sertifikat', 'tgl_terbit', 'sdgs', 'smart_city_pillars'])
             ->map(fn ($h) => [
                 'sdgs' => $h->sdgs ?? [],
@@ -52,8 +57,9 @@ class KompetensiService
 
         $aktivitas = AktivitasDosen::milik($user)
             ->published()
-            ->dalamJendela()
-            ->where('tahun', '<=', now()->year)
+            ->where(fn ($query) => $query
+                ->whereNull('tahun')
+                ->orWhereBetween('tahun', [$mulai, now()->year]))
             ->get()
             ->map(fn ($a) => [
                 'sdgs' => $a->sdgs ?? [],
@@ -263,6 +269,10 @@ class KompetensiService
 
     private function pengaliPeran(string $peran): float
     {
+        if (trim($peran) === '') {
+            return 0.0;
+        }
+
         $tabel = $this->konfigurasi['rubrik']['peran'] ?? [];
 
         return (float) ($tabel[$peran] ?? $tabel['anggota'] ?? 1.0);

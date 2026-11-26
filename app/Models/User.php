@@ -23,6 +23,7 @@ class User extends Authenticatable
     protected $table = 'users';
 
     protected $fillable = [
+        'status_keanggotaan', 'jfa', 'bidang_keahlian', 'tanggung_jawab', 'mata_kuliah', 'linkedin_url', 'google_scholar_url',
         'fullname',
         'email',
         'nip',
@@ -40,6 +41,8 @@ class User extends Authenticatable
     protected $hidden = ['password', 'remember_token'];
 
     protected $casts = [
+        'dataset_payload' => 'array',
+        'skip_login_confirmation' => 'boolean',
         'is_active' => 'boolean',
         'last_login_at' => 'datetime',
         'locked_until' => 'datetime',

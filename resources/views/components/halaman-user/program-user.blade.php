@@ -307,7 +307,7 @@
                     <div class="prog-card" id="program-{{ $program->id }}" data-aos="fade-up" data-aos-delay="{{ $loop->index * 100 }}">
                         <div class="prog-card__img-wrap">
                             @if($program->thumbnail_path)
-                                <img src="{{ asset('storage/'.$program->thumbnail_path) }}"
+                                <img src="{{ \App\Support\DatasetFile::url($program->thumbnail_path) }}"
                                      alt="{{ $program->judul }}">
                             @else
                                 <div class="prog-card__img-placeholder">

@@ -111,11 +111,6 @@ class DssIntegrasiTest extends TestCase
             ->assertSee('Kemitraan untuk Mencapai Tujuan');
 
         $this->postJson(route('dosen.aktivitas.store'), array_replace($data, [
-            'sdgs' => [],
-            'smart_city_pillars' => [],
-        ]))->assertUnprocessable()->assertJsonValidationErrors(['sdgs', 'smart_city_pillars']);
-
-        $this->postJson(route('dosen.aktivitas.store'), array_replace($data, [
             'sdgs' => [11, 13, 17],
             'smart_city_pillars' => ['smart_environment', 'smart_governance', 'smart_living'],
         ]))->assertUnprocessable()->assertJsonValidationErrors(['sdgs', 'smart_city_pillars']);

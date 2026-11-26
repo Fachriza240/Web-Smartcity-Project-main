@@ -1,8 +1,5 @@
 @php
     $isCreate = $mode === 'create';
-    $whitelist = isset($dosens)
-        ? $dosens->map(fn ($d) => ['value' => $d->fullname, 'nip' => $d->nip, 'prodi' => $d->prodi, 'fakultas' => $d->fakultas])->values()
-        : collect();
 @endphp
 
 <x-halaman-dosen.konten-layout active="hki" :title="$isCreate ? 'Tambah HKI' : 'Edit HKI'">
@@ -29,37 +26,39 @@
         <form action="{{ $isCreate ? route('dosen.hki.store') : route('dosen.hki.update', $hki) }}"
             method="POST" enctype="multipart/form-data" novalidate data-validate>
             @csrf
+
+<div class="alert alert-info" role="note">Hanya judul yang wajib diisi. Usahakan semua data dilengkapi, terutama dosen terkait, kategori atau jenis, tahun atau tanggal, skala, peran, serta SDG dan pilar Smart City untuk mendukung penilaian potensi dosen. Data dapat dilengkapi kembali melalui Edit.</div>
             @unless ($isCreate)
                 @method('PUT')
             @endunless
 
             <div class="row g-3">
                 <div class="col-md-6" data-field>
-                    <label for="nomor_sertifikat" class="form-label">Nomor Sertifikat <span class="text-danger">*</span></label>
+                    <label for="nomor_sertifikat" class="form-label">Nomor Sertifikat </label>
                     <input type="text" id="nomor_sertifikat" name="nomor_sertifikat" class="form-control @error('nomor_sertifikat') is-invalid @enderror"
                         value="{{ old('nomor_sertifikat', $hki->nomor_sertifikat) }}" placeholder="Contoh: EC00202412345"
-                        data-label="Nomor sertifikat" data-rules="required|min:3|max:100|pattern" data-pattern="^[A-Za-z0-9./\-\s]+$"
+                        data-label="Nomor sertifikat" data-rules="min:3|max:100|pattern" data-pattern="^[A-Za-z0-9./\-\s]+$"
                         data-pattern-message="Nomor sertifikat hanya boleh berisi huruf, angka, titik, garis miring, dan tanda hubung.">
                     <div class="field-error" data-error-for="nomor_sertifikat">@error('nomor_sertifikat'){{ $message }}@enderror</div>
                 </div>
                 <div class="col-md-6" data-field>
-                    <label for="tgl_terbit" class="form-label">Tanggal Terbit <span class="text-danger">*</span></label>
+                    <label for="tgl_terbit" class="form-label">Tanggal Terbit </label>
                     <input type="date" id="tgl_terbit" name="tgl_terbit" class="form-control @error('tgl_terbit') is-invalid @enderror"
-                        value="{{ old('tgl_terbit', $hki->tgl_terbit?->format('Y-m-d')) }}" data-label="Tanggal terbit" data-rules="required">
+                        value="{{ old('tgl_terbit', $hki->tgl_terbit?->format('Y-m-d')) }}" data-label="Tanggal terbit" data-rules="">
                     <div class="field-error" data-error-for="tgl_terbit">@error('tgl_terbit'){{ $message }}@enderror</div>
                 </div>
 
                 <div class="col-12" data-field>
-                    <label for="judul_sertifikat" class="form-label">Judul Sertifikat <span class="text-danger">*</span></label>
-                    <input type="text" id="judul_sertifikat" name="judul_sertifikat" class="form-control @error('judul_sertifikat') is-invalid @enderror"
+                    <label for="judul_sertifikat" class="form-label">Judul Sertifikat  <span class="text-danger">*</span></label>
+                    <input type="text" id="judul_sertifikat" name="judul_sertifikat" required class="form-control @error('judul_sertifikat') is-invalid @enderror"
                         value="{{ old('judul_sertifikat', $hki->judul_sertifikat) }}" placeholder="Judul lengkap HKI"
                         data-label="Judul sertifikat" data-rules="required|min:5|max:200|safe">
                     <div class="field-error" data-error-for="judul_sertifikat">@error('judul_sertifikat'){{ $message }}@enderror</div>
                 </div>
 
                 <div class="col-md-6" data-field>
-                    <label for="jenis_sertifikat" class="form-label">Jenis Sertifikat <span class="text-danger">*</span></label>
-                    <select id="jenis_sertifikat" name="jenis_sertifikat" class="form-select @error('jenis_sertifikat') is-invalid @enderror" data-label="Jenis sertifikat" data-rules="required">
+                    <label for="jenis_sertifikat" class="form-label">Jenis Sertifikat </label>
+                    <select id="jenis_sertifikat" name="jenis_sertifikat" class="form-select @error('jenis_sertifikat') is-invalid @enderror" data-label="Jenis sertifikat" data-rules="">
                         <option value="">Pilih jenis</option>
                         @foreach ($jenis as $j)
                             <option value="{{ $j }}" @selected(old('jenis_sertifikat', $hki->jenis_sertifikat) === $j)>{{ $j }}</option>
@@ -68,10 +67,10 @@
                     <div class="field-error" data-error-for="jenis_sertifikat">@error('jenis_sertifikat'){{ $message }}@enderror</div>
                 </div>
                 <div class="col-md-6" data-field>
-                    <label for="pencipta" class="form-label">Pencipta atau Pemegang Hak <span class="text-danger">*</span></label>
+                    <label for="pencipta" class="form-label">Pencipta atau Pemegang Hak </label>
                     <input type="text" id="pencipta" name="pencipta" class="form-control @error('pencipta') is-invalid @enderror"
                         value="{{ old('pencipta', $hki->pencipta) }}" placeholder="Ketik nama, pisahkan dengan koma"
-                        data-label="Pencipta" data-rules="required|min:3|max:255|name" data-dosen-picker>
+                        data-label="Pencipta" data-rules="min:3|max:2000|name">
                     <div class="form-text">Pilih dari daftar dosen terdaftar atau ketik nama secara manual.</div>
                     <div class="field-error" data-error-for="pencipta">@error('pencipta'){{ $message }}@enderror</div>
                 </div>
@@ -83,7 +82,7 @@
                     <div class="form-text">
                         Format PDF, DOC, atau DOCX, maksimal 10 MB.
                         @if ($hki->exists && $hki->file_sertifikat)
-                            File saat ini: <a href="{{ asset('storage/'.$hki->file_sertifikat) }}" target="_blank" rel="noopener">lihat file</a>. Unggah file baru untuk mengganti.
+                            File saat ini: <a href="{{ \App\Support\DatasetFile::url($hki->file_sertifikat) }}" target="_blank" rel="noopener">lihat file</a>. Unggah file baru untuk mengganti.
                         @endif
                     </div>
                     <div class="field-error" data-error-for="file_sertifikat">@error('file_sertifikat'){{ $message }}@enderror</div>
@@ -95,7 +94,8 @@
                 </div>
             </div>
 
-            <x-dss-classification :record="$hki" />
+            <x-hki-participants :hki="$hki" :dosens="$dosens" />
+<x-dss-classification :record="$hki" />
             <div class="dsn-form-actions">
                 <button type="submit" class="sc-btn sc-btn--primary"
                         data-confirm-submit="{{ $isCreate ? 'Apakah Anda yakin ingin menyimpan data HKI ini?' : 'Apakah Anda yakin ingin menyimpan perubahan?' }}">
@@ -105,12 +105,4 @@
             </div>
         </form>
     </div>
-
-    <link href="https://cdn.jsdelivr.net/npm/@yaireo/tagify/dist/tagify.css" rel="stylesheet">
-    <link href="{{ asset('css/dosen-picker.css') }}" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/@yaireo/tagify"></script>
-    <script>
-        window.dosenWhitelist = @json($whitelist);
-    </script>
-    <script src="{{ asset('js/dosen-picker.js') }}"></script>
 </x-halaman-dosen.konten-layout>

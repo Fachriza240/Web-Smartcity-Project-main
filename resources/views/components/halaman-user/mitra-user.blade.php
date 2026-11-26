@@ -189,7 +189,7 @@
                 @foreach ($partners as $index => $partner)
                     <div class="sc-partner-card" data-aos="zoom-in" data-aos-delay="{{ 80 + $index * 80 }}">
                         @if ($partner->logo_path)
-                            <img src="{{ asset('storage/' . $partner->logo_path) }}"
+                            <img src="{{ \App\Support\DatasetFile::url($partner->logo_path) }}"
                                  alt="{{ $partner->nama }}" class="sc-partner-logo">
                         @else
                             <div class="sc-partner-logo-placeholder">

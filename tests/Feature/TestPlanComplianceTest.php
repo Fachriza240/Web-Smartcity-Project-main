@@ -474,7 +474,7 @@ class TestPlanComplianceTest extends TestCase
 
         $this->flushSession();
         $r = $this->actingAs($admin)->post('/admin/hki', $base(['submission_type' => 'member']));
-        $this->check('5.24 member tanpa dosen ditolak', $this->rejected($r, 'user_id'));
+        $this->check('5.24 member tanpa dosen dapat disimpan', $this->accepted($r, ['user_id']));
 
         $this->assertNoFailures();
     }

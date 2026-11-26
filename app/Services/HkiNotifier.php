@@ -11,10 +11,13 @@ use Illuminate\Support\Collection;
 
 class HkiNotifier
 {
-    public function sync(Hki $hki, ?User $actor = null, ?string $previousPencipta = null): void
+    public function sync(Hki $hki, ?User $actor = null, ?string $previousPencipta = null, ?array $previousParticipants = null, ?int $previousOwner = null): void
     {
-        $current = $this->listedDosen($hki->pencipta);
-        $previous = $this->listedDosen($previousPencipta);
+        $current = $hki->smartcity_contributors === null ? $this->listedDosen($hki->pencipta) : collect();
+        $current = $current->union($hki->participantDosen()->get()->keyBy('id'));
+        $previous = $previousParticipants === null ? $this->listedDosen($previousPencipta) : collect();
+        $previous = $previous->union(User::where('role', 'dosen')->where('registration_status', User::STATUS_APPROVED)
+            ->whereIn('id', array_filter(array_merge($previousParticipants ?? [], [$previousOwner])))->get()->keyBy('id'));
 
         $this->notificationsOf($hki)
             ->whereNotIn('notifiable_id', $current->keys()->all())

@@ -1,4 +1,5 @@
 @csrf
+<x-dataset-source :record="$team" />
 
 <div class="row">
     <div class="col-md-8 mb-3" data-field>
@@ -64,7 +65,7 @@
     <div class="form-text">Format JPG, PNG, WEBP, GIF, atau BMP, maksimal 4 MB.</div>
     @if ($team->foto_path)
         <div class="mt-2">
-            <img class="adm-avatar-lg" src="{{ asset('storage/'.$team->foto_path) }}" alt="{{ $team->nama }}">
+            <img class="adm-avatar-lg" src="{{ \App\Support\DatasetFile::url($team->foto_path) }}" alt="{{ $team->nama }}">
             <div class="small text-muted mt-1">Foto saat ini. Unggah file baru untuk mengganti.</div>
         </div>
     @endif

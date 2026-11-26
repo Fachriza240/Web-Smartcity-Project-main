@@ -7,7 +7,7 @@ return [
     'founded_year' => 2025,
     'address' => 'Fakultas Ilmu Terapan Lt. 1, Telkom University, Jl. Telekomunikasi No.1, Sukapura, Kec. Dayeuhkolot, Kabupaten Bandung, Jawa Barat 40257',
     'address_short' => 'Fakultas Ilmu Terapan Lt. 1, Telkom University, Bandung',
-    'email' => 'smartcity1945@gmail.com',
+    'email' => 'smartcity@telkomuniversity.ac.id',
     'phone' => '081392329432',
     'phone_display' => '+62 813-9232-9432',
     'whatsapp' => '6281392329432',

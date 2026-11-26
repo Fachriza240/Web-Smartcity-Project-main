@@ -34,25 +34,25 @@ trait ValidatesAktivitasDosen
 
         $aturan = array_merge([
             ...DssClassification::rules(),
-            'jenis' => ['required', Rule::in(AktivitasDosen::jenisKeys())],
+            'jenis' => ['nullable', Rule::in(AktivitasDosen::jenisKeys())],
             'judul' => [
                 'required', 'string', 'min:5', 'max:255', new SafeText,
                 Rule::unique('aktivitas_dosen', 'judul')
                     ->where(fn ($q) => $q->where('user_id', $userId)->where('jenis', $jenis)->where('tahun', $tahunInput))
                     ->ignore($aktivitas?->id),
             ],
-            'tahun' => ['required', 'integer', 'min:2000', 'max:' . $tahunSekarang],
+            'tahun' => ['nullable', 'integer', 'min:2000', 'max:' . $tahunSekarang],
             'skala' => $butuhSkala
-                ? ['required', Rule::in(array_keys(AktivitasDosen::skalaList()))]
+                ? ['nullable', Rule::in(array_keys(AktivitasDosen::skalaList()))]
                 : ['nullable'],
             'peran' => $butuhPeran
-                ? ['required', Rule::in(array_keys(AktivitasDosen::peranList()))]
+                ? ['nullable', Rule::in(array_keys(AktivitasDosen::peranList()))]
                 : ['nullable'],
             'sub_jenis' => $butuhSub
-                ? ['required', Rule::in(array_keys(AktivitasDosen::subJenisList($jenis)))]
+                ? ['nullable', Rule::in(array_keys(AktivitasDosen::subJenisList($jenis)))]
                 : ['nullable'],
             'bidang_smart_city' => ['nullable', Rule::in(array_keys(config('dss.bidang_smart_city', [])))],
-            'mitra' => [$butuhMitra ? 'required' : 'nullable', 'string', 'min:2', 'max:150', new SafeText],
+            'mitra' => ['nullable', 'string', 'min:2', 'max:2000', new SafeText],
             'keterangan' => ['nullable', 'string', 'max:1000', new SafeText],
         ], $aturanTambahan);
 
@@ -80,7 +80,7 @@ trait ValidatesAktivitasDosen
 
         $data['skala'] = $butuhSkala ? ($data['skala'] ?? null) : null;
         $data['sub_jenis'] = $butuhSub ? ($data['sub_jenis'] ?? null) : null;
-        $data['peran'] = $butuhPeran ? $data['peran'] : 'anggota';
+        $data['peran'] = $butuhPeran ? ($data['peran'] ?? null) : null;
         $data['mitra'] = $adaMitra ? ($data['mitra'] ?? null) : null;
         $data['bidang_smart_city'] = $data['bidang_smart_city'] ?? null;
         $data['keterangan'] = $data['keterangan'] ?? null;

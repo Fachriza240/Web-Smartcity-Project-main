@@ -21,6 +21,8 @@ class Publication extends Model
     public const STATUS_PUBLISH = 'Publish';
 
     protected $casts = [
+        'dataset_payload' => 'array',
+        'smartcity_contributors' => 'array',
         'sdgs' => 'array',
         'smart_city_pillars' => 'array',
     ];

@@ -26,6 +26,8 @@ class Hki extends Model
     ];
 
     protected $fillable = [
+        'smartcity_contributors',
+        'external_contributors',
         'sdgs',
         'smart_city_pillars',
         'nomor_sertifikat',
@@ -41,6 +43,8 @@ class Hki extends Model
     ];
 
     protected $casts = [
+        'dataset_payload' => 'array',
+        'smartcity_contributors' => 'array',
         'sdgs' => 'array',
         'smart_city_pillars' => 'array',
         'tgl_terbit' => 'date',
@@ -53,6 +57,12 @@ class Hki extends Model
                 $hki->status = self::STATUS_PUBLISH;
             }
         });
+    }
+
+    public function participantDosen()
+    {
+        return User::where('role', 'dosen')->where('registration_status', User::STATUS_APPROVED)
+            ->where(fn ($query) => $query->whereIn('id', $this->smartcity_contributors ?? [])->orWhere('id', $this->user_id));
     }
 
     public function recommender()

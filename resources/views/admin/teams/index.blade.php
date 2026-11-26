@@ -56,7 +56,7 @@
                                     <tr>
                                         <td>
                                             @if($team->foto_path)
-                                                <img class="adm-avatar-sm" src="{{ asset('storage/'.$team->foto_path) }}" alt="{{ $team->nama }}">
+                                                <img class="adm-avatar-sm" src="{{ \App\Support\DatasetFile::url($team->foto_path) }}" alt="{{ $team->nama }}">
                                             @else
                                                 <div class="adm-avatar-sm is-empty">
                                                     <i class="bi bi-person text-secondary"></i>

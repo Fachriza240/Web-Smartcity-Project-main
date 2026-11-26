@@ -38,8 +38,8 @@ class DosenAktivitasController extends Controller
         return view('halaman-dosen.konten.aktivitas-form', [
             'aktivitas' => new AktivitasDosen([
                 'jenis' => in_array($jenis, AktivitasDosen::jenisKeys(), true) ? $jenis : null,
-                'tahun' => (int) date('Y'),
-                'peran' => 'anggota',
+                'tahun' => null,
+                'peran' => null,
                 'status' => AktivitasDosen::STATUS_PUBLISH,
             ]),
             'mode' => 'create',

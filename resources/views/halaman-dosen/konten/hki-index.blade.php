@@ -28,7 +28,7 @@
                     @foreach ($hkis as $h)
                         <tr>
                             <td data-label="Judul">
-                                <strong class="dsn-table__title">{{ $h->judul_sertifikat }}</strong>
+                                <a href="{{ route('hki.show', $h) }}" class="dsn-table__title">{{ $h->judul_sertifikat }}</a>
                                 <span class="dsn-table__sub">No. {{ $h->nomor_sertifikat }}</span>
                                 @unless ($h->isOwnedBy(auth()->user()))
                                     <span class="dsn-coowner"><i class="bi bi-people" aria-hidden="true"></i> Anda tercantum sebagai pencipta. Diinput oleh {{ $h->recommender_name }}</span>
@@ -42,7 +42,7 @@
                             <td data-label="Aksi">
                                 <div class="dsn-actions">
                                     @if ($h->file_sertifikat)
-                                        <a href="{{ asset('storage/'.$h->file_sertifikat) }}" target="_blank" rel="noopener" class="dsn-icon-btn" title="Lihat sertifikat" aria-label="Lihat sertifikat">
+                                        <a href="{{ \App\Support\DatasetFile::url($h->file_sertifikat) }}" target="_blank" rel="noopener" class="dsn-icon-btn" title="Lihat sertifikat" aria-label="Lihat sertifikat">
                                             <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
                                         </a>
                                     @endif

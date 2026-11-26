@@ -134,7 +134,7 @@ class DosenKontenController extends Controller
         app(PublicFileService::class)->save(new Hki, $data, [
             'file_sertifikat' => [$request->file('file_sertifikat'), 'hki/sertifikat'],
         ], function (Hki $saved, array $previous) use ($notifier) {
-            $notifier->sync($saved, Auth::user(), $previous['pencipta'] ?? null);
+            $notifier->sync($saved, Auth::user(), $previous['pencipta'] ?? null, isset($previous['smartcity_contributors']) ? json_decode($previous['smartcity_contributors'], true) : null, $previous['user_id'] ?? null);
         });
 
         return redirect()->route('dosen.hki.index')
@@ -165,7 +165,7 @@ class DosenKontenController extends Controller
         app(PublicFileService::class)->save($h, $data, [
             'file_sertifikat' => [$request->file('file_sertifikat'), 'hki/sertifikat'],
         ], function (Hki $saved, array $previous) use ($notifier) {
-            $notifier->sync($saved, Auth::user(), $previous['pencipta'] ?? null);
+            $notifier->sync($saved, Auth::user(), $previous['pencipta'] ?? null, isset($previous['smartcity_contributors']) ? json_decode($previous['smartcity_contributors'], true) : null, $previous['user_id'] ?? null);
         });
 
         return redirect()->route('dosen.hki.index')
@@ -192,13 +192,13 @@ class DosenKontenController extends Controller
         return $request->validate([
             ...DssClassification::rules(),
             'judul' => ['required', 'string', 'min:5', 'max:200', new SafeText],
-            'penulis' => ['required', 'string', 'min:3', 'max:255', new PersonName],
-            'tahun' => ['required', 'integer', 'min:1900', 'max:' . (date('Y') + 1)],
-            'abstrak' => ['required', 'string', 'min:20', 'max:5000', new SafeText],
-            'kategori' => ['required', Rule::in(Publication::categories())],
+            'penulis' => ['nullable', 'string', 'min:3', 'max:255', new PersonName],
+            'tahun' => ['nullable', 'integer', 'min:1900', 'max:' . (date('Y') + 1)],
+            'abstrak' => ['nullable', 'string', 'min:20', 'max:5000', new SafeText],
+            'kategori' => ['nullable', Rule::in(Publication::categories())],
             'penerbit' => ['nullable', 'string', 'min:2', 'max:200', new SafeText],
             'doi' => ['nullable', 'string', 'max:255', 'regex:/^[A-Za-z0-9.\/:_()\-]+$/'],
-            'pdf' => [$pub ? 'nullable' : 'required', 'file', 'mimes:pdf', 'max:20480'],
+            'pdf' => ['nullable', 'file', 'mimes:pdf', 'max:20480'],
             'thumbnail' => ['nullable', 'image', 'max:4096'],
         ]);
     }
@@ -206,22 +206,24 @@ class DosenKontenController extends Controller
     private function validateHki(Request $request, ?Hki $hki = null): array
     {
         DssClassification::prepare($request);
-        return $request->validate([
+        $data = $request->validate([
             ...DssClassification::rules(),
+            ...\App\Support\HkiParticipants::rules(),
             'nomor_sertifikat' => [
-                'required',
+                'nullable',
                 'string',
                 'min:3',
                 'max:100',
                 'regex:/^[A-Za-z0-9.\/\-\s]+$/',
                 Rule::unique('hkis', 'nomor_sertifikat')->ignore($hki?->id),
             ],
-            'tgl_terbit' => ['required', 'date'],
+            'tgl_terbit' => ['nullable', 'date'],
             'judul_sertifikat' => ['required', 'string', 'min:5', 'max:200', new SafeText],
-            'jenis_sertifikat' => ['required', Rule::in(Hki::JENIS)],
-            'pencipta' => ['required', 'string', 'min:3', 'max:255', new PersonName],
+            'jenis_sertifikat' => ['nullable', Rule::in(Hki::JENIS)],
+            'pencipta' => ['nullable', 'string', 'min:3', 'max:2000', new PersonName],
             'file_sertifikat' => ['nullable', 'file', 'mimes:pdf,doc,docx', 'max:10240'],
         ]);
+        return \App\Support\HkiParticipants::prepare($data, $request, $hki);
     }
 
     private function approvedDosens()

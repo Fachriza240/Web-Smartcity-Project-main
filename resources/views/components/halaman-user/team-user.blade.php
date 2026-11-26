@@ -126,7 +126,7 @@
                         <{{ $tag }} class="sc-team-card {{ $isSample ? 'is-sample' : '' }}" @if ($url) href="{{ $url }}" @endif>
                             <div class="sc-team-card__photo">
                                 @if (! empty($member['foto']))
-                                    <img src="{{ asset('storage/'.$member['foto']) }}" alt="Foto {{ $member['nama'] }}" loading="lazy">
+                                    <img src="{{ \App\Support\DatasetFile::url($member['foto']) }}" alt="Foto {{ $member['nama'] }}" loading="lazy">
                                 @else
                                     <span class="sc-team-card__initial" aria-hidden="true">{{ mb_strtoupper(mb_substr($member['nama'], 0, 1)) }}</span>
                                 @endif

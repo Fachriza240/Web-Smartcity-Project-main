@@ -28,7 +28,7 @@
 
                 @if ($news->thumbnail_path)
                     <figure class="sc-article__cover">
-                        <img src="{{ asset('storage/'.$news->thumbnail_path) }}" alt="{{ $news->judul }}">
+                        <img src="{{ \App\Support\DatasetFile::url($news->thumbnail_path) }}" alt="{{ $news->judul }}">
                     </figure>
                 @endif
 
@@ -51,7 +51,7 @@
                             <a href="{{ route('news.show', $item) }}" class="sc-related__card">
                                 <div class="sc-related__img">
                                     @if ($item->thumbnail_path)
-                                        <img src="{{ asset('storage/'.$item->thumbnail_path) }}" alt="" loading="lazy">
+                                        <img src="{{ \App\Support\DatasetFile::url($item->thumbnail_path) }}" alt="" loading="lazy">
                                     @else
                                         <i class="bi bi-newspaper" aria-hidden="true"></i>
                                     @endif

@@ -60,17 +60,22 @@
                             <tr>
                                 <td class="small fw-semibold">{{ $item->nomor_sertifikat }}</td>
                                 <td>
-                                    <strong>{{ $item->judul_sertifikat }}</strong>
+                                    <a href="{{ route('admin.hki.show', $item) }}"><strong>{{ $item->judul_sertifikat }}</strong></a>
+                                    @if ($item->external_contributors)<div class="small text-break">Dosen non-Smart City/mahasiswa: {{ $item->external_contributors }}</div>@endif
                                     @if($item->file_sertifikat)
                                         <div class="small">
-                                            <a href="{{ asset('storage/'.$item->file_sertifikat) }}" target="_blank">
+                                            <a href="{{ \App\Support\DatasetFile::url($item->file_sertifikat) }}" target="_blank">
                                                 <i class="bi bi-file-earmark-text"></i> Lihat
                                             </a>
                                         </div>
                                     @endif
                                 </td>
                                 <td><span class="badge bg-primary">{{ $item->jenis_sertifikat }}</span></td>
-                                <td class="small">{{ $item->pencipta }}</td>
+                                <td class="small text-break">{{ $item->pencipta }}
+                                    @if ($item->smartcity_contributors)
+                                        <div class="mt-1">Anggota Smart City: {{ $dosens->whereIn('id', $item->smartcity_contributors)->pluck('fullname')->implode('; ') }}</div>
+                                    @endif
+                                </td>
                                 <td class="small">
                                     @if($item->submission_type === 'member')
                                         <span class="badge bg-info text-dark">Member</span><br>

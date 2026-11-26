@@ -156,7 +156,7 @@
                 <div class="mitra-card">
                     <div class="mitra-card__logo-wrap">
                         @if($partner->logo_path)
-                            <img src="{{ asset('storage/'.$partner->logo_path) }}" alt="{{ $partner->nama }}">
+                            <img src="{{ \App\Support\DatasetFile::url($partner->logo_path) }}" alt="{{ $partner->nama }}">
                         @else
                             <div class="mitra-card__logo-placeholder">
                                 <i class="bi bi-building"></i>

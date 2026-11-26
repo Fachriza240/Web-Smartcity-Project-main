@@ -6,12 +6,13 @@
     $editOpen = $errors->any() || session()->hasOldInput();
 @endphp
 
+
 <section class="sc-bio-hero">
     <div class="container">
         <div class="sc-bio-hero__grid">
             <div class="sc-bio-hero__photo">
                 @if ($user->foto)
-                    <img src="{{ asset('storage/'.$user->foto) }}" alt="Foto {{ $user->fullname }}">
+                    <img src="{{ \App\Support\DatasetFile::url($user->foto) }}" alt="Foto {{ $user->fullname }}">
                 @else
                     <span aria-hidden="true">{{ mb_strtoupper(mb_substr($user->fullname, 0, 1)) }}</span>
                 @endif
@@ -56,7 +57,7 @@
                     <div class="prf-edit__photo">
                         <div class="prf-avatar" data-preview-box>
                             @if ($user->foto)
-                                <img src="{{ asset('storage/'.$user->foto) }}" alt="Pratinjau foto profil" data-preview-img>
+                                <img src="{{ \App\Support\DatasetFile::url($user->foto) }}" alt="Pratinjau foto profil" data-preview-img>
                             @else
                                 <span data-preview-initial>{{ mb_strtoupper(mb_substr($user->fullname, 0, 1)) }}</span>
                             @endif
@@ -124,6 +125,7 @@
                     </div>
                 </div>
 
+                <x-dosen-profile-fields :user="$user" :editable="true" />
                 <div class="dsn-form-actions">
                     <button type="submit" class="sc-btn sc-btn--primary" data-confirm-submit="Apakah Anda yakin ingin menyimpan perubahan profil?">
                         <i class="bi bi-save-fill" aria-hidden="true"></i> Simpan Perubahan
@@ -135,6 +137,7 @@
 
         <div class="sc-bio__grid">
             <aside class="sc-bio__aside">
+                <x-dosen-profile-fields :user="$user" />
                 <div class="sc-panel">
                     <h2 class="sc-panel__title">Informasi Akun</h2>
                     <dl class="prf-info">
@@ -248,7 +251,7 @@
                                 <li class="sc-list__item">
                                     <span class="sc-list__year">{{ $item->jenis_sertifikat }}</span>
                                     <div>
-                                        <h3 class="sc-list__title">{{ $item->judul_sertifikat }}</h3>
+                                        <h3 class="sc-list__title"><a href="{{ route('hki.show', $item) }}">{{ $item->judul_sertifikat }}</a></h3>
                                         <p class="sc-list__meta">No. {{ $item->nomor_sertifikat }}{{ $item->tgl_terbit ? ', terbit '.$item->tgl_terbit->translatedFormat('d F Y') : '' }}</p>
                                     </div>
                                 </li>
