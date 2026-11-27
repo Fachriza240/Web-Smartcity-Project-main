@@ -101,13 +101,16 @@ class NewsController extends Controller
 
     private function validatedData(Request $request, ?News $news = null): array
     {
-        return $request->validate([
+        $data = $request->validate([
             'judul' => ['required', 'string', 'min:3', 'max:100', new SafeText],
             'kategori' => ['nullable', Rule::in(News::categories())],
-            'konten' => ['required', 'string', 'min:20', 'max:5000', new SafeText(false)],
-            'thumbnail' => [$news ? 'nullable' : 'required', 'image', 'max:4096'],
-            'status' => ['required', Rule::in(News::statuses())],
+            'konten' => ['nullable', 'string', 'min:20', 'max:5000', new SafeText(false)],
+            'thumbnail' => ['nullable', 'image', 'max:4096'],
+            'status' => ['nullable', Rule::in(News::statuses())],
         ]);
+        $data['status'] = $data['status'] ?? $news?->status ?? News::STATUS_DRAFT;
+
+        return $data;
     }
 
     private function authorizeContentManager(): void

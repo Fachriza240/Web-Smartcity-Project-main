@@ -1,4 +1,5 @@
 @csrf
+<div class="alert alert-info" role="note">Hanya judul proyek yang wajib diisi. Data lainnya dapat dilengkapi kemudian melalui Edit.</div>
 
 <div class="row">
     <div class="col-md-8 mb-3" data-field>
@@ -36,20 +37,20 @@
 </div>
 
 <div class="mb-3" data-field>
-    <label for="deskripsi" class="form-label">Deskripsi <span class="text-danger">*</span></label>
+    <label for="deskripsi" class="form-label">Deskripsi</label>
     <textarea id="deskripsi" name="deskripsi" class="form-control @error('deskripsi') is-invalid @enderror"
-              rows="5" required data-label="Deskripsi" data-rules="required|min:20|max:5000|text">{{ old('deskripsi', $project->deskripsi) }}</textarea>
-    <div class="form-text">Minimal 20 karakter, maksimal 5000 karakter.</div>
+              rows="5" data-label="Deskripsi" data-rules="min:20|max:5000|text">{{ old('deskripsi', $project->deskripsi) }}</textarea>
+    <div class="form-text">Opsional. Jika diisi, minimal 20 karakter dan maksimal 5000 karakter.</div>
     @error('deskripsi')<div class="invalid-feedback d-block" data-error-for="deskripsi">{{ $message }}</div>@enderror
 </div>
 
 <div class="row">
     <div class="col-md-6 mb-3" data-field>
-        <label for="thumbnail" class="form-label">Thumbnail @unless ($project->exists)<span class="text-danger">*</span>@endunless</label>
+        <label for="thumbnail" class="form-label">Thumbnail</label>
         <input type="file" id="thumbnail" name="thumbnail"
                class="form-control @error('thumbnail') is-invalid @enderror"
-               accept="image/*" @if (! $project->exists) required @endif
-               data-label="Thumbnail" data-rules="{{ $project->exists ? '' : 'required|' }}file:jpg,jpeg,png,webp,gif,bmp|filesize:4096">
+               accept="image/*"
+               data-label="Thumbnail" data-rules="file:jpg,jpeg,png,webp,gif,bmp|filesize:4096">
         <div class="form-text">Format JPG, PNG, WEBP, GIF, atau BMP, maksimal 4 MB.</div>
         @if ($project->thumbnail_path)
             <div class="mt-2">
@@ -60,8 +61,8 @@
         @error('thumbnail')<div class="invalid-feedback d-block" data-error-for="thumbnail">{{ $message }}</div>@enderror
     </div>
     <div class="col-md-6 mb-3" data-field>
-        <label for="status" class="form-label">Status <span class="text-danger">*</span></label>
-        <select id="status" name="status" class="form-select @error('status') is-invalid @enderror" required data-label="Status" data-rules="required">
+        <label for="status" class="form-label">Status</label>
+        <select id="status" name="status" class="form-select @error('status') is-invalid @enderror" data-label="Status" data-rules="">
             @foreach ($statuses as $status)
                 <option value="{{ $status }}" @selected(old('status', $project->status) === $status)>{{ $status }}</option>
             @endforeach

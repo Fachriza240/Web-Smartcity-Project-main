@@ -56,7 +56,7 @@
                                         </td>
                                         <td>
                                             <strong>{{ $program->judul }}</strong>
-                                            <div class="small text-muted">{{ \Illuminate\Support\Str::limit($program->deskripsi, 60) }}</div>
+                                            <div class="small text-muted">{{ \Illuminate\Support\Str::limit($program->deskripsi ?? '', 60) }}</div>
                                         </td>
                                         <td>{{ $program->urutan }}</td>
                                         <td>

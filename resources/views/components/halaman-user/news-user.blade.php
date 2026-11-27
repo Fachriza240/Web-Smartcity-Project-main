@@ -368,7 +368,7 @@
                         <a href="{{ route('news.show', $item) }}">{{ $item->judul }}</a>
                     </h3>
                     <p class="news-article__excerpt">
-                        {{ \Illuminate\Support\Str::limit(strip_tags($item->konten), 250) }}
+                        {{ \Illuminate\Support\Str::limit(strip_tags($item->konten ?? ''), 250) }}
                     </p>
                 </div>
             </article>

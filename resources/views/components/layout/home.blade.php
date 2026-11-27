@@ -1182,7 +1182,7 @@
 
                             <div class="card-content {{ $homeGradients[$i % 4] }}">
                                 <h3>{{ $prog->judul }}</h3>
-                                <p>{{ \Illuminate\Support\Str::limit($prog->deskripsi, 100) }}</p>
+                                <p>{{ \Illuminate\Support\Str::limit($prog->deskripsi ?? '', 100) }}</p>
                             </div>
                         </div>
                     </div>
@@ -1262,7 +1262,7 @@
 
                                     <div class="carousel-caption">
                                         <h3>{{ $proj->judul }}</h3>
-                                        <p>{{ \Illuminate\Support\Str::limit($proj->deskripsi, 100) }}</p>
+                                        <p>{{ \Illuminate\Support\Str::limit($proj->deskripsi ?? '', 100) }}</p>
                                     </div>
                                 </div>
                             </div>

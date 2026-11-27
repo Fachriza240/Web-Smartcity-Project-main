@@ -68,7 +68,7 @@
                                         </td>
                                         <td>
                                             <strong>{{ $item->judul }}</strong>
-                                            <div class="small text-muted">{{ \Illuminate\Support\Str::limit(strip_tags($item->konten), 60) }}</div>
+                                            <div class="small text-muted">{{ \Illuminate\Support\Str::limit(strip_tags($item->konten ?? ''), 60) }}</div>
                                         </td>
                                         <td>{{ $item->kategori ?? '-' }}</td>
                                         <td>

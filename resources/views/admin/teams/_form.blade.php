@@ -1,4 +1,5 @@
 @csrf
+<div class="alert alert-info" role="note">Hanya nama anggota tim yang wajib diisi. Data lainnya dapat dilengkapi kemudian melalui Edit.</div>
 <x-dataset-source :record="$team" />
 
 <div class="row">
@@ -21,10 +22,10 @@
 
 <div class="row">
     <div class="col-md-6 mb-3" data-field>
-        <label for="jabatan" class="form-label">Jabatan <span class="text-danger">*</span></label>
+        <label for="jabatan" class="form-label">Jabatan</label>
         <input type="text" id="jabatan" name="jabatan" class="form-control @error('jabatan') is-invalid @enderror"
-               value="{{ old('jabatan', $team->jabatan) }}" required
-               data-label="Jabatan" data-rules="required|min:2|max:100|safe">
+               value="{{ old('jabatan', $team->jabatan) }}"
+               data-label="Jabatan" data-rules="min:2|max:100|safe">
         @error('jabatan')<div class="invalid-feedback d-block" data-error-for="jabatan">{{ $message }}</div>@enderror
     </div>
     <div class="col-md-6 mb-3" data-field>
@@ -38,8 +39,8 @@
 
 <div class="row">
     <div class="col-md-6 mb-3" data-field>
-        <label for="tipe" class="form-label">Tipe <span class="text-danger">*</span></label>
-        <select id="tipe" name="tipe" class="form-select @error('tipe') is-invalid @enderror" required data-label="Tipe" data-rules="required">
+        <label for="tipe" class="form-label">Tipe</label>
+        <select id="tipe" name="tipe" class="form-select @error('tipe') is-invalid @enderror" data-label="Tipe" data-rules="">
             @foreach ($tipes as $tipe)
                 <option value="{{ $tipe }}" @selected(old('tipe', $team->tipe) === $tipe)>{{ $tipe }}</option>
             @endforeach
@@ -47,8 +48,8 @@
         @error('tipe')<div class="invalid-feedback d-block" data-error-for="tipe">{{ $message }}</div>@enderror
     </div>
     <div class="col-md-6 mb-3" data-field>
-        <label for="status" class="form-label">Status <span class="text-danger">*</span></label>
-        <select id="status" name="status" class="form-select @error('status') is-invalid @enderror" required data-label="Status" data-rules="required">
+        <label for="status" class="form-label">Status</label>
+        <select id="status" name="status" class="form-select @error('status') is-invalid @enderror" data-label="Status" data-rules="">
             @foreach ($statuses as $status)
                 <option value="{{ $status }}" @selected(old('status', $team->status) === $status)>{{ $status }}</option>
             @endforeach
@@ -58,10 +59,10 @@
 </div>
 
 <div class="mb-3" data-field>
-    <label for="foto" class="form-label">Foto @unless ($team->exists)<span class="text-danger">*</span>@endunless</label>
+    <label for="foto" class="form-label">Foto</label>
     <input type="file" id="foto" name="foto" class="form-control @error('foto') is-invalid @enderror"
-           accept="image/*" @if (! $team->exists) required @endif
-           data-label="Foto" data-rules="{{ $team->exists ? '' : 'required|' }}file:jpg,jpeg,png,webp,gif,bmp|filesize:4096">
+           accept="image/*"
+           data-label="Foto" data-rules="file:jpg,jpeg,png,webp,gif,bmp|filesize:4096">
     <div class="form-text">Format JPG, PNG, WEBP, GIF, atau BMP, maksimal 4 MB.</div>
     @if ($team->foto_path)
         <div class="mt-2">

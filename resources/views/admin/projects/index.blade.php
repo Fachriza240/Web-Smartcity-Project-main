@@ -69,7 +69,7 @@
                                             <strong>{{ $project->judul }}</strong>
                                             @if($project->deskripsi)
                                                 <div class="small text-muted">
-                                                    {{ \Illuminate\Support\Str::limit($project->deskripsi, 60) }}
+                                                    {{ \Illuminate\Support\Str::limit($project->deskripsi ?? '', 60) }}
                                                 </div>
                                             @endif
                                         </td>

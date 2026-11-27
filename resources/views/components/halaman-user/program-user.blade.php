@@ -318,7 +318,7 @@
                         <div class="prog-card__body">
                             <h3 class="prog-card__title">{{ $program->judul }}</h3>
                             <p class="prog-card__desc">
-                                {{ \Illuminate\Support\Str::limit($program->deskripsi, 150) }}
+                                {{ \Illuminate\Support\Str::limit($program->deskripsi ?? '', 150) }}
                             </p>
                         </div>
                     </div>

@@ -106,20 +106,25 @@ class TeamController extends Controller
 
     private function validatedData(Request $request, ?Team $team = null): array
     {
-        return $request->validate([
+        $data = $request->validate([
             'nama' => ['required', 'string', 'min:3', 'max:100', new PersonName],
-            'jabatan' => ['required', 'string', 'min:2', 'max:100', new SafeText],
+            'jabatan' => ['nullable', 'string', 'min:2', 'max:100', new SafeText],
             'bidang' => ['nullable', 'string', 'min:2', 'max:150', new SafeText],
-            'foto' => [$team ? 'nullable' : 'required', 'image', 'max:4096'],
+            'foto' => ['nullable', 'image', 'max:4096'],
             'email' => ['nullable', 'email:rfc', 'min:6', 'max:254'],
             'telepon' => ['nullable', 'string', 'regex:/^[0-9+\-\s()]{6,20}$/'],
             'linkedin' => ['nullable', 'url', 'max:500'],
             'instagram' => ['nullable', 'string', 'regex:/^@?[A-Za-z0-9._]{1,30}$/'],
             'github' => ['nullable', 'string', 'regex:/^[A-Za-z0-9-]{1,39}$/'],
-            'tipe' => ['required', Rule::in(Team::tipes())],
-            'status' => ['required', Rule::in(Team::statuses())],
+            'tipe' => ['nullable', Rule::in(Team::tipes())],
+            'status' => ['nullable', Rule::in(Team::statuses())],
             'urutan' => ['nullable', 'integer', 'min:0', 'max:9999'],
         ]);
+        $data['status'] = $data['status'] ?? $team?->status ?? Team::STATUS_DRAFT;
+        $data['tipe'] = $data['tipe'] ?? $team?->tipe ?? Team::TIPE_STAFF;
+        $data['urutan'] = $data['urutan'] ?? $team?->urutan ?? 0;
+
+        return $data;
     }
 
     private function authorizeContentManager(): void

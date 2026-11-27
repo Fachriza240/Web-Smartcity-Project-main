@@ -108,18 +108,21 @@ class ProjectController extends Controller
 
     private function validatedData(Request $request, ?Project $project = null): array
     {
-        return $request->validate([
+        $data = $request->validate([
             'judul' => ['required', 'string', 'min:3', 'max:100', new SafeText],
-            'thumbnail' => [$project ? 'nullable' : 'required', 'image', 'max:4096'],
-            'deskripsi' => ['required', 'string', 'min:20', 'max:5000', new SafeText(false)],
+            'thumbnail' => ['nullable', 'image', 'max:4096'],
+            'deskripsi' => ['nullable', 'string', 'min:20', 'max:5000', new SafeText(false)],
             'kategori' => ['nullable', 'string', 'min:2', 'max:100', new SafeText],
             'partner' => ['nullable', 'string', 'min:2', 'max:200', new SafeText],
             'tahun' => ['nullable', 'integer', 'min:1900', 'max:' . (date('Y') + 1)],
             'gallery' => ['nullable', 'array'],
             'gallery.*' => ['image', 'max:4096'],
             'dokumen' => ['nullable', 'file', 'mimes:pdf,doc,docx,ppt,pptx,xls,xlsx,zip,rar', 'max:20480'],
-            'status' => ['required', Rule::in(Project::statuses())],
+            'status' => ['nullable', Rule::in(Project::statuses())],
         ]);
+        $data['status'] = $data['status'] ?? $project?->status ?? Project::STATUS_DRAFT;
+
+        return $data;
     }
 
     private function authorizeContentManager(): void

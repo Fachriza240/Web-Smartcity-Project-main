@@ -1,4 +1,5 @@
 @csrf
+<div class="alert alert-info" role="note">Hanya nama mitra yang wajib diisi. Data lainnya dapat dilengkapi kemudian melalui Edit.</div>
 
 <div class="row">
     <div class="col-md-8 mb-3" data-field>
@@ -36,8 +37,8 @@
         @error('website')<div class="invalid-feedback d-block" data-error-for="website">{{ $message }}</div>@enderror
     </div>
     <div class="col-md-6 mb-3" data-field>
-        <label for="status" class="form-label">Status <span class="text-danger">*</span></label>
-        <select id="status" name="status" class="form-select @error('status') is-invalid @enderror" required data-label="Status" data-rules="required">
+        <label for="status" class="form-label">Status</label>
+        <select id="status" name="status" class="form-select @error('status') is-invalid @enderror" data-label="Status" data-rules="">
             @foreach ($statuses as $status)
                 <option value="{{ $status }}" @selected(old('status', $partner->status) === $status)>{{ $status }}</option>
             @endforeach

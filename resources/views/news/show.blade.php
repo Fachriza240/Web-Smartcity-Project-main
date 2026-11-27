@@ -33,7 +33,7 @@
                 @endif
 
                 <div class="sc-article__content">
-                    {!! nl2br(e($news->konten)) !!}
+                    {!! nl2br(e($news->konten ?? '')) !!}
                 </div>
 
                 <footer class="sc-article__footer">

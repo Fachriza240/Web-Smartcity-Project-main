@@ -97,14 +97,18 @@ class PartnerController extends Controller
 
     private function validatedData(Request $request, ?Partner $partner = null): array
     {
-        return $request->validate([
+        $data = $request->validate([
             'nama' => ['required', 'string', 'min:3', 'max:100', new SafeText],
             'deskripsi' => ['nullable', 'string', 'min:20', 'max:5000', new SafeText(false)],
             'logo' => ['nullable', 'image', 'max:4096'],
             'website' => ['nullable', 'url', 'max:500'],
-            'status' => ['required', Rule::in(Partner::statuses())],
+            'status' => ['nullable', Rule::in(Partner::statuses())],
             'urutan' => ['nullable', 'integer', 'min:0', 'max:9999'],
         ]);
+        $data['status'] = $data['status'] ?? $partner?->status ?? Partner::STATUS_DRAFT;
+        $data['urutan'] = $data['urutan'] ?? $partner?->urutan ?? 0;
+
+        return $data;
     }
 
     private function authorizeContentManager(): void

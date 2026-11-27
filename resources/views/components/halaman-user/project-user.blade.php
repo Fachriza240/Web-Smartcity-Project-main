@@ -365,7 +365,7 @@
                                              alt="{{ $featured->judul }}">
                                         <div class="carousel-caption">
                                             <h5>{{ $featured->judul }}</h5>
-                                            <p>{{ \Illuminate\Support\Str::limit($featured->deskripsi, 120) }}</p>
+                                            <p>{{ \Illuminate\Support\Str::limit($featured->deskripsi ?? '', 120) }}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -384,7 +384,7 @@
                                     @endif
                                     <div class="carousel-caption">
                                         <h5>{{ $featured->judul }}</h5>
-                                        <p>{{ \Illuminate\Support\Str::limit($featured->deskripsi, 120) }}</p>
+                                        <p>{{ \Illuminate\Support\Str::limit($featured->deskripsi ?? '', 120) }}</p>
                                     </div>
                                 </div>
                             </div>
@@ -443,7 +443,7 @@
                         <div class="proj-card__body">
                             <h3 class="proj-card__title">{{ $project->judul }}</h3>
                             <p class="proj-card__desc">
-                                {{ \Illuminate\Support\Str::limit($project->deskripsi, 140) }}
+                                {{ \Illuminate\Support\Str::limit($project->deskripsi ?? '', 140) }}
                             </p>
 
                             @if($project->partner)

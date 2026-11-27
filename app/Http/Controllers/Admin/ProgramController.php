@@ -96,13 +96,17 @@ class ProgramController extends Controller
 
     private function validatedData(Request $request, ?Program $program = null): array
     {
-        return $request->validate([
+        $data = $request->validate([
             'judul' => ['required', 'string', 'min:3', 'max:100', new SafeText],
-            'deskripsi' => ['required', 'string', 'min:20', 'max:5000', new SafeText(false)],
-            'thumbnail' => [$program ? 'nullable' : 'required', 'image', 'max:4096'],
+            'deskripsi' => ['nullable', 'string', 'min:20', 'max:5000', new SafeText(false)],
+            'thumbnail' => ['nullable', 'image', 'max:4096'],
             'urutan' => ['nullable', 'integer', 'min:0', 'max:9999'],
-            'status' => ['required', Rule::in(Program::statuses())],
+            'status' => ['nullable', Rule::in(Program::statuses())],
         ]);
+        $data['status'] = $data['status'] ?? $program?->status ?? Program::STATUS_DRAFT;
+        $data['urutan'] = $data['urutan'] ?? $program?->urutan ?? 0;
+
+        return $data;
     }
 
     private function authorizeContentManager(): void
