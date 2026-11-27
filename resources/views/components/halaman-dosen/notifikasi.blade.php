@@ -34,7 +34,7 @@
                 <div class="dsn-empty">
                     <i class="bi bi-bell-slash" aria-hidden="true"></i>
                     <h3>Belum ada notifikasi</h3>
-                    <p>Notifikasi muncul ketika dosen lain atau admin mencantumkan nama Anda sebagai pencipta HKI.</p>
+                    <p>Notifikasi muncul ketika dosen lain atau admin menambahkan Anda sebagai anggota aktivitas, penulis publikasi, atau pencipta HKI.</p>
                 </div>
             @endforelse
         </div>

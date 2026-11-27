@@ -73,6 +73,7 @@ trait CompletesLogin
 
         $response = match ($user->role) {
             'admin' => redirect('/beranda-admin'),
+            'ketua' => redirect('/ketua/dashboard'),
             'dosen' => redirect('/beranda-dosen'),
             'content_creator' => redirect('/beranda-creator'),
             default => redirect('/'),

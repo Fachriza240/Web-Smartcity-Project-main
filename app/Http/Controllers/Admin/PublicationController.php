@@ -80,7 +80,9 @@ class PublicationController extends Controller
         app(PublicFileService::class)->save(new Publication, $data, [
             'pdf_path' => [$request->file('pdf'), 'publications/pdf'],
             'thumbnail_path' => [$request->file('thumbnail'), 'publications/thumbnails'],
-        ]);
+        ], function ($saved, array $previous) {
+            app(\App\Services\ContentNotifier::class)->sync($saved, Auth::user(), $previous);
+        });
 
         return redirect()->route('admin.publications.index')
             ->with('success', 'Publikasi berhasil ditambahkan.');
@@ -113,7 +115,9 @@ class PublicationController extends Controller
         app(PublicFileService::class)->save($publication, $data, [
             'pdf_path' => [$request->file('pdf'), 'publications/pdf'],
             'thumbnail_path' => [$request->file('thumbnail'), 'publications/thumbnails'],
-        ]);
+        ], function ($saved, array $previous) {
+            app(\App\Services\ContentNotifier::class)->sync($saved, Auth::user(), $previous);
+        });
 
         return redirect()->route('admin.publications.index')
             ->with('success', 'Publikasi berhasil diperbarui.');
@@ -125,7 +129,8 @@ class PublicationController extends Controller
 
         app(PublicFileService::class)->delete(
             $publication,
-            ['pdf_path', 'thumbnail_path']
+            ['pdf_path', 'thumbnail_path'],
+            fn ($saved) => app(\App\Services\ContentNotifier::class)->forget($saved)
         );
 
         return redirect()->route('admin.publications.index')
@@ -137,6 +142,7 @@ class PublicationController extends Controller
         DssClassification::prepare($request);
         $data = $request->validate([
             ...DssClassification::rules(),
+            ...\App\Support\ContentParticipants::rules(),
             'submission_type' => ['nullable', 'in:member,non_member'],
             'user_id' => [
                 'nullable',
@@ -170,7 +176,7 @@ class PublicationController extends Controller
             $data['status'] = Publication::STATUS_PUBLISH;
         }
 
-        return $data;
+        return \App\Support\ContentParticipants::prepare($data, $request, $publication);
     }
 
     private function authorizeContentManager(): void

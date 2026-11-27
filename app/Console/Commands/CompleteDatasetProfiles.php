@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\DB;
 class CompleteDatasetProfiles extends Command
 {
     protected $signature = 'smartcity:complete-profiles';
-    protected $description = 'Pindahkan profil dan anggota HKI impor ke kolom yang dapat diedit';
+    protected $description = 'Pindahkan profil dan anggota konten impor ke kolom yang dapat diedit';
 
     public function handle(): int
     {
@@ -39,9 +39,22 @@ class CompleteDatasetProfiles extends Command
                 }
                 app(HkiNotifier::class)->sync($hki);
             }
+            foreach ([\App\Models\Publication::class => 'R', \App\Models\AktivitasDosen::class => 'Q'] as $model => $column) {
+                foreach ($model::whereNotNull('dataset_key')->get() as $record) {
+                    if ($record->external_contributors === null) {
+                        $names = collect($record->dataset_payload['rows'] ?? [])->pluck($column)->filter()->implode(', ');
+                        $members = \App\Support\ContentParticipants::source($names, $users);
+                        $record->fill([
+                            'smartcity_contributors' => array_values(array_unique(array_merge(\App\Support\ContentParticipants::recipientIds($record), $members['ids']))),
+                            'external_contributors' => $members['external'],
+                        ])->save();
+                    }
+                    app(\App\Services\ContentNotifier::class)->sync($record);
+                }
+            }
             app(DssHitungService::class)->hitungSemua();
         });
-        $this->info('Profil dan anggota HKI diperbarui; notifikasi disinkronkan dan DSS dihitung ulang.');
+        $this->info('Profil dan anggota HKI, publikasi, serta aktivitas diperbarui; notifikasi disinkronkan dan DSS dihitung ulang.');
         return self::SUCCESS;
     }
 }

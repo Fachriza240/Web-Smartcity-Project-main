@@ -17,6 +17,11 @@ class EnsureUserApproved
                 ->with('warning', 'Sesi Anda telah berakhir, silakan login kembali.');
         }
 
+        if ($user->role === 'ketua') {
+            abort_unless($user->registration_status === User::STATUS_APPROVED, 403);
+            return $next($request);
+        }
+
         if ($user->role === 'admin') {
             return $next($request);
         }

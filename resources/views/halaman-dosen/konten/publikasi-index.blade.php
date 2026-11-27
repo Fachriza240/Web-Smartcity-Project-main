@@ -29,7 +29,9 @@
                         <tr>
                             <td data-label="Judul">
                                 <strong class="dsn-table__title">{{ $p->judul }}</strong>
+                                <x-content-member-names :record="$p" :dosens="$dosens" />
                                 <span class="dsn-table__sub">{{ $p->penulis }}{{ $p->doi ? ', DOI '.$p->doi : '' }}</span>
+                                @if ($p->external_contributors)<span class="dsn-table__sub text-break">Dosen non-Smart City/mahasiswa: {{ $p->external_contributors }}</span>@endif
                                 @unless ($p->isOwnedBy(auth()->user()))
                                     <span class="dsn-coowner"><i class="bi bi-people" aria-hidden="true"></i> Anda tercantum sebagai penulis. Diinput oleh {{ $p->recommender_name }}</span>
                                 @endunless

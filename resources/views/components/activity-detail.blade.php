@@ -1,0 +1,10 @@
+@props(['aktivitas'])
+<article class="text-break">
+    <h2>{{ $aktivitas->judul }}</h2>
+    <dl class="row g-2">
+        @foreach (['Dosen penginput / penanggung jawab' => $aktivitas->owner_name, 'Jenis' => $aktivitas->label_jenis, 'Tahun' => $aktivitas->tahun, 'Detail' => $aktivitas->ringkasan, 'Mitra' => $aktivitas->mitra, 'Pilar Smart City' => $aktivitas->label_bidang, 'SDG' => collect($aktivitas->sdgs ?? [])->map(fn ($id) => 'SDG ' . $id)->implode(', '), 'Keterangan' => $aktivitas->keterangan] as $label => $value)
+            <dt class="col-sm-4">{{ $label }}</dt><dd class="col-sm-8" style="white-space: pre-wrap">{{ $value ?: '-' }}</dd>
+        @endforeach
+    </dl>
+    <x-content-contributors :record="$aktivitas" />
+</article>

@@ -71,13 +71,15 @@
                         @forelse ($aktivitas as $item)
                             <tr>
                                 <td class="small">
-                                    <strong>{{ $item->user?->fullname ?? '-' }}</strong>
+                                    <strong>{{ $item->owner_name }}</strong>
                                     @if ($item->user?->prodi)
                                         <div class="text-muted">{{ $item->user->prodi }}</div>
                                     @endif
                                 </td>
                                 <td>
-                                    <strong>{{ $item->judul }}</strong>
+                                    <a href="{{ route('admin.aktivitas-dosen.show', $item) }}"><strong>{{ $item->judul }}</strong></a>
+                                <x-content-member-names :record="$item" :dosens="$dosens" />
+                                    @if ($item->external_contributors)<div class="small text-break">Dosen non-Smart City/mahasiswa: {{ $item->external_contributors }}</div>@endif
                                     @if ($item->mitra)
                                         <div class="small text-muted">Mitra: {{ $item->mitra }}</div>
                                     @endif

@@ -1,10 +1,11 @@
 @php
     $user = auth()->user();
     $isDosen = $user && $user->role === 'dosen' && $user->registration_status === \App\Models\User::STATUS_APPROVED;
-    $isManager = $user && in_array($user->role, ['admin', 'content_creator'], true);
+    $isManager = $user && in_array($user->role, ['admin', 'content_creator', 'ketua'], true);
     $area = $isDosen ? 'dosen' : 'user';
     $dashboardUrl = match ($user?->role) {
         'admin' => url('/beranda-admin'),
+        'ketua' => route('ketua.dashboard'),
         'content_creator' => url('/beranda-creator'),
         default => url('/'),
     };

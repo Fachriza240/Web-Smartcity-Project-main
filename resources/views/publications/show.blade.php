@@ -20,6 +20,7 @@
                             <p class="sc-pub__authors"><i class="bi bi-people" aria-hidden="true"></i> {{ $publication->penulis }}</p>
                         </header>
 
+                        <x-content-contributors :record="$publication" />
                         <h2 class="sc-pub__heading">Abstrak</h2>
                         <div class="sc-article__content">
                             {!! nl2br(e($publication->abstrak)) !!}

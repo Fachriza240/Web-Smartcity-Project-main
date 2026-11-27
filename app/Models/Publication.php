@@ -11,6 +11,8 @@ class Publication extends Model
     use MatchesPersonList;
 
     protected string $personListColumn = 'penulis';
+    use \App\Models\Concerns\HasContentParticipants;
+
     public const CATEGORY_JOURNAL = 'Jurnal';
     public const CATEGORY_CONFERENCE = 'Conference';
     public const CATEGORY_BOOK = 'Buku';
@@ -28,6 +30,8 @@ class Publication extends Model
     ];
 
     protected $fillable = [
+        'smartcity_contributors',
+        'external_contributors',
         'sdgs',
         'smart_city_pillars',
         'user_id',
@@ -64,7 +68,7 @@ class Publication extends Model
         if ($this->submission_type === 'member' && $this->recommender) {
             return $this->recommender->fullname;
         }
-        return $this->recommended_by ?? '-';
+        return $this->recommended_by ?? $this->dataset_payload['previous_owner']['fullname'] ?? '-';
     }
 
     public static function submissionTypes(): array

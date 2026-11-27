@@ -25,7 +25,7 @@ class DosenKontenController extends Controller
             ->latest()
             ->paginate(10);
 
-        return view('halaman-dosen.konten.publikasi-index', compact('publikasi'));
+        return view('halaman-dosen.konten.publikasi-index', ['publikasi' => $publikasi, 'dosens' => $this->approvedDosens()]);
     }
 
     public function publikasiCreate()
@@ -37,6 +37,7 @@ class DosenKontenController extends Controller
                 'user_id' => Auth::id(),
             ]),
             'categories' => Publication::categories(),
+            'dosens' => $this->approvedDosens(),
             'mode' => 'create',
         ]);
     }
@@ -53,7 +54,9 @@ class DosenKontenController extends Controller
         app(PublicFileService::class)->save(new Publication, $data, [
             'pdf_path' => [$request->file('pdf'), 'publications/pdf'],
             'thumbnail_path' => [$request->file('thumbnail'), 'publications/thumbnails'],
-        ]);
+        ], function ($saved, array $previous) {
+            app(\App\Services\ContentNotifier::class)->sync($saved, Auth::user(), $previous);
+        });
 
         return redirect()->route('dosen.publikasi.index')
             ->with('success', 'Publikasi berhasil ditambahkan. Publikasi langsung dipublikasikan dan tampil di halaman publik.');
@@ -66,6 +69,7 @@ class DosenKontenController extends Controller
         return view('halaman-dosen.konten.publikasi-form', [
             'publication' => $p,
             'categories' => Publication::categories(),
+            'dosens' => $this->approvedDosens(),
             'mode' => 'edit',
         ]);
     }
@@ -82,7 +86,9 @@ class DosenKontenController extends Controller
         app(PublicFileService::class)->save($p, $data, [
             'pdf_path' => [$request->file('pdf'), 'publications/pdf'],
             'thumbnail_path' => [$request->file('thumbnail'), 'publications/thumbnails'],
-        ]);
+        ], function ($saved, array $previous) {
+            app(\App\Services\ContentNotifier::class)->sync($saved, Auth::user(), $previous);
+        });
 
         return redirect()->route('dosen.publikasi.index')
             ->with('success', 'Publikasi berhasil diperbarui.');
@@ -92,7 +98,7 @@ class DosenKontenController extends Controller
     {
         $this->authorizeOwnerPublikasi($p);
 
-        app(PublicFileService::class)->delete($p, ['pdf_path', 'thumbnail_path']);
+        app(PublicFileService::class)->delete($p, ['pdf_path', 'thumbnail_path'], fn ($saved) => app(\App\Services\ContentNotifier::class)->forget($saved));
 
         return redirect()->route('dosen.publikasi.index')
             ->with('success', 'Publikasi berhasil dihapus.');
@@ -189,8 +195,9 @@ class DosenKontenController extends Controller
     private function validatePublication(Request $request, ?Publication $pub = null): array
     {
         DssClassification::prepare($request);
-        return $request->validate([
+        $data = $request->validate([
             ...DssClassification::rules(),
+            ...\App\Support\ContentParticipants::rules(),
             'judul' => ['required', 'string', 'min:5', 'max:200', new SafeText],
             'penulis' => ['nullable', 'string', 'min:3', 'max:255', new PersonName],
             'tahun' => ['nullable', 'integer', 'min:1900', 'max:' . (date('Y') + 1)],
@@ -201,6 +208,7 @@ class DosenKontenController extends Controller
             'pdf' => ['nullable', 'file', 'mimes:pdf', 'max:20480'],
             'thumbnail' => ['nullable', 'image', 'max:4096'],
         ]);
+        return \App\Support\ContentParticipants::prepare($data, $request, $pub);
     }
 
     private function validateHki(Request $request, ?Hki $hki = null): array

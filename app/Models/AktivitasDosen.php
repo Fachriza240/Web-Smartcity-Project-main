@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class AktivitasDosen extends Model
 {
+    use \App\Models\Concerns\HasContentParticipants;
+
     public const JENIS_PENELITIAN = 'penelitian';
     public const JENIS_ABDIMAS = 'abdimas';
     public const JENIS_PRODUK = 'produk';
@@ -19,6 +21,8 @@ class AktivitasDosen extends Model
     protected $table = 'aktivitas_dosen';
 
     protected $fillable = [
+        'smartcity_contributors',
+        'external_contributors',
         'sdgs',
         'smart_city_pillars',
         'user_id',
@@ -37,6 +41,7 @@ class AktivitasDosen extends Model
 
     protected $casts = [
         'dataset_payload' => 'array',
+        'smartcity_contributors' => 'array',
         'sdgs' => 'array',
         'smart_city_pillars' => 'array',
         'tahun' => 'integer',
@@ -48,6 +53,11 @@ class AktivitasDosen extends Model
         return $this->belongsTo(User::class);
     }
 
+    public function getOwnerNameAttribute(): string
+    {
+        return $this->user?->fullname ?? $this->dataset_payload['previous_owner']['fullname'] ?? '-';
+    }
+
     public function scopePublished(Builder $query): Builder
     {
         return $query->where('status', self::STATUS_PUBLISH);
@@ -55,7 +65,7 @@ class AktivitasDosen extends Model
 
     public function scopeMilik(Builder $query, User $user): Builder
     {
-        return $query->where('user_id', $user->id);
+        return $query->where(fn (Builder $query) => $query->where('user_id', $user->id)->orWhereJsonContains('smartcity_contributors', (int) $user->id));
     }
 
     public function scopeDalamJendela(Builder $query): Builder

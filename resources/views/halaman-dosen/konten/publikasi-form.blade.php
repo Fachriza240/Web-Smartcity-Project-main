@@ -26,7 +26,7 @@
         <form action="{{ $isCreate ? route('dosen.publikasi.store') : route('dosen.publikasi.update', $publication) }}"
             method="POST" enctype="multipart/form-data" novalidate data-validate>
             @csrf
-<x-dataset-source :record="$publication" />
+
 <div class="alert alert-info" role="note">Hanya judul yang wajib diisi. Usahakan semua data dilengkapi, terutama dosen terkait, kategori atau jenis, tahun atau tanggal, skala, peran, serta SDG dan pilar Smart City untuk mendukung penilaian potensi dosen. Data dapat dilengkapi kembali melalui Edit.</div>
             @unless ($isCreate)
                 @method('PUT')
@@ -119,7 +119,8 @@
                 </div>
             </div>
 
-            <x-dss-classification :record="$publication" />
+            <x-content-participants :record="$publication" :dosens="$dosens" kind="publikasi" />
+<x-dss-classification :record="$publication" />
             <div class="dsn-form-actions">
                 <button type="submit" class="sc-btn sc-btn--primary"
                         data-confirm-submit="{{ $isCreate ? 'Apakah Anda yakin ingin menyimpan publikasi ini?' : 'Apakah Anda yakin ingin menyimpan perubahan?' }}">

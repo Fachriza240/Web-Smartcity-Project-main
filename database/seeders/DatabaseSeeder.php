@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
 
         $this->call([
             AkunSeeder::class,
+            KetuaSmartCitySeeder::class,
             KontenSeeder::class,
             StatistikProyekSeeder::class,
             DssKriteriaSeeder::class,

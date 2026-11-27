@@ -4,6 +4,7 @@
             <h2 class="mb-1">Validasi Registrasi</h2>
             <p class="mb-0">Terima atau tolak pendaftaran akun baru, serta aktifkan atau nonaktifkan akun pengguna.</p>
         </div>
+        <div class="header-actions"><a href="{{ route('admin.dosen-accounts.index') }}" class="btn btn-primary">Kelola Akun Dosen</a></div>
     </div>
 
     <div class="card-admin">

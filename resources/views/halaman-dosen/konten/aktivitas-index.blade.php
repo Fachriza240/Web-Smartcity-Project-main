@@ -53,11 +53,14 @@
                     @foreach ($aktivitas as $item)
                         <tr>
                             <td data-label="Judul">
-                                <strong class="dsn-table__title">{{ $item->judul }}</strong>
+                                <a class="dsn-table__title" href="{{ route('dosen.aktivitas.show', $item) }}">{{ $item->judul }}</a>
+                                <x-content-member-names :record="$item" :dosens="$dosens" />
+                                @unless ($item->isOwnedBy(auth()->user()))<span class="dsn-coowner">Anda tercantum sebagai anggota aktivitas.</span>@endunless
+                                @if ($item->external_contributors)<span class="dsn-table__sub text-break">Dosen non-Smart City/mahasiswa: {{ $item->external_contributors }}</span>@endif
                                 @if ($item->mitra)
                                     <span class="dsn-table__sub">Mitra: {{ $item->mitra }}</span>
                                 @endif
-                                @if ($item->tahun < $tahunMulai)
+                                @if ($item->tahun !== null && $item->tahun < $tahunMulai)
                                     <span class="dsn-table__sub">Di luar jendela penilaian, tidak dihitung.</span>
                                 @endif
                             </td>
@@ -67,6 +70,8 @@
                             <td data-label="Bidang">{{ $item->label_bidang }}</td>
                             <td data-label="Aksi">
                                 <div class="dsn-actions">
+                                    <a href="{{ route('dosen.aktivitas.show', $item) }}" class="dsn-icon-btn" title="Lihat detail" aria-label="Lihat detail aktivitas"><i class="bi bi-eye" aria-hidden="true"></i></a>
+                                    @if ($item->isOwnedBy(auth()->user()))
                                     <a href="{{ route('dosen.aktivitas.edit', $item) }}" class="dsn-icon-btn" title="Edit" aria-label="Edit aktivitas">
                                         <i class="bi bi-pencil" aria-hidden="true"></i>
                                     </a>
@@ -77,6 +82,7 @@
                                             <i class="bi bi-trash" aria-hidden="true"></i>
                                         </button>
                                     </form>
+                                    @else<span class="dsn-readonly">Hanya lihat</span>@endif
                                 </div>
                             </td>
                         </tr>

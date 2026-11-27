@@ -35,7 +35,7 @@ class AktivitasDosenController extends Controller
             })
             ->when(in_array($jenis, AktivitasDosen::jenisKeys(), true), fn ($q) => $q->where('jenis', $jenis))
             ->when(in_array($status, AktivitasDosen::statuses(), true), fn ($q) => $q->where('status', $status))
-            ->when($userId > 0, fn ($q) => $q->where('user_id', $userId))
+            ->when($userId > 0, fn ($q) => $q->where(fn ($members) => $members->where('user_id', $userId)->orWhereJsonContains('smartcity_contributors', $userId)))
             ->when($tahun > 0, fn ($q) => $q->where('tahun', $tahun))
             ->orderByDesc('tahun')
             ->orderByDesc('id')
@@ -48,6 +48,12 @@ class AktivitasDosenController extends Controller
             'statuses' => AktivitasDosen::statuses(),
             'dosens' => $this->dosenTerdaftar(),
         ]);
+    }
+
+    public function show(AktivitasDosen $aktivitas)
+    {
+        $this->authorizeAdmin();
+        return view('admin.aktivitas-dosen.show', compact('aktivitas'));
     }
 
     public function create()
@@ -77,7 +83,9 @@ class AktivitasDosenController extends Controller
             ['user_id' => 'Dosen', 'status' => 'Status']
         );
 
-        AktivitasDosen::create($data);
+        app(\App\Services\PublicFileService::class)->save(new AktivitasDosen, $data, [], function ($saved, array $previous) {
+            app(\App\Services\ContentNotifier::class)->sync($saved, Auth::user(), $previous);
+        });
 
         return redirect()->route('admin.aktivitas-dosen.index')
             ->with('success', 'Aktivitas dosen berhasil ditambahkan.');
@@ -106,7 +114,9 @@ class AktivitasDosenController extends Controller
             ['user_id' => 'Dosen', 'status' => 'Status']
         );
 
-        $aktivitas->update($data);
+        app(\App\Services\PublicFileService::class)->save($aktivitas, $data, [], function ($saved, array $previous) {
+            app(\App\Services\ContentNotifier::class)->sync($saved, Auth::user(), $previous);
+        });
 
         return redirect()->route('admin.aktivitas-dosen.index')
             ->with('success', 'Aktivitas dosen berhasil diperbarui.');
@@ -116,7 +126,7 @@ class AktivitasDosenController extends Controller
     {
         $this->authorizeAdmin();
 
-        $aktivitas->delete();
+        app(\App\Services\PublicFileService::class)->delete($aktivitas, [], fn ($saved) => app(\App\Services\ContentNotifier::class)->forget($saved));
 
         return redirect()->route('admin.aktivitas-dosen.index')
             ->with('success', 'Aktivitas dosen berhasil dihapus.');

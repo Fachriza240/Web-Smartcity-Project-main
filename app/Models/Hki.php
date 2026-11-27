@@ -75,7 +75,7 @@ class Hki extends Model
         if ($this->submission_type === 'member' && $this->recommender) {
             return $this->recommender->fullname;
         }
-        return $this->recommended_by ?? '-';
+        return $this->recommended_by ?? $this->dataset_payload['previous_owner']['fullname'] ?? '-';
     }
 
     public static function statuses(): array

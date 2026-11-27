@@ -1,0 +1,11 @@
+.ketua-stats .adm-stat {
+    height: 100%;
+}
+
+.ketua-stats .adm-stat__top > div:first-child {
+    min-width: 0;
+}
+
+.ketua-stats .adm-stat__label {
+    overflow-wrap: anywhere;
+}

@@ -18,6 +18,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->prependToPriorityList(
+            \Illuminate\Routing\Middleware\SubstituteBindings::class,
+            \App\Http\Middleware\EnsureKetuaReadOnly::class
+        );
         $middleware->alias([
             'role' => EnsureRole::class,
             'approved' => EnsureUserApproved::class,
@@ -25,6 +29,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->web(append: [
             EnsureAccountActive::class,
+            \App\Http\Middleware\EnsureKetuaReadOnly::class,
             ResolveRolePaths::class,
         ]);
 

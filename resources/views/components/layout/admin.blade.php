@@ -16,6 +16,9 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="{{ asset('css/admin.css') }}" rel="stylesheet">
     <link href="{{ asset('css/responsive.css') }}" rel="stylesheet">
+    @if (auth()->user()?->role === 'ketua')
+        <link href="{{ asset('css/ketua.css') }}" rel="stylesheet">
+    @endif
     <script>
         (function () {
                     try {

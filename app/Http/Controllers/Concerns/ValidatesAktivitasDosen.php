@@ -34,6 +34,7 @@ trait ValidatesAktivitasDosen
 
         $aturan = array_merge([
             ...DssClassification::rules(),
+            ...\App\Support\ContentParticipants::rules(),
             'jenis' => ['nullable', Rule::in(AktivitasDosen::jenisKeys())],
             'judul' => [
                 'required', 'string', 'min:5', 'max:255', new SafeText,
@@ -86,6 +87,6 @@ trait ValidatesAktivitasDosen
         $data['keterangan'] = $data['keterangan'] ?? null;
         $data['berkelanjutan'] = $jenis === AktivitasDosen::JENIS_ABDIMAS && $request->boolean('berkelanjutan');
 
-        return $data;
+        return \App\Support\ContentParticipants::prepare($data, $request, $aktivitas);
     }
 }

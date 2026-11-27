@@ -72,11 +72,12 @@
                                         </td>
                                         <td>
                                             <strong>{{ $publication->judul }}</strong>
+                                            @if ($publication->external_contributors)<div class="small text-break">Dosen non-Smart City/mahasiswa: {{ $publication->external_contributors }}</div>@endif
                                             @if($publication->doi)
                                                 <div class="small text-muted">DOI: {{ $publication->doi }}</div>
                                             @endif
                                         </td>
-                                        <td>{{ $publication->penulis }}</td>
+                                        <td>{{ $publication->penulis }}<x-content-member-names :record="$publication" :dosens="$dosens" /></td>
                                         <td>{{ $publication->tahun }}</td>
                                         <td>{{ $publication->kategori }}</td>
                                         <td>

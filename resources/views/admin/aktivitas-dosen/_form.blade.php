@@ -1,5 +1,5 @@
 @csrf
-<x-dataset-source :record="$aktivitas" />
+
 <div class="alert alert-info" role="note">Hanya judul yang wajib diisi. Usahakan semua data dilengkapi, terutama dosen terkait, kategori atau jenis, tahun atau tanggal, skala, peran, serta SDG dan pilar Smart City untuk mendukung penilaian potensi dosen. Data dapat dilengkapi kembali melalui Edit.</div>
 
 @use('App\Models\AktivitasDosen')
@@ -134,6 +134,7 @@
     </div>
 </div>
 
+<x-content-participants :record="$aktivitas" :dosens="$dosens" kind="aktivitas" />
 <x-dss-classification :record="$aktivitas" />
 <div class="d-flex gap-2 mt-1">
     <button type="submit" class="btn btn-success"

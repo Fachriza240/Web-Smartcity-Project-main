@@ -120,6 +120,7 @@ Route::middleware('approved')->group(function () {
             Route::get('/aktivitas', 'index')->name('aktivitas.index');
             Route::get('/aktivitas/create', 'create')->name('aktivitas.create');
             Route::post('/aktivitas', 'store')->name('aktivitas.store');
+            Route::get('/aktivitas/{aktivitas}', 'show')->whereNumber('aktivitas')->name('aktivitas.show');
             Route::get('/aktivitas/{aktivitas}/edit', 'edit')->name('aktivitas.edit');
             Route::put('/aktivitas/{aktivitas}', 'update')->name('aktivitas.update');
             Route::delete('/aktivitas/{aktivitas}', 'destroy')->name('aktivitas.destroy');
@@ -148,6 +149,7 @@ Route::middleware('role:admin,content_creator')->group(function () {
 });
 
 Route::middleware(['auth', 'approved'])->prefix('{panel}')->where(['panel' => 'admin|creator'])->name('admin.')->group(function () {
+    Route::resource('/dosen-accounts', \App\Http\Controllers\Admin\DosenAccountController::class)->parameters(['dosen-accounts'=>'dosen'])->middleware('role:admin');
     Route::get('/validasi-registrasi', [ValidationController::class, 'index'])->name('validasi.index');
     Route::post('/validasi-registrasi/{id}/approve', [ValidationController::class, 'approve'])->name('validasi.approve');
     Route::post('/validasi-registrasi/{id}/reject', [ValidationController::class, 'reject'])->name('validasi.reject');
@@ -183,6 +185,7 @@ Route::middleware(['auth', 'approved'])->prefix('{panel}')->where(['panel' => 'a
     });
 
     Route::middleware('role:admin')->controller(AdminAktivitasDosenController::class)->prefix('/aktivitas-dosen')->name('aktivitas-dosen.')->group(function () {
+        Route::get('/{aktivitas}', 'show')->whereNumber('aktivitas')->name('show');
         Route::get('/', 'index')->name('index');
         Route::get('/create', 'create')->name('create');
         Route::post('/', 'store')->name('store');
@@ -213,3 +216,12 @@ Route::middleware(['auth', 'approved'])->prefix('{panel}')->where(['panel' => 'a
     Route::get('/settings', [SettingsController::class, 'index'])->name('settings');
 });
 Route::get('/hki/{hki}', \App\Http\Controllers\HkiDetailController::class)->whereNumber('hki')->name('hki.show');
+
+Route::middleware(['auth', 'role:ketua', 'approved'])->prefix('ketua')->name('ketua.')->group(function () {
+    Route::get('/dashboard', [\App\Http\Controllers\KetuaController::class, 'dashboard'])->name('dashboard');
+    Route::get('/data/{entity}', [\App\Http\Controllers\KetuaController::class, 'index'])->name('data');
+    Route::get('/data/{entity}/{id}', [\App\Http\Controllers\KetuaController::class, 'show'])->whereNumber('id')->name('detail');
+    Route::get('/dss', [\App\Http\Controllers\KetuaController::class, 'dss'])->name('dss');
+    Route::get('/dss/{id}', [\App\Http\Controllers\KetuaController::class, 'hasil'])->whereNumber('id')->name('hasil');
+    Route::get('/akun', [\App\Http\Controllers\KetuaController::class, 'akun'])->name('akun');
+});

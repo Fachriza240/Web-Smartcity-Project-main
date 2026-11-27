@@ -52,7 +52,7 @@ class SeederLengkapTest extends TestCase
     {
         $this->seed();
 
-        $this->assertSame(14, User::count());
+        $this->assertSame(15, User::count());
         $this->assertSame(5, User::where('registration_status', User::STATUS_PENDING)->count());
         $this->assertSame(2, User::where('registration_status', User::STATUS_REJECTED)->whereNotNull('rejection_reason')->count());
         $this->assertSame('admin', $this->akun('smartcity1945@gmail.com')->role);
@@ -138,7 +138,7 @@ class SeederLengkapTest extends TestCase
 
         $this->seed();
 
-        $this->assertSame(14, User::count());
+        $this->assertSame(15, User::count());
         $this->assertSame($sebelum, $this->jumlahKonten());
 
         $dosenB = User::where('nip', '198501012015011002')->firstOrFail();

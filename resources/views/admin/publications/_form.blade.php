@@ -1,5 +1,5 @@
 @csrf
-<x-dataset-source :record="$publication" />
+
 <div class="alert alert-info" role="note">Hanya judul yang wajib diisi. Usahakan semua data dilengkapi, terutama dosen terkait, kategori atau jenis, tahun atau tanggal, skala, peran, serta SDG dan pilar Smart City untuk mendukung penilaian potensi dosen. Data dapat dilengkapi kembali melalui Edit.</div>
 
 @php
@@ -157,6 +157,7 @@
     </div>
 </div>
 
+<x-content-participants :record="$publication" :dosens="$dosens" kind="publikasi" />
 <x-dss-classification :record="$publication" />
 <div class="d-flex gap-2">
     <button type="submit" class="btn btn-success"

@@ -69,6 +69,7 @@ class SmartCityDatasetImporter
 
             foreach ($sheets['Publikasi'] ?? [] as $row) {
                 $owner = $this->owner($row);
+                $members = \App\Support\ContentParticipants::source($this->text($row, 'R') ?? '', $this->roster);
                 $data = [
                     'judul' => $this->text($row, 'C'),
                     'penulis' => $this->text($row, 'D'),
@@ -79,7 +80,8 @@ class SmartCityDatasetImporter
                     'doi' => preg_replace('~^https?://(?:dx\.)?doi\.org/~i', '', $this->text($row, 'I') ?? '') ?: null,
                     'pdf_path' => $this->file($row, 'N'),
                     'thumbnail_path' => $this->file($row, 'O'),
-                    'smartcity_contributors' => $this->contributors($row, ['A', 'D', 'R']),
+                    'smartcity_contributors' => array_values(array_unique(array_merge($this->contributors($row, ['A', 'D', 'R']), $members['ids']))),
+                    'external_contributors' => $members['external'],
                 ] + $this->classification($row, ['J', 'K'], ['L', 'M']) + $this->ownership($row, $owner);
                 $record = Publication::where('dataset_key', sha1('Publikasi:' . $row['_row']))->first();
                 $record ??= Publication::whereRaw('LOWER(judul) = ?', [mb_strtolower($data['judul'])])
@@ -107,11 +109,14 @@ class SmartCityDatasetImporter
             }
             foreach ($sheets['Aktivitas'] ?? [] as $row) {
                 $owner = $this->owner($row);
+                $members = \App\Support\ContentParticipants::source($this->text($row, 'Q') ?? '', $this->roster);
                 $jenis = array_search($this->text($row, 'D'), AktivitasDosen::jenisList(), true) ?: null;
                 $subjenis = array_search($this->text($row, 'H'), AktivitasDosen::subJenisList((string) $jenis), true) ?: null;
                 $data = [
                     'user_id' => $owner?->id,
                     'judul' => $this->text($row, 'C'),
+                    'smartcity_contributors' => array_values(array_unique(array_merge($this->contributors($row, ['A', 'Q']), $members['ids']))),
+                    'external_contributors' => $members['external'],
                     'jenis' => $jenis,
                     'tahun' => $this->integer($row, 'E'),
                     'skala' => array_search($this->text($row, 'F'), AktivitasDosen::skalaList(), true) ?: null,

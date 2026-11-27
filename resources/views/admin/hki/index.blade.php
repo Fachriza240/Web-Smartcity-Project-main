@@ -79,7 +79,7 @@
                                 <td class="small">
                                     @if($item->submission_type === 'member')
                                         <span class="badge bg-info text-dark">Member</span><br>
-                                        {{ $item->recommender?->fullname ?? '-' }}
+                                        {{ $item->recommender_name }}
                                     @else
                                         <span class="badge bg-secondary">Non-Member</span><br>
                                         {{ $item->recommended_by ?? '-' }}

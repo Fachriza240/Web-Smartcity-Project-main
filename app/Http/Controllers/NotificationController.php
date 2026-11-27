@@ -30,6 +30,17 @@ class NotificationController extends Controller
             return redirect()->route('dosen.status');
         }
 
+        $data = $notification->data;
+        if (($data['jenis'] ?? null) === 'publikasi') {
+            $record = \App\Models\Publication::forDosen($request->user())->whereKey($data['content_id'] ?? 0)->first();
+            return $record && $record->status === 'Publish'
+                ? redirect()->route('publications.show', $record)
+                : redirect()->route('dosen.publikasi.index');
+        }
+        if (($data['jenis'] ?? null) === 'aktivitas') {
+            $record = \App\Models\AktivitasDosen::milik($request->user())->whereKey($data['content_id'] ?? 0)->first();
+            return $record ? redirect()->route('dosen.aktivitas.show', $record) : redirect()->route('dosen.aktivitas.index');
+        }
         return redirect()->route('dosen.hki.index');
     }
 

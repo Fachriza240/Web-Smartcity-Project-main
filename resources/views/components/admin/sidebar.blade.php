@@ -1,11 +1,13 @@
 @php
     $role = auth()->user()?->role;
     $isAdmin = $role === 'admin';
+    $isKetua = $role === 'ketua';
     $dashboard = $isAdmin ? '/beranda-admin' : '/beranda-creator';
     $menus = [
         'Menu Utama' => array_filter([
             ['label' => 'Dashboard', 'icon' => 'bi-speedometer2', 'url' => url($dashboard), 'active' => request()->is(ltrim($dashboard, '/'))],
             $isAdmin ? ['label' => 'Validasi Registrasi', 'icon' => 'bi-person-check', 'url' => route('admin.validasi.index'), 'active' => request()->routeIs('admin.validasi.*')] : null,
+            $isAdmin ? ['label'=>'Akun Dosen', 'icon'=>'bi-person-vcard', 'url'=>route('admin.dosen-accounts.index'), 'active'=>request()->routeIs('admin.dosen-accounts.*')] : null,
         ]),
         'Kelola Konten' => array_filter([
             ['label' => 'Program', 'icon' => 'bi-layers', 'url' => route('admin.programs.index'), 'active' => request()->routeIs('admin.programs.*')],
@@ -29,13 +31,24 @@
             ['label' => 'Lihat Website', 'icon' => 'bi-box-arrow-up-right', 'url' => url('/'), 'active' => false, 'external' => true],
         ],
     ];
+    if ($isKetua) {
+        $menus = [
+            'Menu Utama' => [['label'=>'Dashboard', 'icon'=>'bi-speedometer2', 'url'=>route('ketua.dashboard'), 'active'=>request()->routeIs('ketua.dashboard')]],
+            'Lihat Data' => collect(\App\Support\KetuaData::definitions())->map(fn ($info, $entity) => ['label'=>$info[1], 'icon'=>'bi-journal-text', 'url'=>route('ketua.data', $entity), 'active'=>request()->route('entity') === $entity])->values()->all(),
+            'Sistem Pendukung Keputusan' => [['label'=>'Hasil AHP-SAW', 'icon'=>'bi-trophy', 'url'=>route('ketua.dss'), 'active'=>request()->routeIs('ketua.dss', 'ketua.hasil')]],
+            'Lainnya' => [
+                ['label'=>'Akun Saya', 'icon'=>'bi-person', 'url'=>route('ketua.akun'), 'active'=>request()->routeIs('ketua.akun')],
+                ['label'=>'Lihat Website', 'icon'=>'bi-box-arrow-up-right', 'url'=>url('/'), 'active'=>false, 'external'=>true],
+            ],
+        ];
+    }
     $menus = array_filter($menus);
 @endphp
 
 <aside class="sidebar" id="admSidebar" aria-label="Menu panel">
     <div class="brand">
-        <div class="brand-logo">{{ $isAdmin ? 'A' : 'C' }}</div>
-        <h4 class="mb-0">{{ $isAdmin ? 'Panel Admin' : 'Panel Creator' }}</h4>
+        <div class="brand-logo">{{ $isKetua ? 'K' : ($isAdmin ? 'A' : 'C') }}</div>
+        <h4 class="mb-0">{{ $isKetua ? 'Panel Ketua' : ($isAdmin ? 'Panel Admin' : 'Panel Creator') }}</h4>
         <button type="button" class="adm-sidebar-close" id="sidebarClose" aria-label="Tutup menu">
             <i class="bi bi-x-lg" aria-hidden="true"></i>
         </button>

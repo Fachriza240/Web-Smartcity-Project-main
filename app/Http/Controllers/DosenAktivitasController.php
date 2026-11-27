@@ -25,10 +25,17 @@ class DosenAktivitasController extends Controller
 
         return view('halaman-dosen.konten.aktivitas-index', [
             'aktivitas' => $aktivitas,
+            'dosens' => \App\Support\ContentParticipants::dosens(),
             'jenisList' => AktivitasDosen::jenisList(),
             'jenisDipilih' => $jenisDipilih,
             'tahunMulai' => AktivitasDosen::tahunMulai(),
         ]);
+    }
+
+    public function show(AktivitasDosen $aktivitas)
+    {
+        abort_unless(AktivitasDosen::milik(Auth::user())->whereKey($aktivitas->id)->exists(), 404);
+        return view('halaman-dosen.konten.aktivitas-show', compact('aktivitas'));
     }
 
     public function create(Request $request)
@@ -42,6 +49,7 @@ class DosenAktivitasController extends Controller
                 'peran' => null,
                 'status' => AktivitasDosen::STATUS_PUBLISH,
             ]),
+            'dosens' => \App\Support\ContentParticipants::dosens(),
             'mode' => 'create',
             'tahunMulai' => AktivitasDosen::tahunMulai(),
         ]);
@@ -53,7 +61,9 @@ class DosenAktivitasController extends Controller
         $data['user_id'] = Auth::id();
         $data['status'] = AktivitasDosen::STATUS_PUBLISH;
 
-        AktivitasDosen::create($data);
+        app(\App\Services\PublicFileService::class)->save(new AktivitasDosen, $data, [], function ($saved, array $previous) {
+            app(\App\Services\ContentNotifier::class)->sync($saved, Auth::user(), $previous);
+        });
 
         return redirect()->route('dosen.aktivitas.index')
             ->with('success', 'Aktivitas berhasil ditambahkan.');
@@ -65,6 +75,7 @@ class DosenAktivitasController extends Controller
 
         return view('halaman-dosen.konten.aktivitas-form', [
             'aktivitas' => $aktivitas,
+            'dosens' => \App\Support\ContentParticipants::dosens(),
             'mode' => 'edit',
             'tahunMulai' => AktivitasDosen::tahunMulai(),
         ]);
@@ -77,7 +88,9 @@ class DosenAktivitasController extends Controller
         $data = $this->validasiAktivitas($request, $aktivitas, Auth::id());
         $data['status'] = AktivitasDosen::STATUS_PUBLISH;
 
-        $aktivitas->update($data);
+        app(\App\Services\PublicFileService::class)->save($aktivitas, $data, [], function ($saved, array $previous) {
+            app(\App\Services\ContentNotifier::class)->sync($saved, Auth::user(), $previous);
+        });
 
         return redirect()->route('dosen.aktivitas.index')
             ->with('success', 'Aktivitas berhasil diperbarui.');
@@ -87,7 +100,7 @@ class DosenAktivitasController extends Controller
     {
         $this->authorizeOwner($aktivitas);
 
-        $aktivitas->delete();
+        app(\App\Services\PublicFileService::class)->delete($aktivitas, [], fn ($saved) => app(\App\Services\ContentNotifier::class)->forget($saved));
 
         return redirect()->route('dosen.aktivitas.index')
             ->with('success', 'Aktivitas berhasil dihapus.');
