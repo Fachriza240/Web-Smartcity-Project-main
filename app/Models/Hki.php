@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 class Hki extends Model
 {
     use MatchesPersonList;
+    use \App\Models\Concerns\HasContentParticipants;
 
     protected string $personListColumn = 'pencipta';
     public const STATUS_DRAFT   = 'Draft';

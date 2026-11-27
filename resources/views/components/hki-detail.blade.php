@@ -6,7 +6,7 @@
             <dt class="col-sm-4">{{ $label }}</dt><dd class="col-sm-8">{{ $value ?: '-' }}</dd>
         @endforeach
         <dt class="col-sm-4">Anggota dosen Smart City</dt>
-        <dd class="col-sm-8">{{ $hki->participantDosen()->pluck('fullname')->implode('; ') ?: '-' }}</dd>
+        <dd class="col-sm-8">{{ $hki->participantNames()->implode('; ') ?: '-' }}</dd>
         <dt class="col-sm-4">Dosen non-Smart City / mahasiswa</dt>
         <dd class="col-sm-8" style="white-space: pre-wrap">{{ $hki->external_contributors ?: '-' }}</dd>
         <dt class="col-sm-4">Pilar Smart City</dt>

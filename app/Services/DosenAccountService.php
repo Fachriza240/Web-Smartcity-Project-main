@@ -36,11 +36,13 @@ class DosenAccountService
             foreach ($query->lockForUpdate()->get() as $record) {
                 $ids = ContentParticipants::recipientIds($record);
                 $record->forceFill(['smartcity_contributors'=>array_values(array_filter($ids, fn ($id) => $id !== (int) $user->id))]);
+                $payload = $record->dataset_payload ?? [];
+                $payload['previous_contributors'][(string) $user->id] = ['id'=>$user->id, 'fullname'=>$user->fullname];
                 if ((int) $record->user_id === (int) $user->id) {
-                    $payload = $record->dataset_payload ?? [];
                     $payload['previous_owner'] = ['id'=>$user->id, 'fullname'=>$user->fullname];
-                    $record->forceFill(['user_id'=>null, 'dataset_payload'=>$payload]);
+                    $record->forceFill(['user_id'=>null]);
                 }
+                $record->forceFill(['dataset_payload'=>$payload]);
                 $record->save();
             }
         }

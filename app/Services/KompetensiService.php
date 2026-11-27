@@ -68,7 +68,7 @@ class KompetensiService
                 'judul' => (string) $a->judul,
                 'tahun' => (int) $a->tahun,
                 'skala' => $a->skala,
-                'peran' => (string) $a->peran,
+                'peran' => $a->isOwnedBy($user) ? (string) $a->peran : 'anggota',
                 'sub_jenis' => $a->sub_jenis,
                 'bidang_smart_city' => $a->bidang_smart_city,
                 'mitra' => $a->mitra,

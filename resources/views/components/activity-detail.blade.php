@@ -6,5 +6,8 @@
             <dt class="col-sm-4">{{ $label }}</dt><dd class="col-sm-8" style="white-space: pre-wrap">{{ $value ?: '-' }}</dd>
         @endforeach
     </dl>
+    @if (in_array($aktivitas->jenis, ['penelitian', 'abdimas', 'produk'], true))
+        <p class="text-body-secondary">Peran pada detail berlaku bagi dosen utama. Dosen tambahan dihitung sebagai anggota dalam penilaian DSS.</p>
+    @endif
     <x-content-contributors :record="$aktivitas" />
 </article>

@@ -14,6 +14,37 @@ class ContentParticipantsTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_peran_anggota_aktivitas_tidak_mengikuti_peran_dosen_utama(): void
+    {
+        $owner = $this->lecturer('Dosen Utama');
+        $member = $this->lecturer('Dosen Anggota');
+        $service = app(KompetensiService::class);
+
+        foreach (['penelitian' => ['C1', 'nasional', null], 'abdimas' => ['C2', 'nasional', null], 'produk' => ['C3', null, 'aplikasi']] as $jenis => [$kode, $skala, $sub]) {
+            $activity = AktivitasDosen::create([
+                'judul' => 'Kegiatan bersama ' . $jenis, 'jenis' => $jenis,
+                'user_id' => $owner->id, 'smartcity_contributors' => [$owner->id, $member->id],
+                'peran' => 'ketua', 'skala' => $skala, 'sub_jenis' => $sub,
+                'tahun' => now()->year, 'status' => 'Publish',
+            ]);
+            $base = (float) config('dss.rubrik.' . $jenis . '.' . ($skala ?? $sub));
+            $this->assertSame('ketua', $service->kumpulkanData($owner)['aktivitas'][0]['peran']);
+            $this->assertSame('anggota', $service->kumpulkanData($member)['aktivitas'][0]['peran']);
+            $this->assertSame($base, $service->analisis($owner)['poin'][$kode]);
+            $this->assertSame(round($base * 0.6, 4), $service->analisis($member)['poin'][$kode]);
+
+            $activity->update(['peran' => 'anggota']);
+            $this->assertSame(round($base * 0.6, 4), $service->analisis($owner)['poin'][$kode]);
+            $activity->update(['peran' => null]);
+            $this->assertSame(0.0, $service->analisis($owner)['poin'][$kode]);
+            $this->assertSame(round($base * 0.6, 4), $service->analisis($member)['poin'][$kode]);
+
+            $activity->update(['user_id' => null, 'smartcity_contributors' => [$member->id], 'peran' => 'ketua']);
+            $this->assertSame(round($base * 0.6, 4), $service->analisis($member)['poin'][$kode]);
+            $activity->delete();
+        }
+    }
+
     private function lecturer(string $name): User
     {
         return User::factory()->create(['fullname' => $name, 'role' => 'dosen', 'registration_status' => 'approved']);

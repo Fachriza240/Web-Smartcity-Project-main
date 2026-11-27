@@ -12,4 +12,16 @@ trait HasContentParticipants
         return User::where('role', 'dosen')->where('registration_status', User::STATUS_APPROVED)
             ->whereIn('id', ContentParticipants::recipientIds($this));
     }
+
+    public function participantNames(?\Illuminate\Support\Collection $dosens = null): \Illuminate\Support\Collection
+    {
+        $names = $dosens === null
+            ? $this->participantDosen()->pluck('fullname')
+            : $dosens->whereIn('id', ContentParticipants::recipientIds($this))->pluck('fullname');
+        $payload = $this->dataset_payload ?? [];
+        $previous = collect($payload['previous_contributors'] ?? [])->pluck('fullname');
+
+        return $names->concat($previous)->push($payload['previous_owner']['fullname'] ?? null)
+            ->filter()->unique()->values();
+    }
 }

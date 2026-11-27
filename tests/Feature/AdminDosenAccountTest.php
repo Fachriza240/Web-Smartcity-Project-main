@@ -20,6 +20,43 @@ class AdminDosenAccountTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_hapus_anggota_menyimpan_nama_pada_semua_karya_dan_detail(): void
+    {
+        $admin = $this->admin();
+        $owner = User::factory()->create(['fullname'=>'Dosen Utama', 'role'=>'dosen', 'registration_status'=>'approved']);
+        $member = User::factory()->create(['fullname'=>'Dosen Riwayat', 'role'=>'dosen', 'registration_status'=>'approved']);
+        $data = ['user_id'=>$owner->id, 'smartcity_contributors'=>[$member->id], 'external_contributors'=>'Mahasiswa Satu'];
+        $publication = Publication::create($data + ['judul'=>'Publikasi Bersama', 'submission_type'=>'member']);
+        $hki = Hki::create($data + ['judul_sertifikat'=>'HKI Bersama', 'submission_type'=>'member']);
+        $activity = AktivitasDosen::create($data + ['judul'=>'Aktivitas Bersama', 'jenis'=>'penelitian', 'status'=>'Publish']);
+        $publication->forceFill(['dataset_payload'=>['source'=>'tetap tersimpan']])->save();
+
+        $this->actingAs($admin)->delete('/admin/dosen-accounts/' . $member->id)->assertRedirect();
+        foreach ([$publication, $hki, $activity] as $record) {
+            $record->refresh();
+            $this->assertSame($owner->id, $record->user_id);
+            $this->assertNotContains($member->id, $record->smartcity_contributors);
+            $this->assertSame('Dosen Riwayat', $record->dataset_payload['previous_contributors'][$member->id]['fullname']);
+            $this->assertSame('Mahasiswa Satu', $record->external_contributors);
+            $this->assertSame(['Dosen Utama', 'Dosen Riwayat'], $record->participantNames()->all());
+            $this->assertSame([$owner->id], $record->participantDosen()->pluck('id')->all());
+            $html = view('components.content-member-names', ['record'=>$record, 'dosens'=>User::where('role', 'dosen')->get()])->render();
+            $this->assertStringContainsString('Dosen Riwayat', $html);
+        }
+        $this->assertSame('tetap tersimpan', $publication->dataset_payload['source']);
+        foreach ([['components.content-contributors', 'record', $publication], ['components.hki-detail', 'hki', $hki], ['components.activity-detail', 'aktivitas', $activity]] as [$view, $key, $record]) {
+            $this->assertStringContainsString('Dosen Riwayat', view($view, [$key=>$record])->render());
+        }
+
+        $this->delete('/admin/dosen-accounts/' . $owner->id)->assertRedirect();
+        foreach ([$publication, $hki, $activity] as $record) {
+            $record->refresh();
+            $this->assertCount(2, $record->dataset_payload['previous_contributors']);
+            $this->assertEqualsCanonicalizing(['Dosen Utama', 'Dosen Riwayat'], $record->participantNames()->all());
+            $this->assertCount(0, $record->participantDosen()->get());
+        }
+    }
+
     private function admin(): User
     {
         return User::factory()->create(['role'=>'admin', 'registration_status'=>'approved']);

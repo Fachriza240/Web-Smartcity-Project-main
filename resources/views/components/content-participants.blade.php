@@ -4,6 +4,9 @@
     <legend class="float-none w-auto px-2 fs-6">Anggota terkait</legend>
     <input type="hidden" name="participants_present" value="1">
     <p class="form-text">Pilih akun dosen Smart City yang terlibat. Dosen terpilih mendapat notifikasi dan data ini masuk dalam penilaian potensinya sesuai periode DSS.</p>
+    @if ($kind === 'aktivitas')
+        <p class="form-text">Untuk penelitian, abdimas, dan produk, pilihan peran berlaku bagi dosen utama. Dosen tambahan dihitung sebagai anggota.</p>
+    @endif
     <div class="row g-2 mb-3" style="max-height: 18rem; overflow-y: auto">
         @foreach ($dosens as $dosen)
             <div class="col-12 col-md-6">

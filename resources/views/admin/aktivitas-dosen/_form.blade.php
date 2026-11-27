@@ -78,7 +78,7 @@
     </div>
 
     <div class="col-md-6 mb-3" data-field data-show-for="penelitian,abdimas,produk" hidden>
-        <label for="peran" class="form-label">Peran Dosen </label>
+        <label for="peran" class="form-label">Peran Dosen Utama </label>
         <select id="peran" name="peran" class="form-select @error('peran') is-invalid @enderror"
                 data-label="Peran" data-rules="">
             <option value="">Pilih peran</option>
