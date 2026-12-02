@@ -100,6 +100,14 @@ Route::middleware('approved')->group(function () {
     Route::put('/profil-dosen/password', [ProfileController::class, 'updatePassword'])->name('profil.dosen.password'); 
 
     Route::prefix('dosen')->name('dosen.')->middleware('role:dosen')->group(function () {
+        Route::prefix('kelola/{entity}')->where(['entity'=>'program|proyek|mitra|tim'])->name('katalog.')->controller(\App\Http\Controllers\DosenCatalogController::class)->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('/create', 'create')->name('create');
+            Route::post('/', 'store')->name('store');
+            Route::get('/{id}/edit', 'edit')->whereNumber('id')->name('edit');
+            Route::put('/{id}', 'update')->whereNumber('id')->name('update');
+            Route::delete('/{id}', 'destroy')->whereNumber('id')->name('destroy');
+        });
         Route::controller(DosenKontenController::class)->group(function () {
             Route::get('/publikasi', 'publikasiIndex')->name('publikasi.index');
             Route::get('/publikasi/create', 'publikasiCreate')->name('publikasi.create');

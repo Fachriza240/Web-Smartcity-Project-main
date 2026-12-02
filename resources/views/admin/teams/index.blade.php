@@ -63,7 +63,7 @@
                                                 </div>
                                             @endif
                                         </td>
-                                        <td><strong>{{ $team->nama }}</strong></td>
+                                        <td><strong>{{ $team->nama }}</strong>@if ($team->requires_admin_approval)<div class="small text-muted">Pengajuan dosen</div>@endif</td>
                                         <td>{{ $team->jabatan }}</td>
                                         <td>{{ $team->bidang ?? '-' }}</td>
                                         <td>

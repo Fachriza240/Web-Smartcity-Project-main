@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Program extends Model
 {
+    use \App\Models\Concerns\HasDosenSubmission;
     public const STATUS_DRAFT   = 'Draft';
     public const STATUS_PUBLISH = 'Publish';
 

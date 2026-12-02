@@ -106,7 +106,7 @@ class ProjectController extends Controller
             ->with('success', 'Proyek berhasil dihapus.');
     }
 
-    private function validatedData(Request $request, ?Project $project = null): array
+    public function validatedData(Request $request, ?Project $project = null): array
     {
         $data = $request->validate([
             'judul' => ['required', 'string', 'min:3', 'max:100', new SafeText],

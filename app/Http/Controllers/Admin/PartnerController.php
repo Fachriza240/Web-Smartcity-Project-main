@@ -95,7 +95,7 @@ class PartnerController extends Controller
             ->with('success', 'Mitra berhasil dihapus.');
     }
 
-    private function validatedData(Request $request, ?Partner $partner = null): array
+    public function validatedData(Request $request, ?Partner $partner = null): array
     {
         $data = $request->validate([
             'nama' => ['required', 'string', 'min:3', 'max:100', new SafeText],

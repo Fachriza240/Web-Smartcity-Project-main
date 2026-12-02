@@ -486,6 +486,12 @@ a {
     font-family: var(--font-nav);
 }
 
+.sc-dropdown--account {
+    max-height: calc(100vh - 100px);
+    max-height: calc(100dvh - 100px);
+    overflow-y: auto;
+}
+
 .sc-dropdown .dropdown-item {
     display: flex;
     align-items: center;

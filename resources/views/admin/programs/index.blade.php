@@ -56,6 +56,7 @@
                                         </td>
                                         <td>
                                             <strong>{{ $program->judul }}</strong>
+                                            @if ($program->requires_admin_approval)<div class="small text-muted">Pengajuan dosen</div>@endif
                                             <div class="small text-muted">{{ \Illuminate\Support\Str::limit($program->deskripsi ?? '', 60) }}</div>
                                         </td>
                                         <td>{{ $program->urutan }}</td>

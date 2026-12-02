@@ -57,6 +57,7 @@
                                         </td>
                                         <td>
                                             <strong>{{ $partner->nama }}</strong>
+                                            @if ($partner->requires_admin_approval)<div class="small text-muted">Pengajuan dosen</div>@endif
                                             @if($partner->deskripsi)
                                                 <div class="small text-muted">{{ \Illuminate\Support\Str::limit($partner->deskripsi, 60) }}</div>
                                             @endif

@@ -1,4 +1,5 @@
 @csrf
+<x-dosen-submission :record="$program" />
 <div class="alert alert-info" role="note">Hanya judul program yang wajib diisi. Data lainnya dapat dilengkapi kemudian melalui Edit.</div>
 
 <div class="row">
@@ -48,6 +49,7 @@
         <label for="status" class="form-label">Status</label>
         <select id="status" name="status" class="form-select @error('status') is-invalid @enderror" data-label="Status" data-rules="">
             @foreach ($statuses as $status)
+                @continue($program->requires_admin_approval && auth()->user()?->role !== 'admin' && $status === 'Publish')
                 <option value="{{ $status }}" @selected(old('status', $program->status) === $status)>{{ $status }}</option>
             @endforeach
         </select>

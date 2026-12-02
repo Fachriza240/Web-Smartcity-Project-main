@@ -94,7 +94,7 @@ class ProgramController extends Controller
             ->with('success', 'Program berhasil dihapus.');
     }
 
-    private function validatedData(Request $request, ?Program $program = null): array
+    public function validatedData(Request $request, ?Program $program = null): array
     {
         $data = $request->validate([
             'judul' => ['required', 'string', 'min:3', 'max:100', new SafeText],

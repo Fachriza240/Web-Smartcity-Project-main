@@ -1,4 +1,5 @@
 @csrf
+<x-dosen-submission :record="$team" />
 <div class="alert alert-info" role="note">Hanya nama anggota tim yang wajib diisi. Data lainnya dapat dilengkapi kemudian melalui Edit.</div>
 <x-dataset-source :record="$team" />
 

@@ -67,6 +67,7 @@
                                         </td>
                                         <td>
                                             <strong>{{ $project->judul }}</strong>
+                                            @if ($project->requires_admin_approval)<div class="small text-muted">Pengajuan dosen</div>@endif
                                             @if($project->deskripsi)
                                                 <div class="small text-muted">
                                                     {{ \Illuminate\Support\Str::limit($project->deskripsi ?? '', 60) }}
