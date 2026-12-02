@@ -4,6 +4,11 @@ namespace App\Services;
 
 use App\Models\AktivitasDosen;
 use App\Models\Hki;
+use App\Models\News;
+use App\Models\Partner;
+use App\Models\Program;
+use App\Models\Project;
+use App\Models\StatistikProyek;
 use App\Models\Publication;
 use App\Models\Team;
 use App\Models\User;
@@ -17,12 +22,18 @@ class SmartCityDatasetImporter
 {
     private Collection $roster;
     private array $files = [];
+    private array $galleries = [];
 
     public function import(array $sheets): array
     {
+        foreach ($sheets as $tab => $rows) {
+            $sheets[$tab] = array_map(fn ($row) => $this->cleanRow($tab, $row), $rows);
+        }
         return DB::transaction(function () use ($sheets) {
             $manifest = database_path('seeders/data/dataset_files.json');
             $this->files = is_file($manifest) ? json_decode(file_get_contents($manifest), true, 512, JSON_THROW_ON_ERROR) : [];
+            $galleryManifest = database_path('seeders/data/dataset_galleries.json');
+            $this->galleries = is_file($galleryManifest) ? json_decode(file_get_contents($galleryManifest), true, 512, JSON_THROW_ON_ERROR) : [];
             $this->roster = collect();
             $counts = [];
             $groups = collect($sheets['Dosen'] ?? [])->groupBy(fn ($row) => $this->nameKey($row['A']));
@@ -45,6 +56,13 @@ class SmartCityDatasetImporter
                         'registration_status' => User::STATUS_APPROVED,
                         'is_active' => true,
                         'last_login_at' => $email ? now() : null,
+                    ]);
+                } elseif (! $user->email && $email) {
+                    $user->forceFill([
+                        'email' => $email,
+                        'password' => 'Aa123456!!',
+                        'skip_login_confirmation' => true,
+                        'last_login_at' => now(),
                     ]);
                 }
                 $nip = $this->text($row, 'I');
@@ -147,7 +165,66 @@ class SmartCityDatasetImporter
                     'status' => 'Publish',
                 ]);
             }
-            foreach (['Publikasi' => Publication::class, 'HKI' => Hki::class, 'Aktivitas' => AktivitasDosen::class, 'Tim' => Team::class] as $tab => $model) {
+            foreach ($sheets['Berita'] ?? [] as $row) {
+                $record = $this->catalogRecord(News::class, 'Berita', $row, 'judul');
+                $this->save($record, 'Berita', $row, [
+                    'judul' => $this->text($row, 'A'),
+                    'kategori' => $this->text($row, 'B'),
+                    'konten' => $this->text($row, 'C'),
+                    'thumbnail_path' => $this->file($row, 'D'),
+                    'status' => 'Publish',
+                ]);
+            }
+            foreach ($sheets['Program'] ?? [] as $row) {
+                $record = $this->catalogRecord(Program::class, 'Program', $row, 'judul');
+                $this->save($record, 'Program', $row, [
+                    'judul' => $this->text($row, 'A'),
+                    'deskripsi' => $this->text($row, 'B'),
+                    'thumbnail_path' => $this->file($row, 'C'),
+                    'urutan' => $this->integer($row, 'D') ?? $record->urutan ?? 0,
+                    'status' => 'Publish',
+                ]);
+            }
+            foreach ($sheets['Proyek'] ?? [] as $row) {
+                $record = $this->catalogRecord(Project::class, 'Proyek', $row, 'judul');
+                $this->save($record, 'Proyek', $row, [
+                    'judul' => $this->text($row, 'A'),
+                    'deskripsi' => $this->text($row, 'B'),
+                    'kategori' => $this->text($row, 'C'),
+                    'partner' => $this->text($row, 'D'),
+                    'tahun' => $this->integer($row, 'E'),
+                    'thumbnail_path' => $this->file($row, 'F'),
+                    'gallery_paths' => array_values(array_filter(array_map(fn ($url) => $this->file(['url' => $url], 'url'), $this->galleries[$this->text($row, 'G')] ?? []))),
+                    'dokumen_path' => $this->file($row, 'H'),
+                    'status' => 'Publish',
+                ]);
+            }
+            foreach ($sheets['Mitra'] ?? [] as $row) {
+                $record = $this->catalogRecord(Partner::class, 'Mitra', $row, 'nama');
+                $this->save($record, 'Mitra', $row, [
+                    'nama' => $this->text($row, 'A'),
+                    'deskripsi' => $this->text($row, 'B'),
+                    'website' => $this->text($row, 'C'),
+                    'logo_path' => $this->file($row, 'D'),
+                    'urutan' => $this->integer($row, 'E') ?? $record->urutan ?? 0,
+                    'status' => 'Publish',
+                ]);
+            }
+            foreach ($sheets['Statistik Proyek'] ?? [] as $row) {
+                $tipe = array_search($this->text($row, 'A'), StatistikProyek::tipes(), true);
+                if ($tipe === false) {
+                    throw new \RuntimeException('Tipe statistik proyek tidak dikenali pada baris ' . $row['_row']);
+                }
+                $record = StatistikProyek::where('dataset_key', sha1('Statistik Proyek:' . $row['_row']))->first()
+                    ?? StatistikProyek::where('tipe', $tipe)->where('nama', $this->text($row, 'B'))->first()
+                    ?? new StatistikProyek;
+                $this->save($record, 'Statistik Proyek', $row, [
+                    'tipe' => $tipe,
+                    'nama' => $this->text($row, 'B'),
+                    'urutan' => $this->integer($row, 'C') ?? $record->urutan ?? 0,
+                ]);
+            }
+            foreach (['Publikasi' => Publication::class, 'HKI' => Hki::class, 'Aktivitas' => AktivitasDosen::class, 'Tim' => Team::class, 'Berita' => News::class, 'Program' => Program::class, 'Proyek' => Project::class, 'Mitra' => Partner::class, 'Statistik Proyek' => StatistikProyek::class] as $tab => $model) {
                 $counts[$tab] = $model::whereNotNull('dataset_key')->count();
             }
 
@@ -173,6 +250,32 @@ class SmartCityDatasetImporter
         return ['source' => '1zfEX3oo_-S7mcTP7xB6NKw4WQDX1RvE0', 'sheet' => $tab, 'row' => $row['_row'], 'rows' => [(string) $row['_row'] => $row]];
     }
 
+    private function catalogRecord(string $model, string $tab, array $row, string $titleField)
+    {
+        return $model::where('dataset_key', sha1($tab . ':' . $row['_row']))->first()
+            ?? $model::whereRaw('LOWER(' . $titleField . ') = ?', [mb_strtolower($this->text($row, 'A') ?? '')])->first()
+            ?? new $model;
+    }
+
+    private function cleanRow(string $tab, array $row): array
+    {
+        $internal = ['Berita' => 'F', 'Program' => 'F', 'Proyek' => 'J'];
+        if (isset($internal[$tab])) {
+            unset($row[$internal[$tab]]);
+        }
+        $participants = ['Publikasi' => 'R', 'HKI' => 'O', 'Aktivitas' => 'Q'];
+        if (isset($participants[$tab])) {
+            $key = $participants[$tab];
+            if (preg_match('/sumber\s*:|sumber (profil|tambahan)|\bCV\b|tanggal terbit sumber|penulis (pendamping|pertama|utama)|catatan (internal|verifikasi)|konfirmasi|spreadsheet|file LitMas|no\.\s*permohonan/iu', (string) ($row[$key] ?? ''))) {
+                $row[$key] = null;
+            }
+        }
+        if ($tab === 'Aktivitas' && preg_match('/sumber\s*:|periode sumber|status sumber|jenis sumber|\bCV\b|spreadsheet|konfirmasi|tidak dilengkapi|judul serupa/iu', (string) ($row['K'] ?? ''))) {
+            $row['K'] = null;
+        }
+        return $row;
+    }
+
     private function text(array $row, string $key): ?string
     {
         $value = trim((string) ($row[$key] ?? ''));
@@ -190,8 +293,24 @@ class SmartCityDatasetImporter
     private function file(array $row, string $key): ?string
     {
         $value = $this->text($row, $key);
-        if (isset($this->files[$value]) && Storage::disk('public')->exists($this->files[$value])) {
-            return $this->files[$value];
+        if (isset($this->files[$value])) {
+            $path = $this->files[$value];
+            if (preg_match('~^dataset/files/[a-f0-9]+\.(pdf|jpg|jpeg|png|webp|docx)$~', $path)) {
+                $bundled = database_path('seeders/data/assets/' . basename($path));
+                if (! Storage::disk('public')->exists($path) && is_file($bundled)) {
+                    $stream = fopen($bundled, 'rb');
+                    try {
+                        if (! Storage::disk('public')->put($path, $stream)) {
+                            throw new \RuntimeException('Berkas dataset gagal disalin.');
+                        }
+                    } finally {
+                        if (is_resource($stream)) { fclose($stream); }
+                    }
+                }
+                if (Storage::disk('public')->exists($path)) {
+                    return $path;
+                }
+            }
         }
 
         return $value && filter_var($value, FILTER_VALIDATE_URL) && in_array(parse_url($value, PHP_URL_SCHEME), ['http', 'https'], true) ? $value : null;

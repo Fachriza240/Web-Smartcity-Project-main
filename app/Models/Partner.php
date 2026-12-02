@@ -20,6 +20,7 @@ class Partner extends Model
     ];
 
     protected $casts = [
+        'dataset_payload' => 'array',
         'urutan' => 'integer',
     ];
 

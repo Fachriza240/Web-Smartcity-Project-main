@@ -23,6 +23,7 @@ class Project extends Model
     ];
 
     protected $casts = [
+        'dataset_payload' => 'array',
         'gallery_paths' => 'array',
     ];
 

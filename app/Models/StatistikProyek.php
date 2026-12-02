@@ -19,6 +19,7 @@ class StatistikProyek extends Model
     ];
 
     protected $casts = [
+        'dataset_payload' => 'array',
         'urutan' => 'integer',
     ];
 

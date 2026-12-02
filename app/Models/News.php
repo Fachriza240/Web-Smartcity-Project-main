@@ -22,6 +22,7 @@ class News extends Model
     ];
 
     protected $casts = [
+        'dataset_payload' => 'array',
         'published_at' => 'datetime',
     ];
 
