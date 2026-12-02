@@ -153,7 +153,7 @@
                             <li><a class="dropdown-item" href="{{ route('dosen.publikasi.index') }}"><i class="bi bi-journal-text" aria-hidden="true"></i> Publikasi Saya</a></li>
                             <li><a class="dropdown-item" href="{{ route('dosen.hki.index') }}"><i class="bi bi-award" aria-hidden="true"></i> HKI Saya</a></li>
                             <li><a class="dropdown-item" href="{{ route('dosen.aktivitas.index') }}"><i class="bi bi-clipboard-data" aria-hidden="true"></i> Aktivitas Saya</a></li>
-                            @foreach (['program'=>'Program Saya', 'proyek'=>'Proyek Saya', 'mitra'=>'Mitra Saya', 'tim'=>'Tim Saya'] as $catalog => $catalogLabel)
+                            @foreach (['program'=>'Program Saya', 'proyek'=>'Proyek Saya', 'mitra'=>'Mitra Saya'] as $catalog => $catalogLabel)
                                 <li><a class="dropdown-item" href="{{ route('dosen.katalog.index', $catalog) }}">{{ $catalogLabel }}</a></li>
                             @endforeach
                             <li>

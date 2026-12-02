@@ -104,7 +104,7 @@ class TeamController extends Controller
             ->with('success', 'Anggota tim berhasil dihapus.');
     }
 
-    public function validatedData(Request $request, ?Team $team = null): array
+    private function validatedData(Request $request, ?Team $team = null): array
     {
         $data = $request->validate([
             'nama' => ['required', 'string', 'min:3', 'max:100', new PersonName],

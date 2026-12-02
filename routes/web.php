@@ -100,7 +100,7 @@ Route::middleware('approved')->group(function () {
     Route::put('/profil-dosen/password', [ProfileController::class, 'updatePassword'])->name('profil.dosen.password'); 
 
     Route::prefix('dosen')->name('dosen.')->middleware('role:dosen')->group(function () {
-        Route::prefix('kelola/{entity}')->where(['entity'=>'program|proyek|mitra|tim'])->name('katalog.')->controller(\App\Http\Controllers\DosenCatalogController::class)->group(function () {
+        Route::prefix('kelola/{entity}')->where(['entity'=>'program|proyek|mitra'])->name('katalog.')->controller(\App\Http\Controllers\DosenCatalogController::class)->group(function () {
             Route::get('/', 'index')->name('index');
             Route::get('/create', 'create')->name('create');
             Route::post('/', 'store')->name('store');

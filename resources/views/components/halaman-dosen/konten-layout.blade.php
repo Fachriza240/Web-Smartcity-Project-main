@@ -15,7 +15,7 @@
             </header>
 
             <nav class="dsn-tabs" aria-label="Jenis konten">
-                @foreach (['program'=>'Program', 'proyek'=>'Proyek', 'mitra'=>'Mitra', 'tim'=>'Tim'] as $catalog => $catalogLabel)
+                @foreach (['program'=>'Program', 'proyek'=>'Proyek', 'mitra'=>'Mitra'] as $catalog => $catalogLabel)
                     <a href="{{ route('dosen.katalog.index', $catalog) }}" class="dsn-tabs__item {{ $active === $catalog ? 'active' : '' }}" @if ($active === $catalog) aria-current="page" @endif>{{ $catalogLabel }}</a>
                 @endforeach
                 <a href="{{ route('dosen.publikasi.index') }}" class="dsn-tabs__item {{ $active === 'publikasi' ? 'active' : '' }}" @if ($active === 'publikasi') aria-current="page" @endif>

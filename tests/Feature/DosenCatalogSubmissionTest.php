@@ -13,12 +13,12 @@ class DosenCatalogSubmissionTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_dosen_mengajukan_empat_konten_admin_menyetujui_dan_edit_memerlukan_persetujuan_ulang(): void
+    public function test_dosen_mengajukan_tiga_konten_admin_menyetujui_dan_edit_memerlukan_persetujuan_ulang(): void
     {
         $dosen = User::factory()->create(['role'=>'dosen', 'registration_status'=>'approved']);
         $other = User::factory()->create(['role'=>'dosen', 'registration_status'=>'approved']);
         $admin = User::factory()->create(['role'=>'admin', 'registration_status'=>'approved']);
-        foreach (['program'=>'programs', 'proyek'=>'projects', 'mitra'=>'partners', 'tim'=>'teams'] as $entity => $adminPath) {
+        foreach (['program'=>'programs', 'proyek'=>'projects', 'mitra'=>'partners'] as $entity => $adminPath) {
             [$model, , , $titleField] = DosenCatalog::definition($entity);
             $url = '/dosen/kelola/' . $entity;
             $payload = [$titleField=>'Pengajuan Dosen', 'status'=>'Publish', 'submitted_by'=>$other->id, 'requires_admin_approval'=>false, 'approved_by'=>$admin->id];
@@ -72,6 +72,35 @@ class DosenCatalogSubmissionTest extends TestCase
             $this->post('/creator/' . $path, [$title=>'Konten Creator', 'status'=>'Publish'])->assertSessionHasNoErrors()->assertRedirect();
             $this->assertSame('Publish', $model::where($title, 'Konten Creator')->firstOrFail()->status);
         }
+    }
+
+    public function test_dosen_tidak_memiliki_menu_atau_akses_crud_tim_meski_pengajuan_lama_miliknya(): void
+    {
+        $dosen = User::factory()->create(['role'=>'dosen', 'registration_status'=>'approved']);
+        $admin = User::factory()->create(['role'=>'admin', 'registration_status'=>'approved']);
+        $this->actingAs($admin);
+        $team = new \App\Models\Team;
+        $team->forceFill(['nama'=>'Tim Pengajuan Lama', 'tipe'=>'Staff', 'status'=>'Publish', 'submitted_by'=>$dosen->id, 'requires_admin_approval'=>true])->save();
+
+        $this->actingAs($dosen)->get('/dosen/kelola/program')->assertOk()->assertDontSee('Tim Saya')->assertDontSee('/dosen/kelola/tim');
+        $this->get('/team-dosen')->assertOk()->assertSee('Tim Pengajuan Lama');
+        $this->get('/dosen/kelola/tim')->assertNotFound();
+        $this->get('/dosen/kelola/tim/create')->assertNotFound();
+        $this->post('/dosen/kelola/tim', ['nama'=>'Tim Baru'])->assertNotFound();
+        $this->get('/dosen/kelola/tim/' . $team->id . '/edit')->assertNotFound();
+        $this->put('/dosen/kelola/tim/' . $team->id, ['nama'=>'Diubah Dosen'])->assertNotFound();
+        $this->delete('/dosen/kelola/tim/' . $team->id)->assertNotFound();
+        $this->post('/admin/teams', ['nama'=>'Tim Baru'])->assertForbidden();
+        $this->put('/admin/teams/' . $team->id, ['nama'=>'Diubah Dosen'])->assertForbidden();
+        $this->delete('/admin/teams/' . $team->id)->assertForbidden();
+        $this->assertSame(1, \App\Models\Team::count());
+        $this->assertSame('Tim Pengajuan Lama', $team->fresh()->nama);
+
+        $this->actingAs($admin)->get('/admin/teams/' . $team->id . '/edit')->assertOk();
+        $this->put('/admin/teams/' . $team->id, ['nama'=>'Diperbarui Admin', 'status'=>'Publish'])->assertSessionHasNoErrors()->assertRedirect();
+        $this->assertSame('Diperbarui Admin', $team->fresh()->nama);
+        $this->delete('/admin/teams/' . $team->id)->assertRedirect();
+        $this->assertModelMissing($team);
     }
 
     public function test_validasi_unggahan_hak_akses_dan_data_tanpa_pemilik(): void
