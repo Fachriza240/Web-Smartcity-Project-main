@@ -8,6 +8,7 @@ use Illuminate\Database\Seeder;
 class AkunSeeder extends Seeder
 {
     public const PASSWORD = 'password';
+    public const STAFF_PASSWORD = 'Aa123456!!';
 
     public function run(): void
     {
@@ -19,7 +20,7 @@ class AkunSeeder extends Seeder
 
             $baris[] = [
                 $user->email,
-                $user->email === 'smartcitycoe@gmail.com' ? 'Tetap (tidak diubah)' : self::PASSWORD,
+                in_array($user->email, ['smartcity1945@gmail.com', 'smartcitycoe@gmail.com'], true) ? 'Tetap (tidak diubah)' : self::PASSWORD,
                 match ($user->role) {
                     'admin' => 'Admin',
                     'content_creator' => 'Content Creator',
@@ -54,28 +55,6 @@ class AkunSeeder extends Seeder
                 'fullname' => 'Content Creator',
                 'role' => 'content_creator',
                 'keterangan' => 'Content Creator aktif',
-            ],
-            [
-                'email' => 'creator.pending@smartcity.ac.id',
-                'fullname' => 'Content Creator Pending',
-                'role' => 'content_creator',
-                'registration_status' => User::STATUS_PENDING,
-                'keterangan' => 'Untuk diuji Terima atau Tolak oleh Admin',
-            ],
-            [
-                'email' => 'creator.pending2@smartcity.ac.id',
-                'fullname' => 'Content Creator Pending Dua',
-                'role' => 'content_creator',
-                'registration_status' => User::STATUS_PENDING,
-                'keterangan' => 'Untuk diuji Terima atau Tolak oleh Admin',
-            ],
-            [
-                'email' => 'creator.rejected@smartcity.ac.id',
-                'fullname' => 'Content Creator Rejected',
-                'role' => 'content_creator',
-                'registration_status' => User::STATUS_REJECTED,
-                'rejection_reason' => 'Nama lengkap tidak sesuai dengan identitas resmi. Silakan perbaiki data registrasi Anda.',
-                'keterangan' => 'Registrasi ditolak beserta alasan',
             ],
             [
                 'email' => 'dosenA@smartcity.ac.id',
@@ -172,9 +151,15 @@ class AkunSeeder extends Seeder
             ->when($nip, fn ($query) => $query->orWhere('nip', $nip))
             ->first() ?? new User;
 
-        if ($user->exists && $akun['email'] === 'smartcitycoe@gmail.com') {
-            if ($user->role !== 'content_creator') {
-                throw new \RuntimeException('Email Content Creator sudah digunakan oleh peran lain.');
+        $staffRole = match ($akun['email']) {
+            'smartcity1945@gmail.com' => 'admin',
+            'smartcitycoe@gmail.com' => 'content_creator',
+            default => null,
+        };
+
+        if ($user->exists && $staffRole !== null) {
+            if ($user->role !== $staffRole) {
+                throw new \RuntimeException('Email akun staf sudah digunakan oleh peran lain.');
             }
 
             return $user;
@@ -193,7 +178,7 @@ class AkunSeeder extends Seeder
             'locked_until' => null,
             'last_login_at' => now(),
         ], array_diff_key($akun, ['keterangan' => true]), [
-            'password' => self::PASSWORD,
+            'password' => $staffRole !== null ? self::STAFF_PASSWORD : self::PASSWORD,
         ]))->save();
 
         if ($user->registration_status !== User::STATUS_APPROVED) {

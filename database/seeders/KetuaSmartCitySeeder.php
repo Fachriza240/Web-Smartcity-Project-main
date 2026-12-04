@@ -21,9 +21,7 @@ class KetuaSmartCitySeeder extends Seeder
                 }
                 return;
             }
-            $hash = User::where('email', 'smartcity1945@gmail.com')->where('role', 'admin')->value('password')
-                ?? User::where('role', 'admin')->value('password')
-                ?? Hash::make(AkunSeeder::PASSWORD);
+            $hash = Hash::make(AkunSeeder::STAFF_PASSWORD);
             DB::table('users')->insert([
                 'fullname' => 'Ketua Smart City', 'email' => $email, 'password' => $hash,
                 'role' => 'ketua', 'registration_status' => User::STATUS_APPROVED, 'is_active' => true,

@@ -32,16 +32,16 @@ class KetuaReadOnlyTest extends TestCase
         return User::where('email', 'coesmartcityoffice@gmail.com')->firstOrFail();
     }
 
-    public function test_akun_ketua_menyalin_hash_admin_dan_login_tanpa_konfirmasi_email(): void
+    public function test_akun_ketua_memakai_password_staf_dan_login_tanpa_konfirmasi_email(): void
     {
         Notification::fake();
         $admin = User::factory()->create(['role'=>'admin', 'email'=>'smartcity1945@gmail.com', 'password'=>'AdminBaru123!!', 'registration_status'=>'approved']);
         $ketua = $this->ketua();
-        $this->assertTrue(Hash::check('AdminBaru123!!', $ketua->password));
-        $this->assertSame($admin->password, $ketua->password);
+        $this->assertTrue(Hash::check('Aa123456!!', $ketua->password));
+        $this->assertNotSame($admin->password, $ketua->password);
         $this->seed(KetuaSmartCitySeeder::class);
         $this->assertSame(1, User::where('role', 'ketua')->count());
-        $this->post('/login', ['email'=>$ketua->email, 'password'=>'AdminBaru123!!', 'remember'=>'1'])->assertRedirect('/ketua/dashboard');
+        $this->post('/login', ['email'=>$ketua->email, 'password'=>'Aa123456!!', 'remember'=>'1'])->assertRedirect('/ketua/dashboard');
         $this->assertAuthenticatedAs($ketua);
         $this->get('/ketua/dashboard')->assertOk()->assertSee('Dashboard Ketua Smart City')->assertSee('Ganti mode gelap atau terang');
         $this->post('/logout')->assertRedirect();

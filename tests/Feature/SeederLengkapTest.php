@@ -52,14 +52,14 @@ class SeederLengkapTest extends TestCase
     {
         $this->seed();
 
-        $this->assertSame(15, User::count());
-        $this->assertSame(5, User::where('registration_status', User::STATUS_PENDING)->count());
-        $this->assertSame(2, User::where('registration_status', User::STATUS_REJECTED)->whereNotNull('rejection_reason')->count());
+        $this->assertSame(12, User::count());
+        $this->assertSame(3, User::where('registration_status', User::STATUS_PENDING)->count());
+        $this->assertSame(1, User::where('registration_status', User::STATUS_REJECTED)->whereNotNull('rejection_reason')->count());
         $this->assertSame('admin', $this->akun('smartcity1945@gmail.com')->role);
         $this->assertSame('content_creator', $this->akun('smartcitycoe@gmail.com')->role);
 
         foreach (User::all() as $user) {
-            $this->assertTrue(Hash::check(AkunSeeder::PASSWORD, $user->password), $user->email);
+            $this->assertTrue(Hash::check(in_array($user->role, ['admin', 'content_creator', 'ketua'], true) ? AkunSeeder::STAFF_PASSWORD : AkunSeeder::PASSWORD, $user->password), $user->email);
             $this->assertFalse($user->isLocked(), $user->email);
         }
 
@@ -138,7 +138,7 @@ class SeederLengkapTest extends TestCase
 
         $this->seed();
 
-        $this->assertSame(15, User::count());
+        $this->assertSame(12, User::count());
         $this->assertSame($sebelum, $this->jumlahKonten());
 
         $dosenB = User::where('nip', '198501012015011002')->firstOrFail();
@@ -158,7 +158,7 @@ class SeederLengkapTest extends TestCase
     {
         $this->seed(AkunSeeder::class);
 
-        $this->assertSame(14, User::count());
+        $this->assertSame(11, User::count());
         $this->assertSame(0, array_sum(array_map(fn (array $jumlah) => $jumlah[0], $this->jumlahKonten())));
 
         foreach (['/program-user', '/project-user', '/news-user', '/publication-user', '/mitra-user', '/team-user'] as $halaman) {
@@ -170,7 +170,7 @@ class SeederLengkapTest extends TestCase
         $this->seed(KontenSeeder::class);
 
         $this->assertSame(12, Publication::count());
-        $this->assertSame(14, User::count());
+        $this->assertSame(11, User::count());
     }
 
     public function test_akun_uji_login_bisa_dijalankan_terpisah(): void
@@ -186,7 +186,7 @@ class SeederLengkapTest extends TestCase
     {
         $this->seed(KontenSeeder::class);
 
-        $this->assertSame(14, User::count());
+        $this->assertSame(11, User::count());
         $this->assertSame(12, Publication::count());
     }
 
@@ -212,10 +212,9 @@ class SeederLengkapTest extends TestCase
         foreach ([
             'smartcity1945@gmail.com' => '/beranda-admin',
             'smartcitycoe@gmail.com' => '/beranda-creator',
-            'creator.pending@smartcity.ac.id' => '/creator/status',
         ] as $email => $tujuan) {
             $this->flushSession();
-            $this->post('/login', ['email' => $email, 'password' => 'password'])
+            $this->post('/login', ['email' => $email, 'password' => AkunSeeder::STAFF_PASSWORD])
                 ->assertRedirect(url($tujuan));
             $this->post('/logout');
         }
@@ -273,7 +272,7 @@ class SeederLengkapTest extends TestCase
         $admin = $this->akun('smartcity1945@gmail.com');
         $this->actingAs($admin)->get('/beranda-admin')->assertOk()->assertSee('Registrasi Menunggu');
         $this->actingAs($admin)->get('/admin/validasi-registrasi?status=pending')->assertOk()
-            ->assertSee('dosen.pending3@smartcity.ac.id')->assertSee('creator.pending2@smartcity.ac.id');
+            ->assertSee('dosen.pending3@smartcity.ac.id')->assertDontSee('creator.pending2@smartcity.ac.id');
         $this->actingAs($admin)->get('/admin/validasi-registrasi?status=inactive')->assertOk()
             ->assertSee('dosen.nonaktif@smartcity.ac.id')->assertSee('Aktifkan');
     }
