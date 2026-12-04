@@ -16,6 +16,7 @@
         ['label' => 'Proyek', 'url' => url("/project-{$area}"), 'active' => ["project-{$area}"]],
         ['label' => 'Berita', 'url' => url("/news-{$area}"), 'active' => ["news-{$area}", 'news/*']],
         ['label' => 'Publikasi', 'url' => url('/publication-user'), 'active' => ['publication-user', 'publications/*']],
+        ['label' => 'Aktivitas', 'url' => route('activities.index'), 'active' => ['aktivitas', 'aktivitas/*']],
         ['label' => 'Tim', 'url' => url("/team-{$area}"), 'active' => ["team-{$area}", 'biografi-*']],
         ['label' => 'Mitra', 'url' => url("/mitra-{$area}"), 'active' => ["mitra-{$area}"]],
     ];

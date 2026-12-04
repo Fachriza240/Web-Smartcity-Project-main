@@ -20,7 +20,7 @@ class EnsureKetuaReadOnly
         }
         abort_unless($request->isMethodSafe(), 403, 'Ketua Smart City hanya memiliki akses baca.');
         $public = ['home', 'about.user', 'partners.user', 'programs.frontend.index', 'projects.frontend.index', 'news.index', 'news.show', 'publications.index', 'publications.show', 'publications.download', 'teams.frontend.index', 'biografi.user', 'contact', 'search', 'hki.show', 'login', 'password.request', 'password.reset'];
-        abort_unless(str_starts_with($name, 'ketua.') || in_array($name, $public, true), 403);
+        abort_unless(str_starts_with($name, 'ketua.') || in_array($name, [...$public, 'activities.index', 'activities.show'], true), 403);
         return $next($request);
     }
 }

@@ -36,6 +36,7 @@
                     <li><a href="{{ url("/project-{$area}") }}">Proyek</a></li>
                     <li><a href="{{ url("/news-{$area}") }}">Berita</a></li>
                     <li><a href="{{ url('/publication-user') }}">Publikasi</a></li>
+                    <li><a href="{{ route('activities.index') }}">Aktivitas</a></li>
                     <li><a href="{{ url("/team-{$area}") }}">Tim</a></li>
                     <li><a href="{{ url("/mitra-{$area}") }}">Mitra</a></li>
                 </ul>

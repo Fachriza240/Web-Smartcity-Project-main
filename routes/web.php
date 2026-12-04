@@ -40,6 +40,8 @@ Route::get('/project-user', [ProjectController::class, 'index'])->name('projects
 Route::get('/news-user', [NewsController::class, 'index'])->name('news.index');
 Route::get('/news/{news:slug}', [NewsController::class, 'show'])->name('news.show');
 Route::get('/publication-user', [PublicationController::class, 'index'])->name('publications.index');
+Route::get('/aktivitas', [\App\Http\Controllers\ActivityController::class, 'index'])->name('activities.index');
+Route::get('/aktivitas/{aktivitas}', [\App\Http\Controllers\ActivityController::class, 'show'])->whereNumber('aktivitas')->name('activities.show');
 Route::get('/publications/{publication}', [PublicationController::class, 'show'])->name('publications.show');
 Route::get('/publications/{publication}/download', [PublicationController::class, 'download'])->name('publications.download');
 Route::get('/team-user', [TeamController::class, 'index'])->name('teams.frontend.index');

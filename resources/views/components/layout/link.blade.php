@@ -25,6 +25,9 @@
     <link href="{{ asset('css/main.css') }}" rel="stylesheet">
     <link href="{{ asset('css/notifikasi.css') }}" rel="stylesheet">
     <link href="{{ asset('css/responsive.css') }}" rel="stylesheet">
+    @if (request()->routeIs('activities.*'))
+        <link href="{{ asset('css/activities.css') }}" rel="stylesheet">
+    @endif
     @if ($dosenTheme)
         <link href="{{ asset('css/dosen-theme.css') }}" rel="stylesheet">
         <script src="{{ asset('js/dosen-theme.js') }}"></script>
