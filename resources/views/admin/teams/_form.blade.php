@@ -60,18 +60,8 @@
 </div>
 
 <div class="mb-3" data-field>
-    <label for="foto" class="form-label">Foto</label>
-    <input type="file" id="foto" name="foto" class="form-control @error('foto') is-invalid @enderror"
-           accept="image/*"
-           data-label="Foto" data-rules="file:jpg,jpeg,png,webp,gif,bmp|filesize:4096">
-    <div class="form-text">Format JPG, PNG, WEBP, GIF, atau BMP, maksimal 4 MB.</div>
-    @if ($team->foto_path)
-        <div class="mt-2">
-            <img class="adm-avatar-lg" src="{{ \App\Support\DatasetFile::url($team->foto_path) }}" alt="{{ $team->nama }}">
-            <div class="small text-muted mt-1">Foto saat ini. Unggah file baru untuk mengganti.</div>
-        </div>
-    @endif
-    @error('foto')<div class="invalid-feedback d-block" data-error-for="foto">{{ $message }}</div>@enderror
+    <x-profile-photo-input :current="$team->foto_path" :initial="$team->nama ?? '?'"
+        accept="image/jpeg,image/png,image/webp,image/gif,image/bmp" formats="JPG, PNG, WEBP, GIF, atau BMP" />
 </div>
 
 <hr>

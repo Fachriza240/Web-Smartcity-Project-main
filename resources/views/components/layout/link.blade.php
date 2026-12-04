@@ -25,6 +25,7 @@
     <link href="{{ asset('css/main.css') }}" rel="stylesheet">
     <link href="{{ asset('css/notifikasi.css') }}" rel="stylesheet">
     <link href="{{ asset('css/responsive.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/profile-photo.css') }}" rel="stylesheet">
     @if (request()->routeIs('activities.*'))
         <link href="{{ asset('css/activities.css') }}" rel="stylesheet">
     @endif
@@ -47,6 +48,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="{{ asset('js/profile-photo.js') }}"></script>
     <script src="{{ asset('js/validation.js') }}"></script>
     <script src="{{ asset('js/main.js') }}"></script>
 </body>

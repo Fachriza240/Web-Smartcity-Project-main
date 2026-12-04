@@ -55,20 +55,7 @@
 
                 <div class="prf-edit__grid">
                     <div class="prf-edit__photo">
-                        <div class="prf-avatar" data-preview-box>
-                            @if ($user->foto)
-                                <img src="{{ \App\Support\DatasetFile::url($user->foto) }}" alt="Pratinjau foto profil" data-preview-img>
-                            @else
-                                <span data-preview-initial>{{ mb_strtoupper(mb_substr($user->fullname, 0, 1)) }}</span>
-                            @endif
-                        </div>
-                        <label for="fotoInput" class="sc-btn sc-btn--ghost sc-btn--sm">
-                            <i class="bi bi-camera" aria-hidden="true"></i> Ganti Foto
-                        </label>
-                        <input type="file" name="foto" id="fotoInput" class="visually-hidden" accept="image/jpeg,image/png,image/webp" data-preview-input
-                            data-label="Foto" data-rules="file:jpg,jpeg,png,webp|filesize:4096">
-                        <small class="form-text text-center">JPG, PNG, atau WEBP, maksimal 4 MB.</small>
-                        <div class="field-error" data-error-for="foto">@error('foto'){{ $message }}@enderror</div>
+                        <x-profile-photo-input id="fotoInput" :current="$user->foto" :initial="$user->fullname" />
                     </div>
 
                     <div class="row g-3">
