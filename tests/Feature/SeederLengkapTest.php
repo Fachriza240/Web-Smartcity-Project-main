@@ -56,7 +56,7 @@ class SeederLengkapTest extends TestCase
         $this->assertSame(5, User::where('registration_status', User::STATUS_PENDING)->count());
         $this->assertSame(2, User::where('registration_status', User::STATUS_REJECTED)->whereNotNull('rejection_reason')->count());
         $this->assertSame('admin', $this->akun('smartcity1945@gmail.com')->role);
-        $this->assertSame('content_creator', $this->akun('creator@smartcity.ac.id')->role);
+        $this->assertSame('content_creator', $this->akun('smartcitycoe@gmail.com')->role);
 
         foreach (User::all() as $user) {
             $this->assertTrue(Hash::check(AkunSeeder::PASSWORD, $user->password), $user->email);
@@ -165,7 +165,7 @@ class SeederLengkapTest extends TestCase
             $this->get($halaman)->assertOk()->assertSee('Data belum tersedia');
         }
 
-        $this->actingAs($this->akun('creator@smartcity.ac.id'))->get('/beranda-creator')->assertOk()->assertSee('Belum terdapat data.');
+        $this->actingAs($this->akun('smartcitycoe@gmail.com'))->get('/beranda-creator')->assertOk()->assertSee('Belum terdapat data.');
 
         $this->seed(KontenSeeder::class);
 
@@ -211,7 +211,7 @@ class SeederLengkapTest extends TestCase
 
         foreach ([
             'smartcity1945@gmail.com' => '/beranda-admin',
-            'creator@smartcity.ac.id' => '/beranda-creator',
+            'smartcitycoe@gmail.com' => '/beranda-creator',
             'creator.pending@smartcity.ac.id' => '/creator/status',
         ] as $email => $tujuan) {
             $this->flushSession();
@@ -267,7 +267,7 @@ class SeederLengkapTest extends TestCase
         $this->actingAs($this->akun('dosen.rejected@smartcity.ac.id'))->get('/dosen/status')->assertOk()
             ->assertSee('NIP yang dimasukkan tidak sesuai dengan data kepegawaian.');
 
-        $this->actingAs($this->akun('creator@smartcity.ac.id'))->get('/beranda-creator')->assertOk()
+        $this->actingAs($this->akun('smartcitycoe@gmail.com'))->get('/beranda-creator')->assertOk()
             ->assertDontSee('Belum terdapat data.');
 
         $admin = $this->akun('smartcity1945@gmail.com');

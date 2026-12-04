@@ -11,6 +11,7 @@ class AkunSeeder extends Seeder
 
     public function run(): void
     {
+        $this->call(StaffAccountEmailSeeder::class);
         $baris = [];
 
         foreach (static::akun() as $akun) {
@@ -18,7 +19,7 @@ class AkunSeeder extends Seeder
 
             $baris[] = [
                 $user->email,
-                self::PASSWORD,
+                $user->email === 'smartcitycoe@gmail.com' ? 'Tetap (tidak diubah)' : self::PASSWORD,
                 match ($user->role) {
                     'admin' => 'Admin',
                     'content_creator' => 'Content Creator',
@@ -49,7 +50,7 @@ class AkunSeeder extends Seeder
                 'keterangan' => 'Admin, mengelola konten dan validasi registrasi',
             ],
             [
-                'email' => 'creator@smartcity.ac.id',
+                'email' => 'smartcitycoe@gmail.com',
                 'fullname' => 'Content Creator',
                 'role' => 'content_creator',
                 'keterangan' => 'Content Creator aktif',
@@ -170,6 +171,14 @@ class AkunSeeder extends Seeder
             ->where(User::emailCredential($akun['email']))
             ->when($nip, fn ($query) => $query->orWhere('nip', $nip))
             ->first() ?? new User;
+
+        if ($user->exists && $akun['email'] === 'smartcitycoe@gmail.com') {
+            if ($user->role !== 'content_creator') {
+                throw new \RuntimeException('Email Content Creator sudah digunakan oleh peran lain.');
+            }
+
+            return $user;
+        }
 
         $user->forceFill(array_merge([
             'nip' => null,

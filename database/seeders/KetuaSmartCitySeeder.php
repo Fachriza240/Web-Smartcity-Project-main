@@ -11,8 +11,9 @@ class KetuaSmartCitySeeder extends Seeder
 {
     public function run(): void
     {
+        $this->call(StaffAccountEmailSeeder::class);
         DB::transaction(function () {
-            $email = 'ketuasmartcity@gmail.com';
+            $email = 'coesmartcityoffice@gmail.com';
             $existing = User::where('email', $email)->first();
             if ($existing) {
                 if ($existing->role !== 'ketua') {

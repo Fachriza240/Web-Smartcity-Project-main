@@ -29,7 +29,7 @@ class KetuaReadOnlyTest extends TestCase
     private function ketua(): User
     {
         $this->seed(KetuaSmartCitySeeder::class);
-        return User::where('email', 'ketuasmartcity@gmail.com')->firstOrFail();
+        return User::where('email', 'coesmartcityoffice@gmail.com')->firstOrFail();
     }
 
     public function test_akun_ketua_menyalin_hash_admin_dan_login_tanpa_konfirmasi_email(): void
