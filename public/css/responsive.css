@@ -409,6 +409,40 @@
     overflow-wrap: anywhere;
 }
 
+.adm-body .adm-profile-card > div,
+.adm-body .adm-dm-toggle__left,
+.adm-body .adm-dm-toggle__left > div,
+.adm-body .adm-settings-section {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.adm-body .adm-info-list li {
+    gap: 12px;
+}
+
+@media (max-width: 575.98px) {
+    .adm-body .adm-settings-section {
+        padding: 18px 16px;
+    }
+
+    .adm-body .adm-profile-card,
+    .adm-body .adm-dm-toggle {
+        padding: 14px;
+        flex-wrap: wrap;
+    }
+
+    .adm-body .adm-dm-toggle__left {
+        flex: 1 1 180px;
+    }
+
+    .adm-body .adm-info-list li {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 4px;
+    }
+}
+
 .dsn-filter {
     display: flex;
     flex-wrap: wrap;

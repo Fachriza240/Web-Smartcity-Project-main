@@ -434,9 +434,11 @@
                         <a href="{{ route('publications.show', $publication) }}" class="pub-btn pub-btn--detail">
                             <i class="bi bi-eye"></i> Lihat Detail
                         </a>
+                        @if ($publication->pdf_path)
                         <a href="{{ route('publications.download', $publication) }}" class="pub-btn pub-btn--download">
                             <i class="bi bi-download"></i> Unduh PDF
                         </a>
+                        @endif
                     </div>
                 </div>
             </article>

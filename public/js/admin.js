@@ -21,7 +21,7 @@
     }
 
     function isDark() {
-        return storageGet(THEME_KEY) === 'dark';
+        return html.getAttribute('data-theme') === 'dark';
     }
 
     function applyTheme(dark) {
@@ -90,7 +90,7 @@
     }
 
     function initTheme() {
-        applyTheme(isDark());
+        applyTheme(storageGet(THEME_KEY) === 'dark');
 
         var sw = document.getElementById('darkModeSwitch');
         if (sw) {
