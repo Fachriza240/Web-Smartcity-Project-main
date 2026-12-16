@@ -213,6 +213,7 @@ a {
 .sc-navbar > .container {
     min-height: var(--sc-nav-h);
     flex-wrap: wrap;
+    gap: 12px;
 }
 
 .sc-navbar .navbar-brand {
@@ -659,7 +660,78 @@ a {
     transform: translateY(-7px) rotate(-45deg);
 }
 
-@media (min-width: 1200px) and (max-width: 1399.98px) {
+/* Keep the brand, navigation and actions on the same desktop row. */
+.sc-navbar > .container,
+.sc-topbar > .container {
+    width: 100%;
+    max-width: 1600px;
+    padding-inline: clamp(16px, 2.5vw, 40px);
+}
+
+.sc-navbar .navbar-brand {
+    flex: 0 0 auto;
+    margin-right: 0;
+}
+
+.sc-navbar .navbar-collapse {
+    min-width: 0;
+}
+
+@media (min-width: 1400px) {
+    .sc-navbar > .container {
+        flex-wrap: nowrap;
+        gap: 20px;
+    }
+
+    .sc-navbar .navbar-brand img {
+        width: 148px;
+        height: auto;
+    }
+
+    .sc-navbar .navbar-collapse {
+        flex: 1 1 0;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+    }
+
+    .sc-navbar__menu {
+        flex: 0 0 auto;
+        margin: 0;
+    }
+
+    .sc-navbar .nav-link {
+        font-size: 13px;
+        padding: 10px 8px !important;
+    }
+
+    .sc-navbar__right {
+        flex: 0 1 auto;
+        min-width: 0;
+        gap: 8px;
+    }
+
+    .sc-navbar__right .sc-btn {
+        padding-inline: 12px;
+    }
+
+    .sc-navbar .sc-search {
+        width: 160px;
+        min-width: 110px;
+        flex: 0 1 160px;
+        padding-inline: 12px;
+    }
+
+    .sc-navbar .sc-search input {
+        width: 100%;
+    }
+
+    .sc-navbar .sc-avatar-btn {
+        max-width: 150px;
+    }
+}
+
+@media (min-width: 1400px) and (max-width: 1599.98px) {
     .sc-navbar .nav-link {
         padding: 8px 8px !important;
         font-size: 13.5px;
@@ -679,7 +751,7 @@ a {
     }
 }
 
-@media (max-width: 1199.98px) {
+@media (max-width: 1399.98px) {
     :root {
         --sc-nav-h: 72px;
     }

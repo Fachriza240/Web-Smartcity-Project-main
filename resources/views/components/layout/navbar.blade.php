@@ -52,13 +52,13 @@
     </div>
 </div>
 
-<nav class="navbar navbar-expand-xl sc-navbar" id="scNavbar" aria-label="Navigasi utama">
+<nav class="navbar navbar-expand-xxl sc-navbar" id="scNavbar" aria-label="Navigasi utama">
     <div class="container">
         <a class="navbar-brand" href="{{ $menu[0]['url'] }}">
             <img src="{{ asset('img/logosc.png') }}" alt="CoE Smart City Telkom University" width="160" height="60">
         </a>
 
-        <div class="sc-navbar__mobile-actions d-xl-none">
+        <div class="sc-navbar__mobile-actions d-xxl-none">
             @if ($isDosen)
                 <button type="button" class="sc-icon-btn sc-theme-toggle" data-dosen-theme-toggle aria-label="Aktifkan mode gelap" aria-pressed="false">
                     <i class="bi bi-moon-stars sc-theme-icon--light" aria-hidden="true"></i>
@@ -103,11 +103,11 @@
                 </form>
 
                 @if ($isDosen)
-                    <button type="button" class="sc-icon-btn sc-theme-toggle d-none d-xl-inline-flex" data-dosen-theme-toggle aria-label="Aktifkan mode gelap" aria-pressed="false">
+                    <button type="button" class="sc-icon-btn sc-theme-toggle d-none d-xxl-inline-flex" data-dosen-theme-toggle aria-label="Aktifkan mode gelap" aria-pressed="false">
                         <i class="bi bi-moon-stars sc-theme-icon--light" aria-hidden="true"></i>
                         <i class="bi bi-sun sc-theme-icon--dark" aria-hidden="true"></i>
                     </button>
-                    <div class="dropdown sc-user-dropdown d-none d-xl-block">
+                    <div class="dropdown sc-user-dropdown d-none d-xxl-block">
                         <button type="button" class="sc-icon-btn" id="notifDropdown" data-bs-toggle="dropdown"
                             data-bs-auto-close="outside" aria-expanded="false"
                             aria-label="Notifikasi{{ $unreadCount > 0 ? ', '.$unreadCount.' belum dibaca' : '' }}">

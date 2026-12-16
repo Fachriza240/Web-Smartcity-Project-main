@@ -1,4 +1,4 @@
-@media (max-width: 1199.98px) {
+@media (max-width: 1399.98px) {
     .sc-navbar .navbar-collapse,
     .sc-navbar__right,
     .sc-search {
@@ -125,5 +125,80 @@
     .auth-left,
     .auth-card--narrow .auth-left {
         padding-inline: 12px;
+    }
+}
+/* Let content shrink inside cards and grids, including long titles and email addresses. */
+.sc-contact-card > div,
+.sc-contact__grid > *,
+.sc-footer__grid > *,
+.sc-footer__contact li > a,
+.news-article__body,
+.pub-article__body,
+.proj-card,
+.prog-card,
+.sc-hero__grid > * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.sc-footer__contact li > i {
+    flex-shrink: 0;
+}
+
+@media (max-width: 1399.98px) {
+    .sc-navbar .navbar-collapse {
+        max-height: calc(100vh - var(--sc-nav-h) - 56px);
+        max-height: calc(100dvh - var(--sc-nav-h) - 56px);
+    }
+
+    .sc-navbar__menu {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 4px;
+    }
+
+    .sc-navbar__right {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        align-items: center;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+    }
+
+    .sc-navbar__right .sc-search {
+        width: 100%;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .sc-navbar__menu {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sc-navbar__right {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sc-navbar__right .sc-search,
+    .sc-navbar__right .sc-user-dropdown {
+        grid-column: 1 / -1;
+    }
+
+    .sc-navbar .navbar-brand img {
+        width: 126px;
+        height: auto;
+    }
+
+    .sc-navbar__mobile-actions {
+        gap: 6px;
+    }
+
+    .sc-navbar__mobile-actions > a[href$="/profil-dosen"] {
+        display: none;
+    }
+
+    .sc-contact__socials a {
+        max-width: 100%;
+        overflow-wrap: anywhere;
     }
 }
