@@ -15,8 +15,8 @@
         </span>
     </div>
 
-    <form method="GET" action="{{ route('dosen.aktivitas.index') }}" class="d-flex flex-wrap gap-2 mb-3">
-        <select name="jenis" class="form-select" style="max-width: 260px;" aria-label="Filter jenis aktivitas">
+    <form method="GET" action="{{ route('dosen.aktivitas.index') }}" class="dsn-filter mb-3">
+        <select name="jenis" class="form-select" aria-label="Filter jenis aktivitas">
             <option value="">Semua jenis</option>
             @foreach ($jenisList as $key => $label)
                 <option value="{{ $key }}" @selected($jenisDipilih === $key)>{{ $label }}</option>

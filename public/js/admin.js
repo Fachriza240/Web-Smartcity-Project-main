@@ -208,7 +208,7 @@
     }
 
     function initTableLabels() {
-        document.querySelectorAll('.data-table').forEach(function (table) {
+        document.querySelectorAll('.data-table:not([data-scroll-table])').forEach(function (table) {
             var heads = Array.prototype.map.call(
                 table.querySelectorAll('thead th'),
                 function (th) {

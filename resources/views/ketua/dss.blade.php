@@ -22,7 +22,7 @@
                 $matrixCodes = $ahp->matriks['kriteria'] ?? $kriteria->pluck('kode')->all();
                 $matrixValues = $ahp->matriks['nilai'] ?? $ahp->matriks ?? [];
             @endphp
-            <div class="table-responsive"><table class="data-table"><thead><tr><th>Kriteria</th>@foreach ($matrixCodes as $code)<th>{{ $code }}</th>@endforeach</tr></thead><tbody>
+            <div class="table-responsive"><table class="data-table" data-scroll-table><thead><tr><th>Kriteria</th>@foreach ($matrixCodes as $code)<th>{{ $code }}</th>@endforeach</tr></thead><tbody>
                 @foreach ($matrixValues as $row)<tr><th>{{ $matrixCodes[$loop->index] ?? '-' }}</th>@foreach ($row as $value)<td>{{ is_numeric($value) ? number_format($value, 4, ',', '.') : '-' }}</td>@endforeach</tr>@endforeach
             </tbody></table></div>
             @if ($ahp->catatan)<p class="text-break mt-3">{{ $ahp->catatan }}</p>@endif

@@ -660,7 +660,6 @@ a {
     transform: translateY(-7px) rotate(-45deg);
 }
 
-/* Keep the brand, navigation and actions on the same desktop row. */
 .sc-navbar > .container,
 .sc-topbar > .container {
     width: 100%;
@@ -3121,16 +3120,19 @@ a.sc-team-card:hover {
     }
 
     .dsn-table td {
-        display: grid;
-        grid-template-columns: 90px minmax(0, 1fr);
-        gap: 10px;
-        align-items: center;
-        padding: 6px 0;
+        position: relative;
+        display: block;
+        min-height: 30px;
+        padding: 6px 0 6px 100px;
         border: 0;
     }
 
     .dsn-table td::before {
         content: attr(data-label);
+        position: absolute;
+        top: 6px;
+        left: 0;
+        width: 90px;
         font-family: var(--font-nav);
         font-size: 12px;
         font-weight: 700;
@@ -3143,6 +3145,7 @@ a.sc-team-card:hover {
 
     .dsn-table td:first-child {
         display: block;
+        padding-left: 0;
         padding-bottom: 10px;
     }
 
@@ -3169,8 +3172,12 @@ a.sc-team-card:hover {
         width: 100%;
     }
 
-    .dsn-table td {
-        grid-template-columns: 76px minmax(0, 1fr);
+    .dsn-table td:not(:first-child) {
+        padding-left: 86px;
+    }
+
+    .dsn-table td::before {
+        width: 76px;
     }
 
     .prf-hero__actions {

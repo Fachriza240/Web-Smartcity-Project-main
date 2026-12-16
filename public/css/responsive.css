@@ -43,8 +43,8 @@
     }
 
     .adm-body .table-responsive > .data-table:not(.is-stackable) {
-        width: max-content;
-        min-width: 100%;
+        width: 100%;
+        min-width: 640px;
     }
 
     .adm-body .dss-chart {
@@ -101,7 +101,6 @@
         gap: 4px;
     }
 
-    /* Aturan halaman tertentu ada di style Blade setelah CSS eksternal. */
     .sc-hero__grid {
         padding-inline: 12px !important;
     }
@@ -127,7 +126,6 @@
         padding-inline: 12px;
     }
 }
-/* Let content shrink inside cards and grids, including long titles and email addresses. */
 .sc-contact-card > div,
 .sc-contact__grid > *,
 .sc-footer__grid > *,
@@ -200,5 +198,237 @@
     .sc-contact__socials a {
         max-width: 100%;
         overflow-wrap: anywhere;
+    }
+}
+
+.adm-body .main-content,
+.adm-body .content-header > *,
+.adm-body .card-body,
+.adm-body .adm-cell,
+.adm-body .adm-stat__top > div:first-child,
+.adm-body .adm-info-list li > *,
+.adm-body .row > *,
+.dsn-area .row > *,
+.dsn-area__head > *,
+.dsn-toolbar > *,
+.dsn-form-head > *,
+.sc-bio__grid > *,
+.prf-edit__grid > *,
+.prf-panel-head > *,
+.auth-row > *,
+.auth-alert > *,
+.auth-role > *,
+.adm-body fieldset,
+.dsn-area fieldset {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.adm-body .table-responsive {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+}
+
+.adm-body .data-table[data-scroll-table] {
+    min-width: 640px;
+}
+
+.adm-body .data-table .pasangan-select {
+    min-width: 340px;
+}
+
+.adm-body .content-header,
+.adm-body .header-actions,
+.adm-body .adm-card-head {
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.adm-body .header-actions {
+    max-width: 100%;
+}
+
+.adm-body .adm-topbar__left {
+    flex: 1 1 0;
+}
+
+.adm-body .adm-topbar__right,
+.adm-body .adm-topbar-btn {
+    flex-shrink: 0;
+}
+
+.adm-body .adm-dropdown {
+    max-height: calc(100vh - var(--adm-topbar-height) - 16px);
+    max-height: calc(100dvh - var(--adm-topbar-height) - 16px);
+    overflow-y: auto;
+}
+
+.adm-body .adm-dropdown__head strong,
+.adm-body .card-title,
+.adm-body .adm-stat__label,
+.adm-body .adm-stat__num,
+.adm-body .badge,
+.dsn-pill,
+.dsn-readonly,
+.sc-chips li {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.adm-body .adm-stat {
+    height: 100%;
+}
+
+.adm-body .adm-stat__num {
+    line-height: 1.2;
+}
+
+.adm-body .form-control,
+.adm-body .form-select,
+.dsn-area .form-control,
+.dsn-area .form-select,
+.auth-field input,
+.auth-field select {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.adm-body img,
+.adm-body video,
+.adm-body iframe {
+    max-width: 100%;
+}
+
+.adm-body .btn,
+.adm-body .adm-btn-soft,
+.dsn-actions {
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+.adm-body .adm-cell > *,
+.dsn-table td > * {
+    max-width: 100%;
+}
+
+.prf-panel-head,
+.dsn-form-head {
+    flex-wrap: wrap;
+}
+
+@media (max-width: 991.98px) {
+    .adm-body .sidebar {
+        width: min(var(--adm-sidebar-width), calc(100vw - 24px));
+    }
+
+    .adm-body .sidebar .brand h4,
+    .adm-body .sidebar .nav-link {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .dsn-tabs {
+        flex-wrap: wrap;
+    }
+
+    .dsn-tabs__item {
+        flex: 1 1 140px;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .adm-body .content-header {
+        padding: 16px;
+    }
+
+    .adm-body .data-table.is-stackable td {
+        grid-template-columns: 76px minmax(0, 1fr);
+        min-width: 0;
+    }
+
+    .adm-body .adm-cell .action-buttons,
+    .dsn-actions {
+        gap: 8px;
+    }
+
+    .adm-body .adm-cell .badge,
+    .dsn-pill,
+    .dsn-status {
+        line-height: 1.5;
+    }
+
+    .dsn-tabs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dsn-tabs__item {
+        padding: 10px 8px;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .dsn-form-actions > *,
+    .auth-status__actions > * {
+        flex: 1 1 100%;
+    }
+
+    .auth-status__actions form,
+    .auth-status__actions form button {
+        width: 100%;
+    }
+
+    .sc-notif__head {
+        flex-wrap: wrap;
+    }
+
+    .adm-body .form-control,
+    .adm-body .form-select,
+    .dsn-area .form-control,
+    .dsn-area .form-select,
+    .auth-field input,
+    .sc-search input {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 419.98px) {
+    .adm-body .row > .col-6.col-lg-3 {
+        width: 100%;
+    }
+}
+
+.auth-status__info,
+.auth-status__desc,
+.auth-alert {
+    overflow-wrap: anywhere;
+}
+
+.dsn-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.dsn-filter .form-select {
+    flex: 1 1 240px;
+    max-width: 360px;
+}
+
+@media (max-width: 575.98px) {
+    .dsn-filter .form-select {
+        flex-basis: 100%;
+        max-width: 100%;
+    }
+
+    .dsn-filter .sc-btn {
+        flex: 1 1 auto;
+        min-height: 44px;
     }
 }

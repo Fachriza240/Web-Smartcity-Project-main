@@ -52,7 +52,7 @@
                 </div>
 
                 <div class="table-responsive">
-                    <table class="data-table">
+                    <table class="data-table" data-scroll-table>
                         <thead>
                             <tr>
                                 <th style="width: 80px;">Kode</th>
@@ -99,7 +99,7 @@
                     @csrf
 
                     <div class="table-responsive">
-                        <table class="data-table">
+                        <table class="data-table" data-scroll-table>
                             <thead>
                                 <tr>
                                     <th>Kriteria A</th>
@@ -195,7 +195,7 @@
 
                     <h6 class="mb-2">Bobot Prioritas</h6>
                     <div class="table-responsive mb-4">
-                        <table class="data-table">
+                        <table class="data-table" data-scroll-table>
                             <thead>
                                 <tr>
                                     <th style="width: 80px;">Kode</th>
@@ -219,7 +219,7 @@
 
                     <h6 class="mb-2">Matriks Perbandingan Berpasangan</h6>
                     <div class="table-responsive mb-4">
-                        <table class="data-table">
+                        <table class="data-table" data-scroll-table>
                             <thead>
                                 <tr>
                                     <th></th>
@@ -247,7 +247,7 @@
 
                     <h6 class="mb-2">Matriks Ternormalisasi</h6>
                     <div class="table-responsive">
-                        <table class="data-table">
+                        <table class="data-table" data-scroll-table>
                             <thead>
                                 <tr>
                                     <th></th>
@@ -277,7 +277,7 @@
                 <div class="card-body">
                     <h5 class="card-title mb-3">Riwayat Pembobotan</h5>
                     <div class="table-responsive">
-                        <table class="data-table">
+                        <table class="data-table" data-scroll-table>
                             <thead>
                                 <tr>
                                     <th>Tanggal</th>
