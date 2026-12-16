@@ -97,6 +97,9 @@ test('dosen content tabs and tables adapt without clipping titles or actions', (
             if (width < 576) {
                 assert.equal(style('.dsn-tabs').display, 'grid');
                 assert.equal(style('.dsn-tabs').gridTemplateColumns, 'repeat(2, minmax(0, 1fr))');
+            } else if (width < 992) {
+                assert.equal(style('.dsn-tabs').display, 'grid');
+                assert.equal(style('.dsn-tabs').gridTemplateColumns, 'repeat(3, minmax(0, 1fr))');
             }
             if (width < 992) assert.equal(style('.dsn-table td').overflowWrap, 'anywhere');
         } finally { dom.window.close(); }

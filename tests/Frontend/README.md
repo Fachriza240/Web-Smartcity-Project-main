@@ -27,3 +27,23 @@ Masalah yang diperbaiki:
 - Daftar publikasi menampilkan Unduh PDF meskipun `pdf_path` kosong, sehingga tombol menuju 404.
 - Tombol tema admin dan creator tidak dapat kembali ke mode terang ketika localStorage tidak tersedia.
 - Konten profil dan kontrol tema di Pengaturan belum dapat menyusut atau berpindah baris dengan baik pada layar kecil.
+
+## Verifikasi render browser
+
+Pemeriksaan visual dilakukan pada commit dasar `b7a16b9` menggunakan browser terpisah di latar belakang. Tab dan profil browser pribadi tidak digunakan.
+
+- Sebanyak 192 kombinasi halaman/role dirender pada lebar 320, 768, dan 1440 px, sehingga totalnya 576 pemeriksaan render.
+- Sebanyak 14 halaman publik tambahan diperiksa dengan data situs sebenarnya pada lebar 390 px.
+- Pemeriksaan batas elemen penting dan gambar tidak menemukan konten yang meluber atau gambar rusak pada halaman yang diperiksa.
+- Screenshot beranda, navbar ponsel, Pengaturan admin, dashboard admin, tabel dosen, dan dashboard ketua ditinjau langsung.
+- Tab konten dosen pada tablet diperbaiki dari susunan empat dan dua tab menjadi tiga kolom sama lebar. Ponsel menggunakan dua kolom, sedangkan desktop mempertahankan susunan semula.
+
+Halaman role memakai HTML hasil render Laravel dengan data pengujian agar pemeriksaan tidak memerlukan akun pribadi. Pratinjau ini hanya membaca data dan menolak pengiriman form. Pemeriksaan visual melengkapi pengujian rute dan interaksi; layanan eksternal tidak diuji dengan mengirim pesan atau data.
+
+Untuk membuka kembali pratinjau setelah menghasilkan HTML melalui perintah audit di atas:
+
+```powershell
+python tests/Frontend/serve-visual-audit.py --manifest "$env:SMARTCITY_AUDIT_DIR/pages.jsonl" --public "$PWD/public" --port 8012
+```
+
+Buka `http://127.0.0.1:8012/audit-index` melalui browser uji. Hentikan server dengan Ctrl+C setelah pemeriksaan selesai.
