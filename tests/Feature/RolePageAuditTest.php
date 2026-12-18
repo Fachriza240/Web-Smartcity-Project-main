@@ -71,8 +71,12 @@ class RolePageAuditTest extends TestCase
     #[DataProvider('roles')]
     public function test_pages_links_forms_and_button_targets_for_each_role(string $role): void
     {
-        $dosen = User::factory()->create(['role' => 'dosen', 'registration_status' => 'approved']);
-        User::factory()->create(['role' => 'dosen', 'registration_status' => 'pending']);
+        $longName = 'Prof. Dr. Muhammad Abdurrahman Pratama Kusumanegara, S.T., M.T., Ph.D.';
+        $longTitle = 'Pengembangan Platform Integrasi Infrastruktur Kota Cerdas Berkelanjutan untuk Kolaborasi Akademisi Pemerintah Industri dan Masyarakat';
+        $token = str_repeat('SmartCity', 16);
+        $dosen = User::factory()->create(['role' => 'dosen', 'registration_status' => 'approved', 'fullname' => $longName, 'email' => str_repeat('peneliti', 7).'@smartcity.example.com', 'nip' => str_repeat('1234567890', 3), 'prodi' => 'Teknologi Rekayasa Komputer dan Sistem Informasi Kota Cerdas']);
+        User::factory()->create(['role' => 'dosen', 'registration_status' => 'pending', 'fullname' => $longName, 'email' => str_repeat('pendaftar', 7).'@smartcity.example.com']);
+        \App\Models\SuspiciousLoginReport::create(['user_id' => $dosen->id, 'email' => $dosen->email, 'device' => $longTitle, 'ip_address' => '2001:db8:1234:5678:90ab:cdef:1234:5678', 'user_agent' => $token, 'login_at' => now()]);
         $this->seed(DssKriteriaSeeder::class);
         $records = [
             'programs' => Program::create(['judul' => 'Program Audit', 'status' => 'Publish']),
@@ -80,11 +84,30 @@ class RolePageAuditTest extends TestCase
             'news' => News::create(['judul' => 'Berita Audit', 'status' => 'Publish']),
             'partners' => Partner::create(['nama' => 'Mitra Audit', 'status' => 'Publish']),
             'teams' => Team::create(['nama' => 'Tim Audit', 'status' => 'Publish']),
-            'publications' => Publication::create(['judul' => 'Publikasi Audit', 'user_id' => $dosen->id, 'submission_type' => 'member', 'kategori' => 'Jurnal', 'status' => 'Publish']),
+            'publications' => Publication::create(['judul' => 'GO-TO-MARKET STRATEGY AND CUSTOMER VALUE PROPOSITION ASSISTANCE TO INCREASE COMPETITIVE ADVANTAGE OF TEXTILE MSMES', 'user_id' => $dosen->id, 'submission_type' => 'member', 'kategori' => 'Jurnal', 'status' => 'Publish']),
             'hki' => Hki::create(['judul_sertifikat' => 'HKI Audit', 'user_id' => $dosen->id, 'submission_type' => 'member', 'jenis_sertifikat' => 'Hak Cipta', 'status' => 'Publish']),
             'aktivitas-dosen' => AktivitasDosen::create(['judul' => 'Aktivitas Audit', 'user_id' => $dosen->id, 'jenis' => 'penelitian', 'status' => 'Publish']),
             'statistik-proyek' => StatistikProyek::create(['nama' => 'Statistik Audit', 'tipe' => 'nasional']),
         ];
+        foreach (['programs', 'projects', 'news', 'aktivitas-dosen'] as $key) {
+            $records[$key]->update(['judul' => $longTitle.' '.$token]);
+        }
+        foreach (['partners', 'teams', 'statistik-proyek'] as $key) {
+            $records[$key]->update(['nama' => $longTitle.' '.$token]);
+        }
+        $records['projects']->update(['tahun' => 2026, 'kategori' => 'Pengembangan Infrastruktur dan Teknologi Kota Cerdas', 'partner' => $longName]);
+        $records['partners']->update(['website' => 'https://example.com/'.$token]);
+        $records['teams']->update(['jabatan' => 'Koordinator Pengembangan Infrastruktur dan Kolaborasi Penelitian', 'bidang' => $longTitle, 'email' => $dosen->email]);
+        $records['publications']->update(['tahun' => 2026, 'penulis' => $longName.', '.$longName, 'penerbit' => $longTitle]);
+        $records['hki']->update(['judul_sertifikat' => $longTitle.' '.$token, 'nomor_sertifikat' => $token, 'pencipta' => $longName.', '.$longName, 'tgl_terbit' => '2026-12-18']);
+        $records['aktivitas-dosen']->update(['tahun' => 2026, 'mitra' => $longTitle, 'peran' => 'Ketua Peneliti']);
+        foreach ([
+            'FORMULASI STRATEGI PENGEMBANGAN BISNIS MENGGUNAKAN METODE QUANTITATIVE STRATEGIC PLANNING MATRIX PADA PT KIN GAZIZ KONSTRUKSI INDONESIA',
+            'FORMULATING VALUE PROPOSITION AND BUSINESS MODEL USING BUSINESS MODEL CANVAS AND VALUE PROPOSITION CANVAS: A CASE STUDY OF YUNAMU COFFEE SHOP',
+            'BUILDING SUSTAINABLE ADVANTAGE THROUGH LEVERAGE CAPABILITY STRATEGY: A KEY DRIVER OF SUSTAINABILITY BUSINESS PERFORMANCE IN SHOPPING MALLS',
+        ] as $title) {
+            Publication::create(['judul' => $title, 'user_id' => $dosen->id, 'submission_type' => 'member', 'status' => 'Publish']);
+        }
         foreach (['programs', 'projects', 'partners'] as $key) {
             $records[$key]->forceFill(['submitted_by' => $dosen->id])->save();
         }
@@ -140,7 +163,17 @@ class RolePageAuditTest extends TestCase
 
         $checkedLinks = [];
         foreach ($pages as $page) {
-            $response = $this->get($page);
+            if ($role === 'admin' && $page === '/admin/dss/bobot') {
+                $comparisons = [];
+                for ($i = 1; $i <= 5; $i++) {
+                    for ($j = $i + 1; $j <= 5; $j++) {
+                        $comparisons['C'.$i]['C'.$j] = '1';
+                    }
+                }
+                $response = $this->post(route('admin.dss.bobot.hitung'), ['perbandingan' => $comparisons]);
+            } else {
+                $response = $this->get($page);
+            }
             $response->assertOk();
             $html = $response->getContent();
             $dom = new \DOMDocument;

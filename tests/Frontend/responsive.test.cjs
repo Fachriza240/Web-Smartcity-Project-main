@@ -117,6 +117,68 @@ test('AHP tables preserve columns inside a horizontally scrollable container', (
     }
 });
 
+test('long publication titles do not force short statuses or detail buttons to wrap', () => {
+    for (const width of widths) {
+        const { dom, doc, style } = render('ketua', '/ketua/data/publikasi', width);
+        try {
+            assert.equal(style('tbody .data-table__actions .btn').whiteSpace, 'nowrap');
+            assert.equal(style('tbody .data-table__actions .btn').wordBreak, 'normal');
+            assert.equal(doc.querySelector('tbody .data-table__compact').classList.contains('text-break'), false);
+            if (width >= 768) {
+                assert.equal(style('tbody .data-table__compact').whiteSpace, 'nowrap');
+                assert.equal(style('tbody .data-table__actions').whiteSpace, 'nowrap');
+            }
+        } finally { dom.window.close(); }
+    }
+});
+
+test('table badges preserve words and action groups can wrap with long records', () => {
+    const cases = [
+        ['admin', '/admin/teams', 'td .badge'],
+        ['admin', '/admin/hki', 'td .badge'],
+        ['content_creator', '/creator/programs', 'td .badge'],
+        ['dosen', '/dosen/publikasi', '.dsn-pill'],
+        ['dosen', '/dosen/hki', '.dsn-pill'],
+        ['dosen', '/dosen/aktivitas', '.dsn-pill'],
+    ];
+    for (const [role, url, selector] of cases) {
+        for (const width of [320, 768, 1024, 1920]) {
+            const { dom, style } = render(role, url, width);
+            try {
+                assert.equal(style(selector).overflowWrap, 'normal', role + ' ' + url + ' ' + width);
+                assert.equal(style(selector).wordBreak, 'normal');
+            } finally { dom.window.close(); }
+        }
+    }
+    const { dom, style } = render('admin', '/admin/dosen-accounts', 320);
+    try {
+        assert.equal(style('.action-buttons').flexWrap, 'wrap');
+        assert.equal(style('.action-buttons > a').flexShrink, '0');
+        assert.equal(style('.action-buttons .btn').whiteSpace, 'nowrap');
+    } finally { dom.window.close(); }
+});
+
+test('long validation messages remain inside authentication and profile forms', () => {
+    for (const [role, url, selector] of [
+        ['guest', '/registrasi?audit=long-form', '.auth-error'],
+        ['guest', '/lupa-password?audit=long-form', '.auth-error'],
+        ['dosen', '/registrasi/perbaikan?audit=long-form', '.auth-error'],
+        ['content_creator', '/registrasi/perbaikan?audit=long-form', '.auth-error'],
+        ['dosen', '/profil-dosen?audit=long-form', '.field-error'],
+        ['admin', '/admin/publications/create?audit=long-form', '.invalid-feedback'],
+    ]) {
+        for (const width of [320, 768, 1920]) {
+            const { dom, doc, style } = render(role, url, width);
+            try {
+                assert.ok(doc.querySelector(selector).textContent.includes('IdentitasPenelitiKotaCerdas'));
+                assert.equal(style(selector).overflowWrap, 'anywhere', role + ' ' + url + ' ' + width);
+                assert.equal(style(selector).minWidth, '0');
+                assert.equal(style(selector).maxWidth, '100%');
+            } finally { dom.window.close(); }
+        }
+    }
+});
+
 test('settings profile and theme controls can shrink and wrap on small screens', () => {
     for (const role of ['admin', 'content_creator']) {
         for (const width of widths) {

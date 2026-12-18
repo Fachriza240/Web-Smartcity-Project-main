@@ -315,6 +315,73 @@
     max-width: 100%;
 }
 
+.adm-body .data-table .btn-sm,
+.adm-body .data-table .adm-btn-soft,
+.adm-body .data-table__actions .btn,
+.adm-body .data-table__compact .adm-cell,
+.adm-body .data-table td[data-label="Tahun"] .adm-cell {
+    white-space: nowrap;
+    word-break: normal;
+    overflow-wrap: normal;
+}
+
+.adm-body .data-table .badge,
+.adm-body .data-table td[data-label="Status"] .adm-cell,
+.dsn-table .dsn-pill,
+.dsn-table .dsn-status,
+.dsn-table .dsn-readonly {
+    word-break: normal;
+    overflow-wrap: normal;
+}
+
+.dsn-table td {
+    overflow-wrap: anywhere;
+}
+
+.adm-body .data-table .action-buttons {
+    flex-wrap: wrap;
+}
+
+.adm-body .data-table .action-buttons > * {
+    flex-shrink: 0;
+}
+
+.dsn-table .dsn-actions .sc-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+    word-break: normal;
+    overflow-wrap: normal;
+}
+
+.adm-body .data-table__actions .btn {
+    max-width: none;
+}
+
+@media (min-width: 768px) {
+    .adm-body .data-table__compact,
+    .adm-body .data-table__actions {
+        width: 1%;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .adm-body .data-table.is-stackable td.data-table__primary {
+        display: block;
+        padding-bottom: 12px;
+    }
+
+    .adm-body .data-table.is-stackable td.data-table__primary::before {
+        display: block;
+        margin-bottom: 6px;
+    }
+
+    .adm-body .data-table__primary .adm-cell {
+        font-weight: 600;
+        color: var(--adm-text-1);
+    }
+}
+
 .prf-panel-head,
 .dsn-form-head {
     flex-wrap: wrap;
@@ -406,7 +473,12 @@
 
 .auth-status__info,
 .auth-status__desc,
-.auth-alert {
+.auth-alert,
+.auth-error,
+.field-error,
+.invalid-feedback {
+    min-width: 0;
+    max-width: 100%;
     overflow-wrap: anywhere;
 }
 

@@ -8,9 +8,9 @@
             <div class="col-12 col-md-auto"><button type="submit" class="btn btn-primary">Cari</button></div>
         </form>
         @php($columns = array_slice($fields, 0, 5, true))
-        <div class="table-responsive"><table class="data-table"><thead><tr>@foreach ($columns as $field => $name)<th>{{ $name }}</th>@endforeach<th>Detail</th></tr></thead><tbody>
+        <div class="table-responsive"><table class="data-table"><thead><tr>@foreach ($columns as $field => $name)<th @class(['data-table__compact' => in_array($field, ['status', 'tahun'], true)])>{{ $name }}</th>@endforeach<th class="data-table__actions">Detail</th></tr></thead><tbody>
             @forelse ($records as $record)
-                <tr>@foreach ($columns as $field => $name)<td class="text-break">{{ \App\Support\KetuaData::display($field, $record->$field) }}</td>@endforeach<td><a href="{{ route('ketua.detail', [$entity, $record->id]) }}" class="btn btn-sm btn-light">Lihat</a></td></tr>
+                <tr>@foreach ($columns as $field => $name)<td @class(['data-table__primary' => $loop->first, 'data-table__compact' => in_array($field, ['status', 'tahun'], true), 'text-break' => ! in_array($field, ['status', 'tahun'], true)])>{{ \App\Support\KetuaData::display($field, $record->$field) }}</td>@endforeach<td class="data-table__actions"><a href="{{ route('ketua.detail', [$entity, $record->id]) }}" class="btn btn-sm btn-light">Lihat</a></td></tr>
             @empty<tr><td colspan="{{ count($columns) + 1 }}" class="text-center py-4">Belum ada data yang sesuai.</td></tr>@endforelse
         </tbody></table></div>
         <div class="mt-3">{{ $records->links() }}</div>

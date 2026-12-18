@@ -14,6 +14,7 @@ npm install --prefix $auditTools --no-audit --no-fund jsdom@26 bootstrap@5.3.3 p
 $env:SMARTCITY_AUDIT_DIR = Join-Path $env:TEMP 'smartcity-page-audit'
 $env:SMARTCITY_DOM_MODULES = Join-Path $auditTools 'node_modules'
 php vendor/phpunit/phpunit/phpunit tests/Feature/RolePageAuditTest.php
+php vendor/phpunit/phpunit/phpunit tests/Feature/FormModalAuditTest.php
 node --test tests/Frontend/interactions.test.cjs tests/Frontend/responsive.test.cjs
 php vendor/phpunit/phpunit/phpunit
 ```
@@ -47,3 +48,11 @@ python tests/Frontend/serve-visual-audit.py --manifest "$env:SMARTCITY_AUDIT_DIR
 ```
 
 Buka `http://127.0.0.1:8012/audit-index` melalui browser uji. Hentikan server dengan Ctrl+C setelah pemeriksaan selesai.
+
+## Form dan modal dengan data panjang
+
+`FormModalAuditTest` menambahkan 12 snapshot berisi isian dan pesan validasi panjang, perbaikan registrasi dosen dan content creator, serta formulir konfirmasi dan penolakan login. Menjalankan kedua audit menghasilkan 204 kombinasi halaman, role, dan kondisi form.
+
+Pemeriksaan browser mencakup 48 halaman tambah/edit dan akun, dengan 173 isian teks yang diisi data panjang pada lebar 320 px. Tata letak halaman tersebut juga diperiksa pada 576, 768, 1024, 1440, dan 1920 px. Form profil diperiksa setelah dibuka. Dua belas kondisi tambahan diperiksa pada tujuh lebar layar dari 320 sampai 1920 px.
+
+Pesan kesalahan autentikasi yang berisi rangkaian karakter panjang sebelumnya meluber keluar kolom. Pembungkusan pesan kesalahan diperbaiki dan diuji melalui aturan CSS serta ukuran hasil render browser. Modal penolakan diperiksa dengan identitas panjang dan alasan melebihi 500 karakter; validasi mencegah pengiriman dan tombol tetap aktif. Dialog pangkas foto diperiksa dengan gambar uji pada layar kecil dan pendek, tanpa menyimpan profil.
