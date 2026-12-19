@@ -32,11 +32,19 @@ Daftar halaman yang tersedia dari panel admin serta 38 halaman yang ditautkan da
 
 ## Batas dan kendala
 
-- Penyimpanan foto profil setelah pangkas belum terverifikasi pada server langsung. Alat unggah browser terputus saat memilih gambar; setelah koneksi pulih, halaman masih belum menerima berkas. Kejadian ini tidak ditetapkan sebagai bug aplikasi.
+- Pengujian lanjutan foto profil berhasil: gambar uji dipilih dari direktori lokal di drive C, dialog pangkas terbuka, Gunakan foto menghasilkan pratinjau, Simpan Perubahan mengirim profil ke Laravel, dan reload menampilkan gambar JPEG dari `/storage/foto-users/` dengan gambar berhasil dimuat. Pemilih berkas sempat mengalami gangguan pada percobaan sebelumnya.
 - Pengiriman perubahan password, email akun, dan password baru pada form reset tidak dijalankan. Operasi kredensial melalui browser memerlukan langkah manual. Form reset hanya diperiksa sampai berhasil dibuka dari email.
 - Kotak email lokal membuktikan aplikasi membentuk pesan dan tautan. Pengiriman SMTP ke penerima nyata, WhatsApp, dan layanan eksternal tidak diuji.
 - Satu pengujian lintas tab sempat kembali ke login. Login ulang satu tab stabil; pengulangan konfirmasi pada akun baru berhasil pada kedua tab dan akses berikutnya tetap aktif. Tidak ada perubahan autentikasi berdasarkan kejadian yang belum terulang konsisten tersebut.
 - Tidak ada bug aplikasi baru yang dipastikan dari pengujian langsung ini. Perubahan pada tahap ini menambahkan lingkungan pengujian dan laporan; perbaikan aplikasi dari audit sebelumnya tetap dipertahankan tanpa commit atau push.
+
+## Pemeriksaan jarak judul kartu
+
+Pada commit dasar `424437e`, judul Tambah Cepat terlalu dekat dengan tombol karena kartu khusus menggunakan kelas `card-title` tanpa mengatur jarak bawahnya. Komponen judul kartu kini memiliki margin bawah 16 px. Kelas utilitas yang sengaja merapatkan judul di dalam header tetap berlaku.
+
+Inventaris judul kartu mencakup dashboard admin, berita terbaru creator, statistik proyek, AHP, peta kompetensi, rincian hasil DSS, dan grafik ketua. Aturan bersama memperbaiki judul dengan pola yang sama. Pengukuran langsung Tambah Cepat pada lebar 320, 768, dan 1440 px menghasilkan jarak sekitar 16 px tanpa overflow halaman, termasuk saat mode gelap. Tes regresi memeriksa judul admin, creator, dan ketua pada ketiga ukuran tersebut.
+
+Pengiriman ke layanan eksternal nyata dibatalkan sesuai arahan pengguna. Pengujian email tetap memakai penampung lokal.
 
 ## Menjalankan lingkungan uji
 

@@ -195,6 +195,21 @@ test('long article and biography content can shrink inside their grids', () => {
     }
 });
 
+test('panel headings retain space before content and keep compact card headers aligned', () => {
+    for (const width of [320, 768, 1440]) {
+        for (const [role, url, selector, margin] of [
+            ['admin', '/beranda-admin', '.card-title', '16px'],
+            ['ketua', '/ketua/dss', '.card-title', '16px'],
+            ['content_creator', '/beranda-creator', '.card-title', '0'],
+        ]) {
+            const { dom, style } = render(role, url, width);
+            try {
+                assert.equal(style(selector).marginBottom, margin, role + ' ' + width);
+            } finally { dom.window.close(); }
+        }
+    }
+});
+
 test('settings profile and theme controls can shrink and wrap on small screens', () => {
     for (const role of ['admin', 'content_creator']) {
         for (const width of widths) {

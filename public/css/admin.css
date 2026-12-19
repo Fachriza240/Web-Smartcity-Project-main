@@ -375,6 +375,8 @@ body.adm-body {
 }
 
 .card-admin .card-title {
+    margin-top: 0;
+    margin-bottom: 16px;
     font-size: 15px;
     font-weight: 700;
     color: var(--adm-text-1);
