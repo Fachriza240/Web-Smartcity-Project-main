@@ -179,6 +179,22 @@ test('long validation messages remain inside authentication and profile forms', 
     }
 });
 
+test('long article and biography content can shrink inside their grids', () => {
+    for (const [role, url, selector] of [
+        ['guest', 'http://localhost/publications/1', '.sc-pub__main'],
+        ['guest', '/biografi-user/1', '.sc-list__item > div'],
+        ['dosen', '/profil-dosen?audit=long-form', '.sc-bio-hero__grid > div:last-child'],
+    ]) {
+        for (const width of [320, 768, 1440]) {
+            const { dom, style } = render(role, url, width);
+            try {
+                assert.equal(style(selector).minWidth, '0');
+                assert.equal(style(selector).overflowWrap, 'anywhere');
+            } finally { dom.window.close(); }
+        }
+    }
+});
+
 test('settings profile and theme controls can shrink and wrap on small screens', () => {
     for (const role of ['admin', 'content_creator']) {
         for (const width of widths) {

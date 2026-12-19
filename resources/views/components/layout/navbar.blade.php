@@ -98,7 +98,7 @@
             <div class="sc-navbar__right">
                 <form action="{{ route('search') }}" method="GET" class="sc-search" role="search">
                     <i class="bi bi-search" aria-hidden="true"></i>
-                    <input type="search" name="q" value="{{ request()->routeIs('search') ? request('q') : '' }}"
+                    <input type="search" name="q" value="{{ request()->routeIs('search') && is_string(request('q')) ? request('q') : '' }}"
                         placeholder="Cari konten..." aria-label="Cari konten" maxlength="100" minlength="2">
                 </form>
 

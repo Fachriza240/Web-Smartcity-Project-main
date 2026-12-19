@@ -13,6 +13,67 @@ test('all exported role pages initialize without JavaScript errors', async () =>
     }
 });
 
+test('controls on every exported page open their targets and cancel actions safely', async t => {
+    const counts = { pages: 0, disclosures: 0, dropdowns: 0, modals: 0, passwords: 0, canceledForms: 0, invalidForms: 0 };
+    for (const page of pages) {
+        const { w, doc, errors } = await open(page.role, page.url);
+        const context = page.role + ' ' + page.url;
+        try {
+            counts.pages++;
+            for (const button of doc.querySelectorAll('[data-open]')) {
+                button.click();
+                assert.equal(doc.querySelector(button.dataset.open).hidden, false, context);
+                counts.disclosures++;
+            }
+            for (const button of doc.querySelectorAll('[data-toggle-password]')) {
+                const input = doc.getElementById(button.dataset.togglePassword);
+                button.click();
+                assert.equal(input.type, 'text', context);
+                button.click();
+                assert.equal(input.type, 'password', context);
+                counts.passwords++;
+            }
+            for (const button of doc.querySelectorAll('[data-bs-toggle="dropdown"]')) {
+                button.click();
+                assert.equal(button.getAttribute('aria-expanded'), 'true', context);
+                button.click();
+                assert.equal(button.getAttribute('aria-expanded'), 'false', context);
+                counts.dropdowns++;
+            }
+            for (const button of doc.querySelectorAll('[data-bs-toggle="modal"]')) {
+                const modal = doc.querySelector(button.dataset.bsTarget);
+                button.click();
+                await pause(20);
+                assert.equal(modal.classList.contains('show'), true, context);
+                modal.querySelector('[data-bs-dismiss="modal"]').click();
+                await pause(20);
+                assert.equal(modal.classList.contains('show'), false, context);
+                counts.modals++;
+            }
+            w.confirm = () => false;
+            for (const form of doc.querySelectorAll('form[data-confirm]')) {
+                const event = new w.SubmitEvent('submit', { bubbles: true, cancelable: true });
+                form.dispatchEvent(event);
+                assert.equal(event.defaultPrevented, true, context);
+                counts.canceledForms++;
+            }
+            for (const form of doc.querySelectorAll('form[data-validate]')) {
+                const input = [...form.querySelectorAll('[data-rules]')].find(input => /(^|\|)required(\||$)/.test(input.dataset.rules) && !input.disabled && !input.closest('[hidden],.hidden') && !['radio', 'checkbox', 'file'].includes(input.type));
+                if (!input) continue;
+                input.value = '';
+                const button = form.querySelector('[type="submit"]');
+                const event = new w.SubmitEvent('submit', { bubbles: true, cancelable: true, submitter: button });
+                form.dispatchEvent(event);
+                assert.equal(event.defaultPrevented, true, context);
+                assert.equal(input.getAttribute('aria-invalid'), 'true', context);
+                counts.invalidForms++;
+            }
+            assert.deepEqual(errors, [], context);
+        } finally { w.close(); }
+    }
+    t.diagnostic(JSON.stringify(counts));
+});
+
 test('public and dosen menus open and close with Escape', async () => {
     for (const role of ['guest', 'dosen']) {
         const state = await open(role, '/');

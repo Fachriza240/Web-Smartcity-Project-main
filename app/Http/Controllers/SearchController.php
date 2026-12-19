@@ -13,7 +13,8 @@ class SearchController extends Controller
 {
     public function index(Request $request)
     {
-        $keyword = Str::limit(trim((string) $request->query('q', '')), 100, '');
+        $query = $request->query('q', '');
+        $keyword = Str::limit(is_string($query) ? trim($query) : '', 100, '');
         $results = collect();
 
         if (mb_strlen($keyword) >= 2) {

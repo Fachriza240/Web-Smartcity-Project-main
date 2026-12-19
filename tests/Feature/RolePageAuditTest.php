@@ -101,6 +101,13 @@ class RolePageAuditTest extends TestCase
         $records['publications']->update(['tahun' => 2026, 'penulis' => $longName.', '.$longName, 'penerbit' => $longTitle]);
         $records['hki']->update(['judul_sertifikat' => $longTitle.' '.$token, 'nomor_sertifikat' => $token, 'pencipta' => $longName.', '.$longName, 'tgl_terbit' => '2026-12-18']);
         $records['aktivitas-dosen']->update(['tahun' => 2026, 'mitra' => $longTitle, 'peran' => 'Ketua Peneliti']);
+        foreach (['programs', 'projects', 'partners'] as $key) {
+            $records[$key]->update(['deskripsi' => str_repeat($longTitle.' ', 8).$token]);
+        }
+        $records['news']->update(['konten' => '<p>'.str_repeat($longTitle.' ', 8).$token.'</p>']);
+        $records['publications']->update(['abstrak' => str_repeat($longTitle.' ', 8).$token, 'doi' => '10.1234/'.$token]);
+        $records['aktivitas-dosen']->update(['keterangan' => str_repeat($longTitle.' ', 8).$token, 'external_contributors' => $longName.', '.$longName]);
+        $dosen->update(['bio' => str_repeat($longTitle.' ', 8).$token, 'bidang_penelitian' => $longTitle]);
         foreach ([
             'FORMULASI STRATEGI PENGEMBANGAN BISNIS MENGGUNAKAN METODE QUANTITATIVE STRATEGIC PLANNING MATRIX PADA PT KIN GAZIZ KONSTRUKSI INDONESIA',
             'FORMULATING VALUE PROPOSITION AND BUSINESS MODEL USING BUSINESS MODEL CANVAS AND VALUE PROPOSITION CANVAS: A CASE STUDY OF YUNAMU COFFEE SHOP',
@@ -120,7 +127,7 @@ class RolePageAuditTest extends TestCase
         app(DssHitungService::class)->hitungSemua();
 
         if ($role !== 'guest') {
-            $actor = $role === 'dosen' ? $dosen : User::factory()->create(['role' => $role, 'registration_status' => 'approved']);
+            $actor = $role === 'dosen' ? $dosen : User::factory()->create(['role' => $role, 'registration_status' => 'approved', 'fullname' => $longName, 'email' => str_repeat('pengelola', 7).'@smartcity.example.com']);
             $this->actingAs($actor);
         }
 

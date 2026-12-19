@@ -1,5 +1,7 @@
 # Audit halaman dan interaksi
 
+Hasil pengujian langsung melalui browser pada aplikasi Laravel yang berjalan tercatat di [LIVE-AUDIT.md](LIVE-AUDIT.md), termasuk batas pengujian dan cara menjalankan lingkungan terpisah.
+
 Audit backend mencakup 192 kombinasi halaman dan role: tamu 20, admin 56, content creator 31, dosen 45, dan ketua 40. Halaman berisi data, daftar kosong, tujuan link internal, rute form, dan target tombol diperiksa menggunakan SQLite sementara.
 
 Pengujian frontend menjalankan JavaScript lokal dan Bootstrap di jsdom. Cakupannya meliputi navbar, sidebar, tab, tema, pembukaan form profil, validasi, konfirmasi, modal penolakan, pilihan klasifikasi DSS, perubahan jenis aktivitas, AHP, dan pemulihan tombol setelah kembali melalui riwayat.
@@ -56,3 +58,11 @@ Buka `http://127.0.0.1:8012/audit-index` melalui browser uji. Hentikan server de
 Pemeriksaan browser mencakup 48 halaman tambah/edit dan akun, dengan 173 isian teks yang diisi data panjang pada lebar 320 px. Tata letak halaman tersebut juga diperiksa pada 576, 768, 1024, 1440, dan 1920 px. Form profil diperiksa setelah dibuka. Dua belas kondisi tambahan diperiksa pada tujuh lebar layar dari 320 sampai 1920 px.
 
 Pesan kesalahan autentikasi yang berisi rangkaian karakter panjang sebelumnya meluber keluar kolom. Pembungkusan pesan kesalahan diperbaiki dan diuji melalui aturan CSS serta ukuran hasil render browser. Modal penolakan diperiksa dengan identitas panjang dan alasan melebihi 500 karakter; validasi mencegah pengiriman dan tombol tetap aktif. Dialog pangkas foto diperiksa dengan gambar uji pada layar kecil dan pendek, tanpa menyimpan profil.
+
+## Audit aksi lintas role
+
+Tes interaksi memeriksa kontrol pada seluruh 204 snapshot: dua pembuka panel, 174 dropdown, satu modal penolakan, sepuluh kontrol tampilan password, 240 pembatalan form, dan 30 form dengan input wajib yang sengaja dikosongkan. Tes juga mencakup menu, sidebar, tab, tema, klasifikasi DSS, jenis aktivitas, konsistensi AHP, serta pencegahan pengiriman ganda. Jumlah tersebut menghitung kemunculan kontrol pada snapshot, termasuk komponen yang dipakai bersama.
+
+`SearchFeatureAuditTest` memeriksa hasil pencarian pada lima role, memastikan konten Draft tidak tampil, tautan hasil memiliki tujuan yang tersedia, dan kata kunci kosong atau tidak berbentuk string tetap dapat ditangani. Parameter `q[]` sebelumnya menghasilkan error 500 dan sekarang diperlakukan sebagai pencarian kosong.
+
+Pengujian aksi backend menggunakan database SQLite pengujian. Simulasi DOM tidak mengirim permintaan ke situs asli. Pengiriman email ke penerima nyata, tujuan WhatsApp, dan layanan eksternal tidak termasuk verifikasi ini.

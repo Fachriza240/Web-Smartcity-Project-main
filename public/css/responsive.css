@@ -523,6 +523,14 @@
     align-items: center;
 }
 
+.sc-pub > *,
+.sc-article__body,
+.sc-list__item > *,
+.sc-bio-hero__grid > * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
 .dsn-filter .form-select {
     flex: 1 1 240px;
     max-width: 360px;
