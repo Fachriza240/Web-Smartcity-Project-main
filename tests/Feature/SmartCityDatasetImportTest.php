@@ -197,7 +197,7 @@ class SmartCityDatasetImportTest extends TestCase
         $this->assertArrayNotHasKey('J', $project->dataset_payload['rows']['6']);
         $this->assertCount(3, $project->gallery_paths);
         $this->assertCount(4, Partner::whereNotNull('dataset_key')->get());
-        $this->assertNull(Publication::where('dataset_key', sha1('Publikasi:6'))->firstOrFail()->external_contributors);
+        $this->assertSame('Nurhayati, Ahmed J. A. Al-Gburi', Publication::where('dataset_key', sha1('Publikasi:6'))->firstOrFail()->external_contributors);
         $this->assertNull(Hki::where('dataset_key', sha1('HKI:6'))->firstOrFail()->external_contributors);
         $this->assertNull(AktivitasDosen::where('dataset_key', sha1('Aktivitas:6'))->firstOrFail()->keterangan);
         foreach (array_merge([$news->thumbnail_path, $project->thumbnail_path, $project->dokumen_path], $project->gallery_paths) as $path) {
