@@ -89,7 +89,7 @@ class SmartCityDatasetImporter
 
             foreach ($sheets['Publikasi'] ?? [] as $row) {
                 $owner = $this->owner($row);
-                $members = \App\Support\ContentParticipants::source($this->text($row, 'R') ?? '', $this->roster);
+                $members = \App\Support\ContentParticipants::source([$this->text($row, 'D'), $this->text($row, 'R')], $this->roster);
                 $data = [
                     'judul' => $this->text($row, 'C'),
                     'penulis' => $this->text($row, 'D'),
@@ -110,7 +110,7 @@ class SmartCityDatasetImporter
             }
             foreach ($sheets['HKI'] ?? [] as $row) {
                 $owner = $this->owner($row);
-                $members = \App\Support\HkiParticipants::source($this->text($row, 'O') ?? '', $this->roster);
+                $members = \App\Support\HkiParticipants::source([$this->text($row, 'G'), $this->text($row, 'O')], $this->roster);
                 $data = [
                     'nomor_sertifikat' => $this->text($row, 'C'),
                     'tgl_terbit' => $this->date($this->text($row, 'D')),
@@ -240,10 +240,12 @@ class SmartCityDatasetImporter
             $data['smartcity_contributors'] = array_values(array_unique(array_merge($record->smartcity_contributors, $data['smartcity_contributors'] ?? [])));
         }
         if ($record->exists && array_key_exists('external_contributors', $data)) {
-            $data['external_contributors'] = \App\Support\DatasetNotes::merge(
+            $members = \App\Support\ContentParticipants::source([
+                $data['external_contributors'] ?? null,
                 \App\Support\DatasetNotes::participants($record->external_contributors),
-                $data['external_contributors'] ?? null
-            );
+            ], $this->roster);
+            $data['external_contributors'] = $members['external'];
+            $data['smartcity_contributors'] = array_values(array_unique(array_merge($data['smartcity_contributors'] ?? [], $members['ids'])));
         }
         $payload = $record->dataset_payload ?? $this->payload($tab, $row);
         foreach ($payload['rows'] ?? [] as $number => $source) {
@@ -277,7 +279,6 @@ class SmartCityDatasetImporter
             if (in_array($field, ['foto', 'foto_path'], true)
                 && is_string($existing) && isset($this->files[$existing])
                 && $value === $this->files[$existing]) {
-                // The bundled file is the same source photo, now served locally.
                 continue;
             }
             if ($existing !== null && $existing !== '' && $existing !== []) {

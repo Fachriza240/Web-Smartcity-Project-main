@@ -7,6 +7,22 @@ use App\Support\ContentParticipants;
 
 trait HasContentParticipants
 {
+    public static function bootHasContentParticipants(): void
+    {
+        static::saving(function ($record) {
+            if (! property_exists($record, 'personListColumn')) {
+                return; 
+            }
+            $column = $record->personListColumn;
+            $record->$column = ContentParticipants::combine(
+                $record->$column,
+                $record->participantNames()->all(),
+                $record->external_contributors,
+                $column === 'penulis' ? 255 : 2000
+            );
+        });
+    }
+
     public function participantDosen()
     {
         return User::where('role', 'dosen')->where('registration_status', User::STATUS_APPROVED)
