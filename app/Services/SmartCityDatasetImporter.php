@@ -274,6 +274,12 @@ class SmartCityDatasetImporter
                 continue;
             }
             $existing = $record->getAttribute($field);
+            if (in_array($field, ['foto', 'foto_path'], true)
+                && is_string($existing) && isset($this->files[$existing])
+                && $value === $this->files[$existing]) {
+                // The bundled file is the same source photo, now served locally.
+                continue;
+            }
             if ($existing !== null && $existing !== '' && $existing !== []) {
                 $data[$field] = $existing;
             }

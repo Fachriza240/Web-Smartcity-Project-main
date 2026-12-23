@@ -1,42 +1,25 @@
 @props(['lecturer' => null, 'publications' => collect(), 'hkis' => collect()])
 
+@if ($lecturer === null)
+    <section class="sc-section"><div class="container sc-empty">
+        <h1>Profil belum tersedia</h1>
+        <p>Pilih dosen pada halaman tim untuk melihat biografinya.</p>
+        <a href="{{ route('teams.frontend.index') }}">Kembali ke Tim</a>
+    </div></section>
+@else
 @php
     $isDosenArea = auth()->check() && auth()->user()->role === 'dosen' && auth()->user()->registration_status === \App\Models\User::STATUS_APPROVED;
     $teamUrl = url($isDosenArea ? '/team-dosen' : '/team-user');
-    $isSample = $lecturer === null;
 
-    if ($isSample) {
-        $profile = [
-            'nama' => 'Lorem Ipsum, S.T., M.T.',
-            'jabatan' => 'Ketua Kelompok Riset Mobilitas Cerdas',
-            'unit' => 'Fakultas Ilmu Terapan, Telkom University',
-            'email' => null,
-            'foto' => null,
-            'bio' => [
-                'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, sehingga setiap riset yang dijalankan selalu berangkat dari persoalan nyata di lingkungan perkotaan.',
-                'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
-            ],
-            'bidang' => ['Sistem Transportasi Cerdas', 'Internet of Things', 'Analitik Data Perkotaan', 'Kebijakan Kota Cerdas'],
-        ];
-        $samplePublications = [
-            ['tahun' => '2025', 'judul' => 'Lorem Ipsum: Model Prediksi Kepadatan Lalu Lintas Berbasis Sensor Terdistribusi', 'meta' => 'Jurnal Dolor Sit Amet, Vol. 12'],
-            ['tahun' => '2024', 'judul' => 'Consectetur Adipiscing dalam Tata Kelola Data Kota yang Terbuka dan Aman', 'meta' => 'Prosiding Konferensi Sed Do Eiusmod'],
-            ['tahun' => '2023', 'judul' => 'Tempor Incididunt: Evaluasi Layanan Publik Digital di Kawasan Metropolitan', 'meta' => 'Jurnal Magna Aliqua, Vol. 8'],
-        ];
-        $sampleHkis = [
-            ['jenis' => 'Hak Cipta', 'judul' => 'Aplikasi Lorem Ipsum untuk Pemantauan Kualitas Udara', 'meta' => 'No. EC0000000000'],
-        ];
-    } else {
-        $profile = [
-            'nama' => $lecturer->fullname,
-            'jabatan' => $lecturer->prodi ?: 'Dosen Peneliti',
-            'unit' => trim(($lecturer->fakultas ? $lecturer->fakultas.', ' : '').'Telkom University'),
-            'email' => $lecturer->email,
-            'foto' => $lecturer->foto,
-            'bio' => collect(preg_split('/\R+/', (string) $lecturer->bio))->map(fn ($p) => trim($p))->filter()->values()->all(),
-            'bidang' => collect(preg_split('/[,;\n]+/', (string) $lecturer->bidang_penelitian))->map(fn ($p) => trim($p))->filter()->values()->all(),
-        ];
-    }
+    $profile = [
+        'nama' => $lecturer->fullname,
+        'jabatan' => $lecturer->prodi ?: 'Dosen Peneliti',
+        'unit' => trim(($lecturer->fakultas ? $lecturer->fakultas.', ' : '').'Telkom University'),
+        'email' => $lecturer->email,
+        'foto' => $lecturer->foto,
+        'bio' => collect(preg_split('/\R+/', (string) $lecturer->bio))->map(fn ($p) => trim($p))->filter()->values()->all(),
+        'bidang' => collect(preg_split('/[,;\n]+/', (string) $lecturer->bidang_penelitian))->map(fn ($p) => trim($p))->filter()->values()->all(),
+    ];
 @endphp
 
 <section class="sc-bio-hero">
@@ -44,10 +27,10 @@
         <a href="{{ $teamUrl }}" class="sc-back-link"><i class="bi bi-arrow-left" aria-hidden="true"></i> Kembali ke Tim</a>
         <div class="sc-bio-hero__grid">
             <div class="sc-bio-hero__photo">
-                @if ($profile['foto'])
-                    <img src="{{ \App\Support\DatasetFile::url($profile['foto']) }}" alt="Foto {{ $profile['nama'] }}">
-                @else
-                    <span aria-hidden="true">{{ mb_strtoupper(mb_substr($profile['nama'], 0, 1)) }}</span>
+                @php $photoUrl = \App\Support\DatasetFile::imageUrl($profile['foto']); @endphp
+                <span data-photo-initial aria-hidden="true" @if ($photoUrl) hidden @endif>{{ mb_strtoupper(mb_substr($profile['nama'], 0, 1)) }}</span>
+                @if ($photoUrl)
+                    <img src="{{ $photoUrl }}" data-photo-fallback alt="Foto {{ $profile['nama'] }}">
                 @endif
             </div>
             <div>
@@ -80,7 +63,6 @@
                         <p class="sc-panel__muted">Bidang penelitian belum diisi.</p>
                     @endif
                 </div>
-                @unless ($isSample)
                     @php
                         $dimensiSmartCity = app(\App\Services\DssLaporanService::class)->dimensiPublik($lecturer);
                     @endphp
@@ -94,24 +76,23 @@
                             </ul>
                         </div>
                     @endif
-                @endunless
                 <div class="sc-panel">
                     <h2 class="sc-panel__title">Ringkasan</h2>
                     <dl class="sc-bio__stats">
                         <div>
                             <dt>Publikasi</dt>
-                            <dd>{{ $isSample ? count($samplePublications) : $publications->count() }}</dd>
+                            <dd>{{ $publications->count() }}</dd>
                         </div>
                         <div>
                             <dt>HKI</dt>
-                            <dd>{{ $isSample ? count($sampleHkis) : $hkis->count() }}</dd>
+                            <dd>{{ $hkis->count() }}</dd>
                         </div>
                     </dl>
                 </div>
             </aside>
 
             <div class="sc-bio__main">
-                @unless ($isSample)<x-dosen-profile-fields :user="$lecturer" />@endunless
+                <x-dosen-profile-fields :user="$lecturer" />
                 <div class="sc-panel">
                     <h2 class="sc-panel__title">Tentang</h2>
                     @forelse ($profile['bio'] as $paragraph)
@@ -123,19 +104,7 @@
 
                 <div class="sc-panel">
                     <h2 class="sc-panel__title">Publikasi</h2>
-                    @if ($isSample)
-                        <ul class="sc-list">
-                            @foreach ($samplePublications as $item)
-                                <li class="sc-list__item">
-                                    <span class="sc-list__year">{{ $item['tahun'] }}</span>
-                                    <div>
-                                        <h3 class="sc-list__title">{{ $item['judul'] }}</h3>
-                                        <p class="sc-list__meta">{{ $item['meta'] }}</p>
-                                    </div>
-                                </li>
-                            @endforeach
-                        </ul>
-                    @elseif ($publications->isNotEmpty())
+                    @if ($publications->isNotEmpty())
                         <ul class="sc-list">
                             @foreach ($publications as $item)
                                 <li class="sc-list__item">
@@ -154,19 +123,7 @@
 
                 <div class="sc-panel">
                     <h2 class="sc-panel__title">Hak Kekayaan Intelektual</h2>
-                    @if ($isSample)
-                        <ul class="sc-list">
-                            @foreach ($sampleHkis as $item)
-                                <li class="sc-list__item">
-                                    <span class="sc-list__year">{{ $item['jenis'] }}</span>
-                                    <div>
-                                        <h3 class="sc-list__title">{{ $item['judul'] }}</h3>
-                                        <p class="sc-list__meta">{{ $item['meta'] }}</p>
-                                    </div>
-                                </li>
-                            @endforeach
-                        </ul>
-                    @elseif ($hkis->isNotEmpty())
+                    @if ($hkis->isNotEmpty())
                         <ul class="sc-list">
                             @foreach ($hkis as $item)
                                 <li class="sc-list__item">
@@ -186,3 +143,5 @@
         </div>
     </div>
 </section>
+
+@endif

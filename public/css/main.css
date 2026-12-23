@@ -1985,6 +1985,10 @@ a.sc-team-card:hover {
     object-fit: cover;
 }
 
+[data-photo-initial][hidden] {
+    display: none !important;
+}
+
 .sc-team-card__initial {
     width: 96px;
     height: 96px;

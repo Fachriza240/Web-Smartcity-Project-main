@@ -104,8 +104,8 @@ class PerbaikanLaporanTest extends TestCase
     {
         $this->get('/kontak')->assertOk()->assertSee(config('smartcity.email'));
         $this->get('/contact')->assertRedirect('/kontak');
-        $this->get('/team-user')->assertOk()->assertSee('Lorem Ipsum');
-        $this->get('/biografi-user')->assertOk();
+        $this->get('/team-user')->assertOk()->assertSee('Data belum tersedia')->assertDontSee('Lorem Ipsum')->assertDontSee('Tempor Incididunt');
+        $this->get('/biografi-user')->assertOk()->assertSee('Profil belum tersedia')->assertDontSee('Lorem Ipsum');
         $this->get('/cari?q=kota')->assertOk();
     }
 }

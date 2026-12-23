@@ -4,25 +4,6 @@
     $isDosenArea = auth()->check() && auth()->user()->role === 'dosen' && auth()->user()->registration_status === \App\Models\User::STATUS_APPROVED;
     $bioRoute = $isDosenArea ? 'biografi.dosen' : 'biografi.user';
 
-    $placeholderLecturers = [
-        ['nama' => 'Lorem Ipsum, S.T., M.T.', 'jabatan' => 'Ketua Kelompok Riset Mobilitas Cerdas', 'bidang' => 'Sistem Transportasi Cerdas'],
-        ['nama' => 'Dolor Sit Amet, S.Kom., M.Kom.', 'jabatan' => 'Peneliti Senior', 'bidang' => 'Internet of Things'],
-        ['nama' => 'Consectetur Adipiscing, Ph.D.', 'jabatan' => 'Peneliti Senior', 'bidang' => 'Kecerdasan Buatan'],
-        ['nama' => 'Sed Do Eiusmod, S.T., M.Sc.', 'jabatan' => 'Peneliti', 'bidang' => 'Energi dan Lingkungan'],
-    ];
-    $placeholderStaff = [
-        ['nama' => 'Tempor Incididunt', 'jabatan' => 'Koordinator Operasional', 'bidang' => 'Manajemen Program'],
-        ['nama' => 'Labore Et Dolore', 'jabatan' => 'Staf Administrasi', 'bidang' => 'Kerja Sama dan Kemitraan'],
-        ['nama' => 'Magna Aliqua', 'jabatan' => 'Staf Teknis Laboratorium', 'bidang' => 'Infrastruktur IoT'],
-        ['nama' => 'Ut Enim Minim', 'jabatan' => 'Staf Publikasi', 'bidang' => 'Komunikasi dan Media'],
-    ];
-    $placeholderInterns = [
-        ['nama' => 'Quis Nostrud', 'jabatan' => 'Magang Pengembang Web', 'bidang' => 'Rekayasa Perangkat Lunak'],
-        ['nama' => 'Exercitation Ullamco', 'jabatan' => 'Magang Analis Data', 'bidang' => 'Sains Data'],
-        ['nama' => 'Laboris Nisi', 'jabatan' => 'Magang Penguji Sistem', 'bidang' => 'Penjaminan Mutu'],
-        ['nama' => 'Aliquip Commodo', 'jabatan' => 'Magang Desain Konten', 'bidang' => 'Desain Komunikasi Visual'],
-    ];
-
     $groups = [
         [
             'id' => 'tim-dosen',
@@ -36,7 +17,6 @@
                 'email' => $item->email,
                 'url' => route($bioRoute, $item->id),
             ])->all(),
-            'placeholder' => array_map(fn ($item) => $item + ['url' => route($bioRoute)], $placeholderLecturers),
         ],
         [
             'id' => 'tim-staf',
@@ -52,7 +32,6 @@
                 'instagram' => $item->instagram,
                 'github' => $item->github,
             ])->all(),
-            'placeholder' => $placeholderStaff,
         ],
         [
             'id' => 'tim-magang',
@@ -68,7 +47,6 @@
                 'instagram' => $item->instagram,
                 'github' => $item->github,
             ])->all(),
-            'placeholder' => $placeholderInterns,
         ],
     ];
 @endphp
@@ -105,16 +83,15 @@
 
         @foreach ($groups as $group)
             @php
-                $isSample = empty($group['members']);
-                $members = $isSample ? $group['placeholder'] : $group['members'];
+                $members = $group['members'];
             @endphp
             <div class="sc-team-panel" id="{{ $group['id'] }}" role="tabpanel" aria-labelledby="{{ $group['id'] }}-tab"
                 data-tab-panel="tim" @unless ($loop->first) hidden @endunless>
-                @if ($isSample)
+                @if (empty($members))
                     <div class="sc-empty mb-4">
                         <i class="bi bi-people" aria-hidden="true"></i>
                         <h3>Data belum tersedia</h3>
-                        <p>Data {{ mb_strtolower($group['label']) }} akan ditampilkan di sini setelah ditambahkan. Kartu di bawah ini hanya contoh tampilan.</p>
+                        <p>Data {{ mb_strtolower($group['label']) }} akan ditampilkan di sini setelah ditambahkan.</p>
                     </div>
                 @endif
                 <div class="sc-team-grid">
@@ -123,12 +100,12 @@
                             $url = $member['url'] ?? null;
                             $tag = $url ? 'a' : 'article';
                         @endphp
-                        <{{ $tag }} class="sc-team-card {{ $isSample ? 'is-sample' : '' }}" @if ($url) href="{{ $url }}" @endif>
+                        <{{ $tag }} class="sc-team-card" @if ($url) href="{{ $url }}" @endif>
                             <div class="sc-team-card__photo">
-                                @if (! empty($member['foto']))
-                                    <img src="{{ \App\Support\DatasetFile::url($member['foto']) }}" alt="Foto {{ $member['nama'] }}" loading="lazy">
-                                @else
-                                    <span class="sc-team-card__initial" aria-hidden="true">{{ mb_strtoupper(mb_substr($member['nama'], 0, 1)) }}</span>
+                                @php $photoUrl = \App\Support\DatasetFile::imageUrl($member['foto'] ?? null); @endphp
+                                <span class="sc-team-card__initial" data-photo-initial aria-hidden="true" @if ($photoUrl) hidden @endif>{{ mb_strtoupper(mb_substr($member['nama'], 0, 1)) }}</span>
+                                @if ($photoUrl)
+                                    <img src="{{ $photoUrl }}" data-photo-fallback alt="Foto {{ $member['nama'] }}" loading="lazy">
                                 @endif
                             </div>
                             <div class="sc-team-card__body">

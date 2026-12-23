@@ -204,7 +204,19 @@
 
     initConfirmForms();
 
+    function showPhotoInitial(image) {
+        if (!(image instanceof HTMLImageElement) || !image.hasAttribute('data-photo-fallback')) return;
+        image.hidden = true;
+        var initial = image.parentElement.querySelector('[data-photo-initial]');
+        if (initial) initial.hidden = false;
+    }
+
+    document.addEventListener('error', function (event) { showPhotoInitial(event.target); }, true);
+
     onReady(function () {
+        document.querySelectorAll('img[data-photo-fallback]').forEach(function (image) {
+            if (image.complete && image.naturalWidth === 0) showPhotoInitial(image);
+        });
         initNavbar();
         initScrollTop();
         initGallery();

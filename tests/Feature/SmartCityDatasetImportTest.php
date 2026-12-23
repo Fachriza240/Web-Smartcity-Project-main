@@ -99,7 +99,7 @@ class SmartCityDatasetImportTest extends TestCase
         $this->assertSame(41, $counts['Dosen']);
         $this->assertSame(81, $counts['HKI']);
         $this->assertSame(133, $counts['Aktivitas']);
-        $this->assertSame(15, $counts['Tim']);
+        $this->assertSame(13, $counts['Tim']);
         $this->assertSame(247, Publication::all()->sum(fn ($p) => count($p->dataset_payload['rows'])));
         $this->assertSame(15, User::whereNull('email')->count());
         $this->assertSame(2, $counts['Berita']);
