@@ -26,7 +26,7 @@
     <link href="{{ asset('css/notifikasi.css') }}" rel="stylesheet">
     <link href="{{ asset('css/responsive.css') }}" rel="stylesheet">
     <link href="{{ asset('css/profile-photo.css') }}" rel="stylesheet">
-    @if (request()->routeIs('activities.*'))
+    @if (request()->routeIs('activities.*', 'hki.*'))
         <link href="{{ asset('css/activities.css') }}" rel="stylesheet">
     @endif
     @if ($dosenTheme)

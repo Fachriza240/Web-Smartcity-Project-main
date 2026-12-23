@@ -39,7 +39,7 @@ class RolePageAuditTest extends TestCase
         if ($role !== 'guest') {
             $this->actingAs(User::factory()->create(['role' => $role, 'registration_status' => 'approved']));
         }
-        $pages = ['/program-user', '/project-user', '/news-user', '/publication-user', '/aktivitas', '/mitra-user', '/team-user', '/cari?q=kosong'];
+        $pages = ['/program-user', '/project-user', '/news-user', '/publication-user', '/hki', '/aktivitas', '/mitra-user', '/team-user', '/cari?q=kosong'];
         if ($role === 'admin' || $role === 'content_creator') {
             $panel = $role === 'admin' ? 'admin' : 'creator';
             foreach (['programs', 'projects', 'news', 'partners'] as $resource) {
@@ -131,7 +131,7 @@ class RolePageAuditTest extends TestCase
             $this->actingAs($actor);
         }
 
-        $pages = ['/', '/about-user', '/program-user', '/project-user', '/news-user', '/publication-user', '/aktivitas', '/team-user', '/mitra-user', '/kontak', '/cari?q=Audit', '/biografi-user/'.$dosen->id];
+        $pages = ['/', '/about-user', '/program-user', '/project-user', '/news-user', '/publication-user', '/hki', '/aktivitas', '/team-user', '/mitra-user', '/kontak', '/cari?q=Audit', '/biografi-user/'.$dosen->id];
         $pages[] = route('news.show', $records['news']);
         $pages[] = route('publications.show', $records['publications']);
         $pages[] = route('hki.show', $records['hki']);
