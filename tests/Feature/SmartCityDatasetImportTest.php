@@ -25,6 +25,52 @@ class SmartCityDatasetImportTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_catatan_administratif_dihapus_tanpa_menghapus_anggota(): void
+    {
+        $row = \App\Support\DatasetNotes::cleanRow('Aktivitas', [
+            'K' => 'Periode sumber 2026 · Skema di CV: PKDN · Ketua tim Dr. Budi Santoso · Sumber: CV.pdf',
+            'Q' => 'Anggota tim sesuai sumber: Sari Dewi; Bima Pratama; Sumber: CV.pdf',
+        ]);
+        $this->assertNull($row['K']);
+        $this->assertStringContainsString('Sari Dewi', $row['Q']);
+        $this->assertStringContainsString('Bima Pratama', $row['Q']);
+        $this->assertStringContainsString('Dr. Budi Santoso', $row['Q']);
+        $this->assertStringNotContainsString('CV', $row['Q']);
+        $this->assertNull(\App\Support\DatasetNotes::participants('Sumber SINTA Garuda; Prosiding Internasional; Penulis pendamping.'));
+        $this->assertSame('Yasinta Rizki Amalia', \App\Support\DatasetNotes::participants('Yasinta Rizki Amalia'));
+        $this->assertSame('Sari Dewi, Bima Pratama', \App\Support\DatasetNotes::participants('No. permohonan EC00202248259 · Daftar inventor pada gambar terpotong: Sari Dewi, Bima Pratama. Perlu daftar lengkap.'));
+        $this->assertSame('Topik: literasi digital.', \App\Support\DatasetNotes::description('Skema dana internal; Topik: literasi digital.'));
+    }
+
+    public function test_impor_tambahan_mempertahankan_data_manual_dan_melengkapi_kolom_kosong(): void
+    {
+        Notification::fake();
+        $data = [
+            'Dosen' => [['_row' => 6, 'A' => 'Dosen Satu', 'B' => 'satu@telkomuniversity.ac.id', 'F' => 'Bio sumber']],
+            'Aktivitas' => [['_row' => 6, 'A' => 'Dosen Satu', 'C' => 'Riset awal', 'D' => 'Penelitian', 'E' => '2026', 'K' => 'Sumber: CV.pdf', 'Q' => 'Anggota Sumber']],
+        ];
+        $importer = app(SmartCityDatasetImporter::class);
+        $importer->import($data);
+        $user = User::firstOrFail();
+        $user->update(['bio' => 'Bio manual']);
+        $activity = AktivitasDosen::firstOrFail();
+        $activity->update(['judul' => 'Judul manual', 'status' => 'Draft', 'external_contributors' => 'Anggota Lama', 'keterangan' => 'Skema di CV: PKDN']);
+        $data['Aktivitas'][0]['I'] = 'Mitra Baru';
+        $data['Aktivitas'][0]['Q'] = 'Bima Pratama';
+        $data['Aktivitas'][] = ['_row' => 7, 'A' => 'Dosen Satu', 'C' => 'Riset tambahan', 'D' => 'Penelitian', 'E' => '2026'];
+        $importer->import($data, preserveExisting: true);
+        $importer->import($data, preserveExisting: true);
+        $this->assertSame('Bio manual', $user->fresh()->bio);
+        $this->assertSame('Judul manual', $activity->fresh()->judul);
+        $this->assertSame('Draft', $activity->fresh()->status);
+        $this->assertSame('Mitra Baru', $activity->fresh()->mitra);
+        $this->assertNull($activity->fresh()->keterangan);
+        $this->assertStringContainsString('Anggota Lama', $activity->fresh()->external_contributors);
+        $this->assertSame(1, substr_count($activity->fresh()->external_contributors, 'Bima Pratama'));
+        $this->assertSame(2, AktivitasDosen::count());
+        $this->assertStringNotContainsString('CV.pdf', json_encode($activity->fresh()->dataset_payload));
+    }
+
     public function test_cleanup_hanya_menghapus_tim_contoh_yang_cocok_dengan_seeder(): void
     {
         Notification::fake();
@@ -44,25 +90,25 @@ class SmartCityDatasetImportTest extends TestCase
         $data = json_decode(file_get_contents(database_path('seeders/data/smartcity_dataset.json')), true);
         $importer = app(SmartCityDatasetImporter::class);
         $counts = $importer->import($data);
-        $this->assertSame(40, $counts['Dosen']);
-        $this->assertSame(66, $counts['HKI']);
+        $this->assertSame(41, $counts['Dosen']);
+        $this->assertSame(81, $counts['HKI']);
         $this->assertSame(133, $counts['Aktivitas']);
-        $this->assertSame(10, $counts['Tim']);
-        $this->assertSame(234, Publication::all()->sum(fn ($p) => count($p->dataset_payload['rows'])));
-        $this->assertSame(16, User::whereNull('email')->count());
+        $this->assertSame(15, $counts['Tim']);
+        $this->assertSame(247, Publication::all()->sum(fn ($p) => count($p->dataset_payload['rows'])));
+        $this->assertSame(15, User::whereNull('email')->count());
         $this->assertSame(2, $counts['Berita']);
         $this->assertSame(1, $counts['Program']);
         $this->assertSame(3, $counts['Proyek']);
         $this->assertSame(4, $counts['Mitra']);
         $this->assertSame(3, $counts['Statistik Proyek']);
         $this->assertSame($counts, $importer->import($data));
-        $this->assertSame(40, User::count());
+        $this->assertSame(41, User::count());
         $this->assertTrue(Team::whereNull('foto_path')->exists());
         $this->assertTrue(Hki::whereNull('nomor_sertifikat')->exists());
         $this->assertTrue(AktivitasDosen::whereNull('peran')->exists());
         Notification::assertNothingSent();
         $this->seed(DssKriteriaSeeder::class);
-        $this->assertSame(40, app(DssHitungService::class)->hitungSemua()['jumlah']);
+        $this->assertSame(41, app(DssHitungService::class)->hitungSemua()['jumlah']);
         $before = app(DssHitungService::class)->dosenYangDinilai()->count();
         Publication::create(['judul' => 'Karya mahasiswa luar Smart City', 'submission_type' => 'non_member', 'recommended_by' => 'Mahasiswa Luar', 'status' => 'Publish']);
         $this->assertSame($before, app(DssHitungService::class)->dosenYangDinilai()->count());

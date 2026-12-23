@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\File;
 
 class ImportSmartCityDataset extends Command
 {
-    protected $signature = 'smartcity:import-dataset {--apply} {--cleanup-demo}';
+    protected $signature = 'smartcity:import-dataset {--apply} {--cleanup-demo} {--replace-existing : Izinkan penggantian kolom yang sudah terisi}';
     protected $description = 'Impor snapshot spreadsheet CoE Smart City';
 
     public function handle(SmartCityDatasetImporter $importer): int
@@ -30,7 +30,7 @@ class ImportSmartCityDataset extends Command
         }
         $this->backup();
         $counts = DB::transaction(function () use ($importer, $sheets) {
-            $counts = $importer->import($sheets);
+            $counts = $importer->import($sheets, preserveExisting: ! $this->option('replace-existing'));
             if ($this->option('cleanup-demo')) {
                 $this->cleanupDemo();
             }

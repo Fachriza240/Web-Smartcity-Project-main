@@ -23,9 +23,11 @@ class SmartCityDatasetImporter
     private Collection $roster;
     private array $files = [];
     private array $galleries = [];
+    private bool $preserveExisting = false;
 
-    public function import(array $sheets): array
+    public function import(array $sheets, bool $preserveExisting = false): array
     {
+        $this->preserveExisting = $preserveExisting;
         foreach ($sheets as $tab => $rows) {
             $sheets[$tab] = array_map(fn ($row) => $this->cleanRow($tab, $row), $rows);
         }
@@ -70,7 +72,7 @@ class SmartCityDatasetImporter
                 $nip = $nip && preg_match('/^[0-9]{4,30}$/', $nip) ? $nip : null;
                 $payload = $this->payload('Dosen', $row);
                 $payload['rows'] = $group->keyBy('_row')->all();
-                $user->forceFill([
+                $user->forceFill($this->preserve($user, [
                     'dataset_key' => $key,
                     'dataset_payload' => $payload,
                     'fullname' => $this->text($row, 'A'),
@@ -80,7 +82,7 @@ class SmartCityDatasetImporter
                     'bio' => $this->text($row, 'F'),
                     'foto' => $this->file($row, 'G'),
                     'nip' => $nip,
-                ] + \App\Support\DosenProfile::source($row))->save();
+                ] + \App\Support\DosenProfile::source($row)))->save();
                 $this->roster->put($this->nameKey($row['A']), $user);
             }
             $counts['Dosen'] = $this->roster->count();
@@ -161,7 +163,7 @@ class SmartCityDatasetImporter
                     'linkedin' => $this->file($row, 'H'),
                     'instagram' => $this->text($row, 'I'),
                     'github' => $this->text($row, 'J'),
-                    'urutan' => $this->integer($row, 'K'),
+                    'urutan' => $this->integer($row, 'K') ?? $record->urutan ?? 0,
                     'status' => 'Publish',
                 ]);
             }
@@ -237,12 +239,47 @@ class SmartCityDatasetImporter
         if ($record->exists && $record->smartcity_contributors) {
             $data['smartcity_contributors'] = array_values(array_unique(array_merge($record->smartcity_contributors, $data['smartcity_contributors'] ?? [])));
         }
+        if ($record->exists && array_key_exists('external_contributors', $data)) {
+            $data['external_contributors'] = \App\Support\DatasetNotes::merge(
+                \App\Support\DatasetNotes::participants($record->external_contributors),
+                $data['external_contributors'] ?? null
+            );
+        }
         $payload = $record->dataset_payload ?? $this->payload($tab, $row);
-        $payload['rows'][(string) $row['_row']] = $row;
+        foreach ($payload['rows'] ?? [] as $number => $source) {
+            $payload['rows'][$number] = $this->cleanRow($tab, $source);
+        }
+        $previous = $payload['rows'][(string) $row['_row']] ?? [];
+        $payload['rows'][(string) $row['_row']] = $this->preserveExisting
+            ? array_replace($row, array_filter($previous, fn ($value) => $value !== null && $value !== ''))
+            : $row;
+        $data = $this->preserve($record, $data);
+        if ($tab === 'Aktivitas' && $record->exists && $this->preserveExisting) {
+            $data['keterangan'] = \App\Support\DatasetNotes::description($record->keterangan)
+                ?? $this->text($row, 'K');
+        }
         $record->forceFill($data + [
             'dataset_key' => $record->dataset_key ?? sha1($tab . ':' . $row['_row']),
             'dataset_payload' => $payload,
         ])->save();
+    }
+
+    private function preserve($record, array $data): array
+    {
+        if (! $this->preserveExisting || ! $record->exists) {
+            return $data;
+        }
+        foreach ($data as $field => $value) {
+            if (in_array($field, ['dataset_key', 'dataset_payload', 'smartcity_contributors', 'external_contributors'], true)) {
+                continue;
+            }
+            $existing = $record->getAttribute($field);
+            if ($existing !== null && $existing !== '' && $existing !== []) {
+                $data[$field] = $existing;
+            }
+        }
+
+        return $data;
     }
 
     private function payload(string $tab, array $row): array
@@ -259,21 +296,7 @@ class SmartCityDatasetImporter
 
     private function cleanRow(string $tab, array $row): array
     {
-        $internal = ['Berita' => 'F', 'Program' => 'F', 'Proyek' => 'J'];
-        if (isset($internal[$tab])) {
-            unset($row[$internal[$tab]]);
-        }
-        $participants = ['Publikasi' => 'R', 'HKI' => 'O', 'Aktivitas' => 'Q'];
-        if (isset($participants[$tab])) {
-            $key = $participants[$tab];
-            if (preg_match('/sumber\s*:|sumber (profil|tambahan)|\bCV\b|tanggal terbit sumber|penulis (pendamping|pertama|utama)|catatan (internal|verifikasi)|konfirmasi|spreadsheet|file LitMas|no\.\s*permohonan/iu', (string) ($row[$key] ?? ''))) {
-                $row[$key] = null;
-            }
-        }
-        if ($tab === 'Aktivitas' && preg_match('/sumber\s*:|periode sumber|status sumber|jenis sumber|\bCV\b|spreadsheet|konfirmasi|tidak dilengkapi|judul serupa/iu', (string) ($row['K'] ?? ''))) {
-            $row['K'] = null;
-        }
-        return $row;
+        return \App\Support\DatasetNotes::cleanRow($tab, $row);
     }
 
     private function text(array $row, string $key): ?string
