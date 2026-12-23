@@ -21,5 +21,5 @@
     @endforeach
 </div>
 <script id="ketuaChartData" type="application/json">@json($charts)</script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="{{ asset('vendor/chart.js/chart.umd.js') }}"></script>
 <script src="{{ asset('js/ketua-charts.js') }}"></script>

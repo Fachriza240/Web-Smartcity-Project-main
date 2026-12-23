@@ -1,5 +1,13 @@
 # Audit halaman dan interaksi
 
+## Pemulihan aset antarmuka
+
+Pada commit dasar `0592adb`, Bootstrap, font ikon, AOS, dan Chart.js masih dimuat melalui CDN. Jika aset tersebut gagal dimuat, navbar dapat menjadi daftar vertikal dan tata letak kehilangan aturan grid. Distribusi resmi dengan versi yang sama kini tersedia di `public/vendor` beserta lisensinya, dan seluruh layout merujuk aset lokal tersebut.
+
+`LocalFrontendAssetsTest` memeriksa referensi aset pada lima role, halaman login dan error, serta keberadaan font yang dirujuk CSS. Pengujian ini bersama audit halaman dan form lulus: 29 tes, 5.942 assertion. Beranda hasil render Laravel juga ditinjau melalui browser tersembunyi pada lebar 1920 dan 390 px; navbar desktop, ikon, dan susunan konten ponsel tampil kembali. Pratinjau memakai data pengujian, sehingga jumlah konten berbeda dari database situs.
+
+Tes kontrol lintas 204 snapshot lulus setelah penantian modal mengikuti peristiwa selesai animasi Bootstrap. Pengulangan seluruh tes aturan CSS dihentikan karena berjalan lama; hasil suite tersebut belum dinyatakan lulus pada perubahan ini.
+
 Hasil pengujian langsung melalui browser pada aplikasi Laravel yang berjalan tercatat di [LIVE-AUDIT.md](LIVE-AUDIT.md), termasuk batas pengujian dan cara menjalankan lingkungan terpisah.
 
 Audit backend mencakup 192 kombinasi halaman dan role: tamu 20, admin 56, content creator 31, dosen 45, dan ketua 40. Halaman berisi data, daftar kosong, tujuan link internal, rute form, dan target tombol diperiksa menggunakan SQLite sementara.

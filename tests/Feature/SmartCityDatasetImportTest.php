@@ -46,13 +46,16 @@ class SmartCityDatasetImportTest extends TestCase
     {
         Notification::fake();
         $data = [
-            'Dosen' => [['_row' => 6, 'A' => 'Dosen Satu', 'B' => 'satu@telkomuniversity.ac.id', 'F' => 'Bio sumber']],
+            'Dosen' => [['_row' => 6, 'A' => 'Dosen Satu', 'B' => null, 'F' => 'Bio sumber']],
             'Aktivitas' => [['_row' => 6, 'A' => 'Dosen Satu', 'C' => 'Riset awal', 'D' => 'Penelitian', 'E' => '2026', 'K' => 'Sumber: CV.pdf', 'Q' => 'Anggota Sumber']],
         ];
         $importer = app(SmartCityDatasetImporter::class);
         $importer->import($data);
         $user = User::firstOrFail();
         $user->update(['bio' => 'Bio manual']);
+        $passwordBefore = $user->getRawOriginal('password');
+        $loginBefore = $user->skip_login_confirmation;
+        $data['Dosen'][0]['B'] = 'satu@telkomuniversity.ac.id';
         $activity = AktivitasDosen::firstOrFail();
         $activity->update(['judul' => 'Judul manual', 'status' => 'Draft', 'external_contributors' => 'Anggota Lama', 'keterangan' => 'Skema di CV: PKDN']);
         $data['Aktivitas'][0]['I'] = 'Mitra Baru';
@@ -61,6 +64,9 @@ class SmartCityDatasetImportTest extends TestCase
         $importer->import($data, preserveExisting: true);
         $importer->import($data, preserveExisting: true);
         $this->assertSame('Bio manual', $user->fresh()->bio);
+        $this->assertSame('satu@telkomuniversity.ac.id', $user->fresh()->email);
+        $this->assertSame($passwordBefore, $user->fresh()->getRawOriginal('password'));
+        $this->assertSame($loginBefore, $user->fresh()->skip_login_confirmation);
         $this->assertSame('Judul manual', $activity->fresh()->judul);
         $this->assertSame('Draft', $activity->fresh()->status);
         $this->assertSame('Mitra Baru', $activity->fresh()->mitra);

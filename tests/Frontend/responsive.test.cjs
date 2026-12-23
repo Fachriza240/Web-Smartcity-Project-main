@@ -31,7 +31,7 @@ function render(role, url, width) {
     const css = [...doc.querySelectorAll('link[rel="stylesheet"], style')].map(element => {
         if (element.tagName === 'STYLE') return element.textContent;
         const url = new URL(element.href, 'http://localhost');
-        if (url.pathname.startsWith('/css/')) return fs.readFileSync(path.join(root, 'public', url.pathname), 'utf8');
+        if (url.pathname.startsWith('/css/') || url.pathname === '/vendor/bootstrap/css/bootstrap.min.css') return fs.readFileSync(path.join(root, 'public', url.pathname), 'utf8');
         if (url.href.includes('bootstrap@5.3.3/dist/css/bootstrap.min.css')) {
             return fs.readFileSync(modules ? path.join(modules, 'bootstrap/dist/css/bootstrap.css') : require.resolve('bootstrap/dist/css/bootstrap.css'), 'utf8');
         }

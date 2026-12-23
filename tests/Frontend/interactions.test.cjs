@@ -2,6 +2,17 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { open, pages, pause } = require('./helpers.cjs');
 
+function transition(element, eventName, action) {
+    return new Promise((resolve, reject) => {
+        const timer = setTimeout(() => reject(new Error('Missing Bootstrap event: ' + eventName)), 2000);
+        element.addEventListener(eventName, () => {
+            clearTimeout(timer);
+            resolve();
+        }, { once: true });
+        action();
+    });
+}
+
 test('all exported role pages initialize without JavaScript errors', async () => {
     for (const page of pages) {
         const state = await open(page.role, page.url);
@@ -42,11 +53,9 @@ test('controls on every exported page open their targets and cancel actions safe
             }
             for (const button of doc.querySelectorAll('[data-bs-toggle="modal"]')) {
                 const modal = doc.querySelector(button.dataset.bsTarget);
-                button.click();
-                await pause(20);
+                await transition(modal, 'shown.bs.modal', () => button.click());
                 assert.equal(modal.classList.contains('show'), true, context);
-                modal.querySelector('[data-bs-dismiss="modal"]').click();
-                await pause(20);
+                await transition(modal, 'hidden.bs.modal', () => modal.querySelector('[data-bs-dismiss="modal"]').click());
                 assert.equal(modal.classList.contains('show'), false, context);
                 counts.modals++;
             }

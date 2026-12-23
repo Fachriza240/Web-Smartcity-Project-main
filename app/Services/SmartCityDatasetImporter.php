@@ -60,7 +60,7 @@ class SmartCityDatasetImporter
                         'last_login_at' => $email ? now() : null,
                     ]);
                 } elseif (! $user->email && $email) {
-                    $user->forceFill([
+                    $user->forceFill($this->preserveExisting ? ['email' => $email] : [
                         'email' => $email,
                         'password' => 'Aa123456!!',
                         'skip_login_confirmation' => true,

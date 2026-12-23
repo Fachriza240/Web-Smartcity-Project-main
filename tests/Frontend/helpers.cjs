@@ -43,7 +43,7 @@ async function open(role, url, options = {}) {
     w.HTMLFormElement.prototype.requestSubmit = function (button) {
         this.dispatchEvent(new w.SubmitEvent('submit', { bubbles: true, cancelable: true, submitter: button }));
     };
-    w.eval(fs.readFileSync(modules ? path.join(modules, 'bootstrap/dist/js/bootstrap.bundle.js') : require.resolve('bootstrap/dist/js/bootstrap.bundle.js'), 'utf8'));
+    w.eval(fs.readFileSync(path.join(root, 'public/vendor/bootstrap/js/bootstrap.bundle.min.js'), 'utf8'));
     for (const script of w.document.querySelectorAll('script')) {
         if (script.type === 'application/json') continue;
         if (script.src) {
