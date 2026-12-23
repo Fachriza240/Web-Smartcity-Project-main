@@ -15,18 +15,18 @@
             </header>
 
             <nav class="dsn-tabs" aria-label="Jenis konten">
-                @foreach (['program'=>'Program', 'proyek'=>'Proyek', 'mitra'=>'Mitra'] as $catalog => $catalogLabel)
-                    <a href="{{ route('dosen.katalog.index', $catalog) }}" class="dsn-tabs__item {{ $active === $catalog ? 'active' : '' }}" @if ($active === $catalog) aria-current="page" @endif>{{ $catalogLabel }}</a>
+                @foreach ([
+                    'publikasi' => ['Publikasi', 'bi-journal-text', route('dosen.publikasi.index')],
+                    'hki' => ['HKI', 'bi-award', route('dosen.hki.index')],
+                    'aktivitas' => ['Aktivitas', 'bi-clipboard-data', route('dosen.aktivitas.index')],
+                    'program' => ['Program', 'bi-calendar-event', route('dosen.katalog.index', 'program')],
+                    'proyek' => ['Proyek', 'bi-kanban', route('dosen.katalog.index', 'proyek')],
+                    'mitra' => ['Mitra', 'bi-people', route('dosen.katalog.index', 'mitra')],
+                ] as $key => [$tabLabel, $tabIcon, $tabUrl])
+                    <a href="{{ $tabUrl }}" class="dsn-tabs__item {{ $active === $key ? 'active' : '' }}" @if ($active === $key) aria-current="page" @endif>
+                        <i class="bi {{ $tabIcon }}" aria-hidden="true"></i> {{ $tabLabel }}
+                    </a>
                 @endforeach
-                <a href="{{ route('dosen.publikasi.index') }}" class="dsn-tabs__item {{ $active === 'publikasi' ? 'active' : '' }}" @if ($active === 'publikasi') aria-current="page" @endif>
-                    <i class="bi bi-journal-text" aria-hidden="true"></i> Publikasi
-                </a>
-                <a href="{{ route('dosen.hki.index') }}" class="dsn-tabs__item {{ $active === 'hki' ? 'active' : '' }}" @if ($active === 'hki') aria-current="page" @endif>
-                    <i class="bi bi-award" aria-hidden="true"></i> HKI
-                </a>
-                <a href="{{ route('dosen.aktivitas.index') }}" class="dsn-tabs__item {{ $active === 'aktivitas' ? 'active' : '' }}" @if ($active === 'aktivitas') aria-current="page" @endif>
-                    <i class="bi bi-clipboard-data" aria-hidden="true"></i> Aktivitas
-                </a>
             </nav>
 
             {{ $slot }}

@@ -1,3 +1,121 @@
+.dsn-hub {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 1080px;
+    margin: 0 auto;
+}
+
+.dsn-hub__card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+}
+
+.dsn-hub__top {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.dsn-hub__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    background: var(--primary-soft);
+    color: var(--primary-blue);
+    font-size: 20px;
+}
+
+.dsn-hub__title {
+    margin: 0 0 2px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.dsn-hub__text {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #5b6b80;
+}
+
+.dsn-hub__count {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.dsn-hub__waiting {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #fff4d6;
+    color: #7a5200;
+    font-size: 12px;
+}
+
+.dsn-hub__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.dsn-hub__actions .sc-btn {
+    justify-content: center;
+}
+
+.dsn-hub__empty {
+    max-width: 1080px;
+    margin: 0 auto 20px;
+    text-align: center;
+    font-size: 14px;
+}
+
+@media (max-width: 991.98px) {
+    .dsn-hub {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 575.98px) {
+    .dsn-hub {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+html[data-theme="dark"] .dsn-hub__card {
+    background: var(--dsn-surface);
+}
+
+html[data-theme="dark"] .dsn-hub__icon {
+    color: var(--dsn-link);
+}
+
+html[data-theme="dark"] .dsn-hub__text {
+    color: var(--text-gray);
+}
+
+html[data-theme="dark"] .dsn-hub__waiting {
+    background: #3c321d;
+    color: #fde68a;
+}
+
 .sc-theme-toggle {
     flex-shrink: 0;
 }
