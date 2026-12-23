@@ -21,7 +21,7 @@
                         </select>
                     @else
                         <input class="form-control" id="catalog-{{ $name }}" name="{{ $name }}{{ $type === 'multiple' ? '[]' : '' }}" type="{{ $type === 'multiple' ? 'file' : $type }}" @if ($type === 'multiple') multiple accept="image/*" @elseif ($type === 'file' && $name !== 'dokumen') accept="image/*" @elseif ($type !== 'file') value="{{ old($name, $record->$name) }}" @endif @if ($name === $titleField) required minlength="3" maxlength="100" @endif>
-                        @if (in_array($type, ['file', 'multiple'], true))<div class="form-text">{{ $name === 'dokumen' ? 'Dokumen maksimal 20 MB.' : 'Gambar maksimal 4 MB per berkas.' }} Unggahan baru menggantikan berkas sebelumnya.</div>@endif
+                        @if (in_array($type, ['file', 'multiple'], true))<div class="form-text">{{ $name === 'dokumen' ? 'Dokumen maksimal 20 MB.' : ($type === 'multiple' ? 'Maksimal 10 gambar, 4 MB per berkas.' : 'Gambar maksimal 4 MB per berkas.') }} Unggahan baru menggantikan berkas sebelumnya.</div>@endif
                     @endif
                     @error($name)<div class="text-danger">{{ $message }}</div>@enderror
                 </div>

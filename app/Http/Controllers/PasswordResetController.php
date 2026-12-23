@@ -23,17 +23,13 @@ class PasswordResetController extends Controller
         ]);
 
         try {
-            $status = Password::sendResetLink([User::emailCredential($data['email'])]);
+            Password::sendResetLink([User::emailCredential($data['email'])]);
         } catch (TransportExceptionInterface $e) {
             report($e);
 
             return back()->withInput()->withErrors([
                 'email' => 'Email reset password gagal dikirim karena gangguan server email. Silakan coba beberapa saat lagi atau hubungi Admin.',
             ]);
-        }
-
-        if ($status === Password::RESET_THROTTLED) {
-            return back()->withInput()->withErrors(['email' => __($status)]);
         }
 
         return back()->with('success', 'Jika email tersebut terdaftar, tautan reset password telah dikirim. Silakan periksa kotak masuk email Anda.');
@@ -50,7 +46,7 @@ class PasswordResetController extends Controller
     public function update(Request $request)
     {
         $data = $request->validate([
-            'token' => ['required', 'string'],
+            'token' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email:rfc', 'min:6', 'max:254'],
             'password' => ['required', 'string', 'min:8', 'max:64', 'confirmed'],
         ]);

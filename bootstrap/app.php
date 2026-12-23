@@ -4,6 +4,8 @@ use App\Http\Middleware\EnsureAccountActive;
 use App\Http\Middleware\EnsureRole;
 use App\Http\Middleware\EnsureUserApproved;
 use App\Http\Middleware\ResolveRolePaths;
+use App\Http\Middleware\SanitizeInput;
+use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -27,7 +29,10 @@ return Application::configure(basePath: dirname(__DIR__))
             'approved' => EnsureUserApproved::class,
         ]);
 
+        $middleware->append(SecurityHeaders::class);
+
         $middleware->web(append: [
+            SanitizeInput::class,
             EnsureAccountActive::class,
             \App\Http\Middleware\EnsureKetuaReadOnly::class,
             ResolveRolePaths::class,
@@ -45,6 +50,8 @@ return Application::configure(basePath: dirname(__DIR__))
         });
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        $exceptions->dontFlash(['password_konfirmasi']);
+
         $exceptions->render(function (HttpException $e, Request $request) {
             if ($e->getStatusCode() !== 419 || $request->expectsJson()) {
                 return null;
@@ -79,6 +86,7 @@ return Application::configure(basePath: dirname(__DIR__))
                     'current_password',
                     'password',
                     'password_confirmation',
+                    'password_konfirmasi',
                     '_token',
                     '_method',
                 ]))

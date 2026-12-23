@@ -113,7 +113,7 @@ class TeamController extends Controller
             'foto' => ['nullable', 'image', 'max:4096'],
             'email' => ['nullable', 'email:rfc', 'min:6', 'max:254'],
             'telepon' => ['nullable', 'string', 'regex:/^[0-9+\-\s()]{6,20}$/'],
-            'linkedin' => ['nullable', 'url', 'max:500'],
+            'linkedin' => ['nullable', 'string', 'url:http,https', 'max:500'],
             'instagram' => ['nullable', 'string', 'regex:/^@?[A-Za-z0-9._]{1,30}$/'],
             'github' => ['nullable', 'string', 'regex:/^[A-Za-z0-9-]{1,39}$/'],
             'tipe' => ['nullable', Rule::in(Team::tipes())],

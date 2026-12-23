@@ -115,7 +115,7 @@ class ProjectController extends Controller
             'kategori' => ['nullable', 'string', 'min:2', 'max:100', new SafeText],
             'partner' => ['nullable', 'string', 'min:2', 'max:200', new SafeText],
             'tahun' => ['nullable', 'integer', 'min:1900', 'max:' . (date('Y') + 1)],
-            'gallery' => ['nullable', 'array'],
+            'gallery' => ['nullable', 'array', 'max:10'],
             'gallery.*' => ['image', 'max:4096'],
             'dokumen' => ['nullable', 'file', 'mimes:pdf,doc,docx,ppt,pptx,xls,xlsx,zip,rar', 'max:20480'],
             'status' => ['nullable', Rule::in(Project::statuses())],

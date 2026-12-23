@@ -101,7 +101,7 @@ class PartnerController extends Controller
             'nama' => ['required', 'string', 'min:3', 'max:100', new SafeText],
             'deskripsi' => ['nullable', 'string', 'min:20', 'max:5000', new SafeText(false)],
             'logo' => ['nullable', 'image', 'max:4096'],
-            'website' => ['nullable', 'url', 'max:500'],
+            'website' => ['nullable', 'string', 'url:http,https', 'max:500'],
             'status' => ['nullable', Rule::in(Partner::statuses())],
             'urutan' => ['nullable', 'integer', 'min:0', 'max:9999'],
         ]);

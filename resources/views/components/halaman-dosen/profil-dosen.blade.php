@@ -73,6 +73,13 @@
                                 data-label="Email" data-rules="required|email|min:6|max:254">
                             <div class="field-error" data-error-for="email">@error('email'){{ $message }}@enderror</div>
                         </div>
+                        <div class="col-12" data-field>
+                            <label for="password_konfirmasi" class="form-label">Password untuk Mengubah Email</label>
+                            <input type="password" id="password_konfirmasi" name="password_konfirmasi" class="form-control @error('password_konfirmasi') is-invalid @enderror"
+                                autocomplete="current-password" maxlength="64" data-label="Password saat ini">
+                            <div class="form-text">Isi password saat ini hanya jika Anda mengubah email.</div>
+                            <div class="field-error" data-error-for="password_konfirmasi">@error('password_konfirmasi'){{ $message }}@enderror</div>
+                        </div>
                         <div class="col-md-4" data-field>
                             <label for="nip" class="form-label">NIP</label>
                             <input type="text" id="nip" name="nip" inputmode="numeric" class="form-control @error('nip') is-invalid @enderror"

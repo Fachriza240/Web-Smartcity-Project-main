@@ -79,7 +79,7 @@
            class="form-control @error('gallery') is-invalid @enderror @error('gallery.*') is-invalid @enderror"
            accept="image/*" multiple
            data-label="Foto galeri" data-rules="file:jpg,jpeg,png,webp,gif,bmp|filesize:4096">
-    <div class="form-text">Format JPG, PNG, WEBP, GIF, atau BMP, maksimal 4 MB per foto.</div>
+    <div class="form-text">Format JPG, PNG, WEBP, GIF, atau BMP, maksimal 10 foto dan 4 MB per foto.</div>
     @if ($project->exists && ! empty($project->gallery_paths))
         <div class="d-flex flex-wrap gap-2 mt-2">
             @foreach ($project->gallery_paths as $img)

@@ -45,6 +45,8 @@ class ProfileController extends Controller
             $request->merge(['email' => mb_strtolower(trim($originalEmail))]);
         }
 
+        $emailBerubah = $request->input('email') !== mb_strtolower((string) $user->email);
+
         try {
             $data = $request->validate([
                 ...\App\Support\DosenProfile::rules(),
@@ -56,6 +58,10 @@ class ProfileController extends Controller
                 'bio' => ['nullable', 'string', 'max:2000', new SafeText],
                 'bidang_penelitian' => ['nullable', 'string', 'max:500', new SafeText],
                 'foto' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+                'password_konfirmasi' => $emailBerubah ? ['required', 'string', 'current_password'] : ['nullable'],
+            ], [
+                'password_konfirmasi.required' => 'Masukkan password saat ini untuk mengubah email.',
+                'password_konfirmasi.current_password' => 'Password saat ini tidak sesuai.',
             ]);
         } catch (ValidationException $e) {
             $request->merge(['email' => $originalEmail]);
@@ -64,7 +70,7 @@ class ProfileController extends Controller
         }
 
         $data['fullname'] = preg_replace('/\s+/u', ' ', trim($data['fullname']));
-        unset($data['foto']);
+        unset($data['foto'], $data['password_konfirmasi']);
 
         app(PublicFileService::class)->save($user, $data, [
             'foto' => [$request->file('foto'), 'foto-users'],

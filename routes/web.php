@@ -49,15 +49,15 @@ Route::get('/team-user', [TeamController::class, 'index'])->name('teams.frontend
 Route::get('/biografi-user/{user?}', [BiografiController::class, 'user'])->whereNumber('user')->name('biografi.user');
 Route::view('/kontak', 'halaman-user.contact-user')->name('contact');
 Route::redirect('/contact', '/kontak', 301);
-Route::get('/cari', [SearchController::class, 'index'])->name('search');
+Route::get('/cari', [SearchController::class, 'index'])->middleware('throttle:60,1,cari')->name('search');
 
 Route::middleware('guest')->group(function () {
     Route::get('/registrasi', [AuthController::class, 'showRegister'])->name('registrasi');
-    Route::post('/registrasi', [AuthController::class, 'register']);
+    Route::post('/registrasi', [AuthController::class, 'register'])->middleware('throttle:60,1,registrasi');
     Route::get('/lupa-password', [PasswordResetController::class, 'request'])->name('password.request');
-    Route::post('/lupa-password', [PasswordResetController::class, 'email'])->name('password.email');
+    Route::post('/lupa-password', [PasswordResetController::class, 'email'])->middleware('throttle:6,10,lupa-password')->name('password.email');
     Route::get('/reset-password/{token}', [PasswordResetController::class, 'edit'])->name('password.reset');
-    Route::post('/reset-password', [PasswordResetController::class, 'update'])->name('password.update');
+    Route::post('/reset-password', [PasswordResetController::class, 'update'])->middleware('throttle:10,10,reset-password')->name('password.update');
 });
 
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -99,8 +99,8 @@ Route::middleware('approved')->group(function () {
     Route::get('/biografi-dosen/{user?}', [BiografiController::class, 'dosen'])->whereNumber('user')->name('biografi.dosen');
 
     Route::get('/profil-dosen', [ProfileController::class, 'show'])->name('profil.dosen');
-    Route::put('/profil-dosen', [ProfileController::class, 'update'])->name('profil.dosen.update');
-    Route::put('/profil-dosen/password', [ProfileController::class, 'updatePassword'])->name('profil.dosen.password'); 
+    Route::put('/profil-dosen', [ProfileController::class, 'update'])->middleware('throttle:20,1,profil')->name('profil.dosen.update');
+    Route::put('/profil-dosen/password', [ProfileController::class, 'updatePassword'])->middleware('throttle:10,1,ganti-password')->name('profil.dosen.password'); 
 
     Route::prefix('dosen')->name('dosen.')->middleware('role:dosen')->group(function () {
         Route::prefix('kelola/{entity}')->where(['entity'=>'program|proyek|mitra'])->name('katalog.')->controller(\App\Http\Controllers\DosenCatalogController::class)->group(function () {
@@ -221,8 +221,8 @@ Route::middleware(['auth', 'approved'])->prefix('{panel}')->where(['panel' => 'a
     });
 
     Route::get('/akun', [AdminAkunController::class, 'index'])->name('akun');
-    Route::put('/akun/email', [AdminAkunController::class, 'updateEmail'])->name('akun.email');
-    Route::put('/akun/password', [AdminAkunController::class, 'updatePassword'])->name('akun.password');
+    Route::put('/akun/email', [AdminAkunController::class, 'updateEmail'])->middleware('throttle:10,1,akun-email')->name('akun.email');
+    Route::put('/akun/password', [AdminAkunController::class, 'updatePassword'])->middleware('throttle:10,1,ganti-password')->name('akun.password');
 
     Route::get('/settings', [SettingsController::class, 'index'])->name('settings');
 });

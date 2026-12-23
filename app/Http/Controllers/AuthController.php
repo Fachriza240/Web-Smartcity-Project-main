@@ -38,6 +38,16 @@ class AuthController extends Controller
             ])
         );
 
+        $registerKey = 'registrasi:ip:' . hash('sha256', (string) $request->ip());
+
+        if (RateLimiter::tooManyAttempts($registerKey, 10)) {
+            $minutes = (int) ceil(RateLimiter::availableIn($registerKey) / 60);
+
+            return back()
+                ->withErrors(['email' => "Terlalu banyak registrasi dari jaringan ini. Coba kembali dalam {$minutes} menit."])
+                ->withInput($request->except(['password', 'password_confirmation', 'foto']));
+        }
+
         $data['fullname'] = $this->cleanName($data['fullname']);
         $data['role'] = $role;
         $data['registration_status'] = User::STATUS_PENDING;
@@ -51,6 +61,8 @@ class AuthController extends Controller
         app(PublicFileService::class)->save(new User, $data, [
             'foto' => [$request->file('foto'), 'foto-users'],
         ]);
+
+        RateLimiter::hit($registerKey, 600);
 
         $message = $role === 'dosen'
             ? 'Registrasi berhasil. Akun dosen Anda menunggu validasi admin.'
