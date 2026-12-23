@@ -274,18 +274,18 @@
     }
 
     .about-pillar-card__icon--inovasi {
-        background: rgba(115, 103, 240, 0.12);
-        color: #7367f0;
+        background: rgba(31, 78, 121, 0.12);
+        color: #1f4e79;
     }
 
     .about-pillar-card__icon--bisnis {
-        background: rgba(255, 183, 94, 0.15);
-        color: #ed8f03;
+        background: rgba(76, 141, 201, 0.2);
+        color: #28669d;
     }
 
     .about-pillar-card__icon--layanan {
-        background: rgba(0, 180, 219, 0.12);
-        color: #00b4db;
+        background: rgba(43, 109, 167, 0.14);
+        color: #3a7ab3;
     }
 
     .about-pillar-card__title {

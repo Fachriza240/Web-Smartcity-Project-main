@@ -34,7 +34,7 @@
 .activity-public__pagination nav { max-width: 100%; }
 .activity-public__breadcrumb { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
 .activity-public__breadcrumb a { color: var(--dsn-link, var(--primary, #2f6da4)); }
-html[data-theme="dark"] .sc-toggler__bar { background-color: var(--dsn-link, #93c5fd); }
+html[data-theme="dark"] .sc-toggler__bar { background-color: var(--dsn-link, #9cc5e8); }
 .activity-public__article { max-width: 1000px; margin-inline: auto; }
 .activity-public__article dt, .activity-public__article dd { overflow-wrap: anywhere; min-width: 0; }
 .activity-public a:focus-visible { outline: 3px solid var(--primary, #2f6da4); outline-offset: 4px; border-radius: 4px; }

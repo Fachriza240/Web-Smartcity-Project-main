@@ -258,6 +258,64 @@
         });
     }
 
+    function fitTable(table) {
+        var wrap = table.parentElement;
+        var width = wrap.clientWidth;
+
+        if (!width) {
+            return;
+        }
+
+        table.classList.remove('is-stacked', 'is-compact');
+
+        if (window.innerWidth < 768) {
+            table.classList.add('is-stacked');
+            return;
+        }
+
+        if (table.scrollWidth > width + 1) {
+            table.classList.add('is-compact');
+        }
+
+        if (table.scrollWidth > width + 1) {
+            table.classList.remove('is-compact');
+            table.classList.add('is-stacked');
+        }
+    }
+
+    function initTableFit() {
+        var tables = document.querySelectorAll('.data-table.is-stackable');
+
+        tables.forEach(function (table) {
+            fitTable(table);
+
+            if (typeof ResizeObserver === 'undefined') {
+                window.addEventListener('resize', function () {
+                    fitTable(table);
+                });
+                return;
+            }
+
+            var lastWidth = table.parentElement.clientWidth;
+            new ResizeObserver(function () {
+                var width = table.parentElement.clientWidth;
+                if (width === lastWidth) {
+                    return;
+                }
+                lastWidth = width;
+                window.requestAnimationFrame(function () {
+                    fitTable(table);
+                });
+            }).observe(table.parentElement);
+        });
+
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(function () {
+                tables.forEach(fitTable);
+            });
+        }
+    }
+
     function initSwitchPanels() {
         document.querySelectorAll('input[data-switch]').forEach(function (radio) {
             radio.addEventListener('change', function () {
@@ -276,6 +334,7 @@
         initTheme();
         initSidebar();
         initTableLabels();
+        initTableFit();
         initSwitchPanels();
     });
 })();

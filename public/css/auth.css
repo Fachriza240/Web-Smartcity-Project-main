@@ -365,7 +365,7 @@ body.auth-body {
     justify-content: center;
     border: 0;
     background: transparent;
-    color: #94a3b8;
+    color: #5b6b80;
     font-size: 16px;
     cursor: pointer;
 }
@@ -377,8 +377,8 @@ body.auth-body {
 
 .auth-row {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
 }
 
 .auth-meta {
@@ -425,7 +425,7 @@ body.auth-body {
     border: 1px solid #d6e7f8;
     font-size: 12.5px;
     line-height: 1.5;
-    color: #3a5f86;
+    color: #28669d;
 }
 
 .auth-note i {
@@ -515,7 +515,7 @@ body.auth-body {
 
 .auth-status__icon--pending {
     background: #fef9c3;
-    color: #ca8a04;
+    color: #a16207;
 }
 
 .auth-status__icon--rejected {
@@ -559,7 +559,7 @@ body.auth-body {
 
 .auth-status__badge--rejected {
     background: #fef2f2;
-    color: var(--auth-danger);
+    color: #b91c1c;
 }
 
 .auth-status__badge--approved {
@@ -608,6 +608,19 @@ body.auth-body {
 
     .auth-caption {
         font-size: 15px;
+    }
+}
+
+@media (max-width: 860px) {
+    .auth-caption {
+        left: 24px;
+        right: 24px;
+        bottom: 112px;
+    }
+
+    .auth-badges {
+        left: 24px;
+        right: 24px;
     }
 }
 
@@ -681,4 +694,13 @@ body.auth-body {
     clip: rect(0, 0, 0, 0) !important;
     white-space: nowrap !important;
     border: 0 !important;
+}
+
+.auth-body input[type="checkbox"],
+.auth-body input[type="radio"] {
+    accent-color: var(--auth-primary);
+}
+
+.auth-field input::placeholder {
+    text-overflow: ellipsis;
 }

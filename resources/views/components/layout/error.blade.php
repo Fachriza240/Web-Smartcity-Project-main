@@ -18,11 +18,11 @@
     <link href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.min.css') }}" rel="stylesheet">
     <style>
         :root {
-            --err-blue: #4c8dc9;
-            --err-blue-dark: #3a7ab3;
-            --err-deep: #1b3f72;
+            --err-blue: #2b6da7;
+            --err-blue-dark: #1f4e79;
+            --err-deep: #1f4e79;
             --err-text: #2c3e55;
-            --err-muted: #6b7a8c;
+            --err-muted: #5b6b80;
         }
 
         * {
@@ -47,7 +47,7 @@
             padding: 40px 32px;
             border-radius: 20px;
             background: #fff;
-            box-shadow: 0 20px 50px rgba(27, 63, 114, 0.12);
+            box-shadow: 0 20px 50px rgba(31, 78, 121, 0.12);
             text-align: center;
         }
 

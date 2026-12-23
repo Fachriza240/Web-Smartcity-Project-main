@@ -42,7 +42,7 @@
         -webkit-overflow-scrolling: touch;
     }
 
-    .adm-body .table-responsive > .data-table:not(.is-stackable) {
+    .adm-body .table-responsive > .data-table:not(.is-stacked) {
         width: 100%;
         min-width: 640px;
     }
@@ -366,12 +366,12 @@
 }
 
 @media (max-width: 767.98px) {
-    .adm-body .data-table.is-stackable td.data-table__primary {
+    .adm-body .data-table.is-stacked td.data-table__primary {
         display: block;
         padding-bottom: 12px;
     }
 
-    .adm-body .data-table.is-stackable td.data-table__primary::before {
+    .adm-body .data-table.is-stacked td.data-table__primary::before {
         display: block;
         margin-bottom: 6px;
     }
@@ -414,7 +414,7 @@
         padding: 16px;
     }
 
-    .adm-body .data-table.is-stackable td {
+    .adm-body .data-table.is-stacked td {
         grid-template-columns: 76px minmax(0, 1fr);
         min-width: 0;
     }
@@ -546,4 +546,113 @@
         flex: 1 1 auto;
         min-height: 44px;
     }
+}
+
+.adm-body .data-table:not(.is-stacked) :is(th, td, .adm-cell, .adm-cell *) {
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+}
+
+.adm-body :is(.btn, .badge, .adm-stat__label, .adm-stat__num, .card-title, .adm-info-list li > *) {
+    overflow-wrap: break-word;
+    word-break: normal;
+}
+
+.adm-body .d-flex.justify-content-between > strong:not(:first-child) {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+#konten-utama .table-responsive > .table :is(th, td) {
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+#konten-utama .table-responsive > .table .text-end {
+    white-space: nowrap;
+}
+
+.prog-card .prog-card__desc {
+    color: rgba(255, 255, 255, 0.96);
+}
+
+.proj-carousel-wrap .carousel-item .carousel-caption {
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.85));
+}
+
+@media (min-width: 768px) {
+    .adm-body .card-body > form.row[method="GET"] > [class*="col-md-"] {
+        flex: 1 1 170px;
+        width: auto;
+        max-width: 100%;
+    }
+
+    .adm-body .card-body > form.row[method="GET"] > [class*="col-md-"]:first-child {
+        flex-basis: 270px;
+    }
+
+    .adm-body .card-body > form.row[method="GET"] > [class*="col-md-"]:has(> .btn) {
+        flex: 0 1 auto;
+        min-width: 130px;
+    }
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .adm-body .row > .col-6.col-lg-3 {
+        flex: 1 1 210px;
+        width: auto;
+        max-width: 33.3334%;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .adm-body .adm-topbar__title {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        font-size: 15px;
+        line-height: 1.25;
+        white-space: normal;
+    }
+}
+
+.adm-body [class*="col-md-"] > .btn.w-100 {
+    min-width: max-content;
+    padding-inline: 8px;
+}
+
+.adm-body .data-table .badge {
+    font-size: 11px;
+}
+
+@media (max-width: 575.98px) {
+    .sc-search-page__form input {
+        flex: 0 0 50px;
+        width: 100%;
+    }
+}
+
+.adm-body .data-table:not(.is-stacked) td[data-label="Email"],
+.adm-body .data-table:not(.is-stacked) td[data-label="Email"] .adm-cell {
+    min-width: 150px;
+    overflow-wrap: anywhere !important;
+}
+
+@media (min-width: 768px) and (max-width: 1199.98px) {
+    .adm-body .card-body > form.row > .col-md-2:has(> .btn.w-100) {
+        flex: 0 0 auto;
+        width: auto;
+    }
+}
+
+.adm-body .data-table.is-compact th {
+    padding: 10px 8px;
+    letter-spacing: 0.2px;
+    white-space: normal;
+    vertical-align: bottom;
+}
+
+.adm-body .data-table.is-compact td {
+    padding: 12px 8px;
+    font-size: 13px;
 }

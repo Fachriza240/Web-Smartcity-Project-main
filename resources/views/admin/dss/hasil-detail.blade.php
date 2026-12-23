@@ -206,6 +206,7 @@
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
+                    layout: { padding: 10 },
                     plugins: { legend: { display: false } },
                     scales: {
                         r: {
@@ -214,7 +215,15 @@
                             ticks: { stepSize: 25, color: teks, backdropColor: 'transparent' },
                             grid: { color: garis },
                             angleLines: { color: garis },
-                            pointLabels: { color: teks, font: { size: 11 } }
+                            pointLabels: {
+                                color: teks,
+                                font: function (context) {
+                                    return { size: context.chart.width < 340 ? 9 : 11 };
+                                },
+                                callback: function (label) {
+                                    return this.chart.width < 420 ? label.split(' ') : label;
+                                }
+                            }
                         }
                     }
                 }

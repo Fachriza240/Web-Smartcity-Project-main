@@ -138,20 +138,20 @@ html[data-theme="dark"] {
     --bg-soft: #1b2638;
     --bg-light: #1b2638;
     --primary-soft: #23354e;
-    --sc-primary: #93c5fd;
+    --sc-primary: #9cc5e8;
     --danger: #fda4af;
     --success: #86efac;
     --dsn-surface: #172033;
-    --dsn-link: #93c5fd;
+    --dsn-link: #9cc5e8;
     --bs-body-color: #e2e8f0;
     --bs-body-bg: #172033;
     --bs-secondary-color: #b5c2d3;
     --bs-emphasis-color: #f1f5f9;
     --bs-border-color: #334155;
-    --bs-link-color: #93c5fd;
-    --bs-link-color-rgb: 147, 197, 253;
-    --bs-link-hover-color: #bfdbfe;
-    --bs-link-hover-color-rgb: 191, 219, 254;
+    --bs-link-color: #9cc5e8;
+    --bs-link-color-rgb: 156, 197, 232;
+    --bs-link-hover-color: #c3ddf3;
+    --bs-link-hover-color-rgb: 195, 221, 243;
     color-scheme: dark;
 }
 
@@ -360,4 +360,48 @@ html[data-theme="dark"] :is(.dsn-table td, .dsn-form-actions,
         height: 36px;
         padding: 6px;
     }
+}
+
+html[data-theme="dark"] :is(.info-card__icon, .about-desc__floating-icon,
+.about-pillar-card__icon, .about-visimisi__card--misi .about-visimisi__icon,
+.sc-contact-card__icon:not(.sc-contact-card__icon--wa), .sc-result__icon,
+.proj-card__partner, .proj-card__partner i, .sc-filter-icon,
+.sc-empty a:not(.sc-btn), .about-desc__highlight-item i,
+.sc-partner-logo-placeholder i, .mitra-card__logo-placeholder i, .sc-fakta__list i,
+.about-desc li > i, .about-visimisi__card--misi li > i) {
+    color: var(--dsn-link);
+}
+
+html[data-theme="dark"] .sc-search-page__form input {
+    color: var(--ink);
+    background: var(--bg-soft);
+    border-color: var(--line);
+}
+
+html[data-theme="dark"] .sc-search-page__form input::placeholder {
+    color: var(--text-gray);
+    opacity: 1;
+}
+
+html[data-theme="dark"] :is(.proj-card__img-placeholder, .pub-article__img-placeholder,
+.news-article__img-placeholder, .prog-card__img-placeholder) {
+    background: linear-gradient(135deg, #23354e, #172033);
+}
+
+html[data-theme="dark"] :is(.proj-card__img-placeholder, .pub-article__img-placeholder,
+.news-article__img-placeholder, .prog-card__img-placeholder) i {
+    color: var(--dsn-link);
+}
+
+html[data-theme="dark"] .sc-btn-wa__icon {
+    color: var(--dsn-link);
+    background: var(--primary-soft);
+}
+
+html[data-theme="dark"] .sc-toggler__bar {
+    background: var(--dsn-link);
+}
+
+html[data-theme="dark"] .dsn-form-head {
+    border-color: var(--line);
 }
