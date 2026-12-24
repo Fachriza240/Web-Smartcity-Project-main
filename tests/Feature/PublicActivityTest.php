@@ -22,7 +22,10 @@ class PublicActivityTest extends TestCase
             if ($role !== null) {
                 $this->actingAs(User::factory()->create(['role'=>$role, 'registration_status'=>'approved']));
             }
-            $this->get('/aktivitas')->assertOk()->assertSee('Kegiatan Publik Smart City')->assertDontSee('Draft Tidak Boleh Tampil');
+            $this->get('/aktivitas')->assertOk()->assertSee('Kegiatan Publik Smart City')
+                ->assertSee('Dosen Smart City yang terlibat')->assertSee('Dosen Anggota Publik')
+                ->assertSee('Dosen non-Smart City / mahasiswa yang terlibat')->assertSee('Mahasiswa Publik')
+                ->assertDontSee('Draft Tidak Boleh Tampil')->assertDontSee('Catatan internal yang tidak boleh tampil');
             $this->get('/aktivitas/' . $published->id)->assertOk()->assertSee('Dosen Anggota Publik')->assertSee('Mahasiswa Publik')->assertDontSee('Catatan internal yang tidak boleh tampil');
             $this->get('/aktivitas/' . $draft->id)->assertNotFound();
         }

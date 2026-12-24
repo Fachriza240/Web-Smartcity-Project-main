@@ -28,6 +28,8 @@
     overflow: hidden;
 }
 .activity-public__card p { font-size: .95rem; }
+.activity-public__contributors strong { display: block; margin-bottom: 4px; color: var(--ink, #13243b); }
+.activity-public__external { white-space: pre-wrap; }
 .activity-public__pillars, .activity-public__sdgs { color: var(--dsn-link, var(--primary, #2f6da4)); }
 .activity-public__detail { margin-top: auto; padding-top: 16px; color: var(--dsn-link, var(--primary, #2f6da4)); font-weight: 700; }
 .activity-public__pagination { margin-top: 28px; overflow-wrap: anywhere; }

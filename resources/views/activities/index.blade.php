@@ -22,7 +22,14 @@
                         <article class="activity-public__card">
                             <div class="activity-public__meta"><span>{{ $activity->label_jenis ?: 'Aktivitas' }}</span>@if ($activity->tahun !== null)<span>{{ $activity->tahun }}</span>@endif</div>
                             <h2><a href="{{ route('activities.show', $activity) }}">{{ $activity->judul }}</a></h2>
-                            <p class="activity-public__owner">{{ $activity->participantNames($dosens)->implode('; ') ?: $activity->owner_name }}</p>
+                            <p class="activity-public__owner activity-public__contributors">
+                                <strong>Dosen Smart City yang terlibat</strong>
+                                {{ $activity->participantNames($dosens)->implode('; ') ?: $activity->owner_name }}
+                            </p>
+                            <p class="activity-public__owner activity-public__contributors">
+                                <strong>Dosen non-Smart City / mahasiswa yang terlibat</strong>
+                                <span class="activity-public__external">{{ $activity->external_contributors ?: '-' }}</span>
+                            </p>
                             @if ($activity->mitra)<p><strong>Mitra:</strong> {{ \Illuminate\Support\Str::limit($activity->mitra, 160) }}</p>@endif
                             @if ($activity->label_bidang !== '-')<p class="activity-public__pillars">{{ $activity->label_bidang }}</p>@endif
                             @if ($activity->sdgs)<p class="activity-public__sdgs">{{ collect($activity->sdgs)->map(fn ($id) => 'SDG ' . $id)->implode(' · ') }}</p>@endif
