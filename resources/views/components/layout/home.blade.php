@@ -977,6 +977,7 @@
                     </div>
                     <div class="sc-akt__text">
                         Pengembangan Lembaga dan SDM
+                        <br><small>Penguatan kelembagaan dan kompetensi SDM</small>
                     </div>
                 </div>
             </div>
@@ -1027,7 +1028,7 @@
                 <div class="sc-fakta__num">
                     <span class="js-counter" data-target="{{ $statistik['proyek'] }}">0</span><span class="plus">+</span>
                 </div>
-                <div class="sc-fakta__lbl">Jumlah Proyek</div>
+                <div class="sc-fakta__lbl">Jumlah Proyek &amp; Produk</div>
             </div>
 
             <div>

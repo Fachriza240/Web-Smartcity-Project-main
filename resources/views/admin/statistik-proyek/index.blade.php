@@ -48,7 +48,7 @@
             </form>
 
             <div class="form-text mt-3">
-                Angka <strong>Jumlah Proyek</strong> di beranda dihitung otomatis dari total Proyek Internasional dan Proyek Nasional.
+                Angka <strong>Jumlah Proyek &amp; Produk</strong> di beranda dihitung otomatis dari total Proyek Internasional, Proyek Nasional, dan Produk Unggulan.
                 Produk Unggulan tidak ikut dihitung sebagai proyek. Kosongkan kolom urutan agar data ditempatkan di urutan paling akhir.
             </div>
         </div>

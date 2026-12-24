@@ -30,10 +30,7 @@ class SiteStats
 
     public static function proyek(): int
     {
-        return StatistikProyek::whereIn('tipe', [
-            StatistikProyek::TIPE_INTERNASIONAL,
-            StatistikProyek::TIPE_NASIONAL,
-        ])->count();
+        return StatistikProyek::whereIn('tipe', StatistikProyek::tipeKeys())->count();
     }
 
     public static function program(): int
