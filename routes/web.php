@@ -235,4 +235,5 @@ Route::middleware(['auth', 'role:ketua', 'approved'])->prefix('ketua')->name('ke
     Route::get('/dss', [\App\Http\Controllers\KetuaController::class, 'dss'])->name('dss');
     Route::get('/dss/{id}', [\App\Http\Controllers\KetuaController::class, 'hasil'])->whereNumber('id')->name('hasil');
     Route::get('/akun', [\App\Http\Controllers\KetuaController::class, 'akun'])->name('akun');
+    Route::put('/akun/password', [\App\Http\Controllers\KetuaController::class, 'updatePassword'])->middleware('throttle:10,1,ganti-password')->name('akun.password');
 });

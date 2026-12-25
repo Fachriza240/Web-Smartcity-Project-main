@@ -15,7 +15,7 @@ class EnsureKetuaReadOnly
         }
         abort_unless($request->user()->registration_status === User::STATUS_APPROVED, 403);
         $name = (string) $request->route()?->getName();
-        if (in_array($name, ['login.masuk', 'logout'], true)) {
+        if (in_array($name, ['login.masuk', 'logout', 'ketua.akun.password'], true)) {
             return $next($request);
         }
         abort_unless($request->isMethodSafe(), 403, 'Ketua Smart City hanya memiliki akses baca.');

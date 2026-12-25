@@ -81,7 +81,7 @@ class KetuaReadOnlyTest extends TestCase
         $this->get('/ketua/data/publikasi/' . Publication::first()->id)->assertOk()->assertSee('Mahasiswa Eksternal');
         $this->get('/ketua/dss')->assertOk()->assertSee('Peringkat Dosen')->assertSee('SDG terkait')->assertSee('Matriks perbandingan aktif')->assertSee('1,0000')->assertDontSee('Hitung Ulang')->assertDontSee('Simpan');
         $this->get('/ketua/dss/' . $dosen->id)->assertOk()->assertSee($dosen->fullname);
-        $this->get('/ketua/akun')->assertOk()->assertSee($ketua->email)->assertDontSee('name="password"', false);
+        $this->get('/ketua/akun')->assertOk()->assertSee($ketua->email)->assertSee('name="password"', false)->assertDontSee('name="email"', false);
         $this->get('/ketua/data/users')->assertNotFound();
         $this->get('/ketua/data/dosen/' . $ketua->id)->assertNotFound();
         $this->assertSame($before, DssHasil::first()->getAttributes());
@@ -108,6 +108,33 @@ class KetuaReadOnlyTest extends TestCase
         $this->get('/')->assertOk();
         $this->assertSame(0, Publication::count());
         $this->assertSame(0, Program::count());
+    }
+
+    public function test_ketua_dapat_mengganti_password_sendiri(): void
+    {
+        $ketua = $this->ketua();
+        $ketua->forceFill(['password'=>'Lama12345!'])->save();
+        $this->actingAs($ketua)->from('/ketua/akun');
+        $this->put('/ketua/akun/password', ['current_password'=>'Salah12345!', 'password'=>'Baru12345!', 'password_confirmation'=>'Baru12345!'])->assertRedirect('/ketua/akun')->assertSessionHasErrorsIn('akunPassword', 'current_password');
+        $this->put('/ketua/akun/password', ['current_password'=>'Lama12345!', 'password'=>'Baru12345!', 'password_confirmation'=>'Beda12345!'])->assertSessionHasErrorsIn('akunPassword', 'password');
+        $this->put('/ketua/akun/password', ['current_password'=>'Lama12345!', 'password'=>'Lama12345!', 'password_confirmation'=>'Lama12345!'])->assertSessionHasErrorsIn('akunPassword', 'password');
+        $this->assertTrue(Hash::check('Lama12345!', $ketua->fresh()->password));
+        $this->put('/ketua/akun/password', ['current_password'=>'Lama12345!', 'password'=>'Baru12345!', 'password_confirmation'=>'Baru12345!', 'role'=>'admin', 'email'=>'lain@example.com'])->assertRedirect('/ketua/akun')->assertSessionHas('success');
+        $segar = $ketua->fresh();
+        $this->assertTrue(Hash::check('Baru12345!', $segar->password));
+        $this->assertSame('ketua', $segar->role);
+        $this->assertSame($ketua->email, $segar->email);
+    }
+
+    public function test_jalur_ganti_password_ketua_ditolak_untuk_peran_lain(): void
+    {
+        $isi = ['current_password'=>'Lama12345!', 'password'=>'Baru12345!', 'password_confirmation'=>'Baru12345!'];
+        $this->put('/ketua/akun/password', $isi)->assertRedirect(route('login'));
+        foreach (['admin', 'dosen', 'content_creator'] as $role) {
+            $user = User::factory()->create(['role'=>$role, 'password'=>'Lama12345!', 'registration_status'=>'approved']);
+            $this->actingAs($user)->put('/ketua/akun/password', $isi)->assertForbidden();
+            $this->assertTrue(Hash::check('Lama12345!', $user->fresh()->password));
+        }
     }
 
     public function test_peran_lain_tidak_dapat_membuka_panel_ketua_dan_tidak_bisa_mendaftar_sebagai_ketua(): void

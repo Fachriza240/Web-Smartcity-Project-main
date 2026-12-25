@@ -7,6 +7,7 @@ use App\Models\DssAhp;
 use App\Models\DssHasil;
 use App\Models\DssKriteria;
 use App\Models\Publication;
+use App\Models\TrustedDevice;
 use App\Services\DssLaporanService;
 use App\Support\KetuaData;
 use Illuminate\Http\Request;
@@ -83,5 +84,33 @@ class KetuaController extends Controller
     public function akun(Request $request)
     {
         return view('ketua.akun', ['user'=>$request->user()]);
+    }
+
+    public function updatePassword(Request $request)
+    {
+        $user = $request->user();
+
+        $data = $request->validateWithBag('akunPassword', [
+            'current_password' => ['required', 'string', 'current_password'],
+            'password' => ['required', 'string', 'min:8', 'max:64', 'confirmed', 'different:current_password'],
+        ], [
+            'current_password.current_password' => 'Password saat ini tidak sesuai.',
+            'password.different' => 'Password baru harus berbeda dari password saat ini.',
+            'password.confirmed' => 'Konfirmasi password baru tidak cocok.',
+        ], [
+            'current_password' => 'Password saat ini',
+            'password' => 'Password baru',
+        ]);
+
+        $user->forceFill([
+            'password' => $data['password'],
+            'remember_token' => Str::random(60),
+        ])->save();
+
+        TrustedDevice::forgetFor($user);
+
+        $request->session()->regenerate();
+
+        return redirect()->route('ketua.akun')->with('success', 'Password berhasil diperbarui.');
     }
 }
