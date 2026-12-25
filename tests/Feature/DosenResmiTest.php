@@ -14,7 +14,7 @@ class DosenResmiTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_akun_dataset_langsung_login_dan_seeder_tidak_mereset_password_baru(): void
+    public function test_akun_dataset_wajib_konfirmasi_login_dan_seeder_tidak_mereset_password_baru(): void
     {
         Notification::fake();
         config(['login.email_confirmation' => true]);
@@ -24,14 +24,12 @@ class DosenResmiTest extends TestCase
         foreach ($rows as $row) {
             $user = User::where('email', $row['email'])->firstOrFail();
             $this->assertSame('approved', $user->registration_status);
-            $this->assertTrue($user->skip_login_confirmation);
             $this->assertTrue(Hash::check('Aa123456!!', $user->password));
             $this->post('/login', ['email' => $user->email, 'password' => 'Aa123456!!'])
-                ->assertRedirect(route('beranda.dosen'));
-            $this->assertAuthenticatedAs($user);
-            $this->post('/logout');
+                ->assertRedirect(route('login.konfirmasi.menunggu'));
+            $this->assertGuest();
+            Notification::assertSentTo($user, LoginConfirmationNotification::class);
         }
-        Notification::assertNothingSent();
         $first = User::firstOrFail();
         $first->password = 'SandiBaruMandiri123';
         $first->save();
