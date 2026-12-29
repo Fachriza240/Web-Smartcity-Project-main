@@ -14,14 +14,19 @@
     @error('foto')<div class="photo-picker__error">{{ $message }}</div>@enderror
 
     <dialog class="photo-cropper" data-photo-dialog aria-labelledby="{{ $id }}-crop-title" aria-describedby="{{ $id }}-crop-help">
-        <h2 id="{{ $id }}-crop-title" class="photo-cropper__title">Atur foto profil</h2>
-        <p id="{{ $id }}-crop-help" class="photo-picker__help">Geser foto untuk mengatur posisi. Gunakan penggeser untuk memperbesar. Area lingkaran menunjukkan tampilan foto profil.</p>
-        <div class="photo-cropper__stage">
-            <canvas width="640" height="640" data-photo-canvas tabindex="0" role="img" aria-label="Area pangkas foto. Geser dengan mouse atau sentuhan, atau gunakan tombol panah untuk mengatur posisi."></canvas>
+        <div class="photo-cropper__header">
+            <h2 id="{{ $id }}-crop-title" class="photo-cropper__title">Atur foto profil</h2>
+            <button type="button" class="photo-picker__button photo-cropper__close" data-photo-cancel aria-label="Tutup pangkas foto">&times;</button>
         </div>
-        <label for="{{ $id }}-zoom" class="photo-picker__label">Perbesar foto</label>
-        <input id="{{ $id }}-zoom" type="range" min="1" max="4" step="0.01" value="1" data-photo-zoom>
-        <p class="photo-picker__error" role="alert" data-crop-error></p>
+        <div class="photo-cropper__body">
+            <p id="{{ $id }}-crop-help" class="photo-picker__help">Geser foto untuk mengatur posisi. Gunakan penggeser untuk memperbesar. Area lingkaran menunjukkan tampilan foto profil.</p>
+            <div class="photo-cropper__stage">
+                <canvas width="640" height="640" data-photo-canvas tabindex="0" role="img" aria-label="Area pangkas foto. Geser dengan mouse atau sentuhan, atau gunakan tombol panah untuk mengatur posisi."></canvas>
+            </div>
+            <label for="{{ $id }}-zoom" class="photo-picker__label">Perbesar foto</label>
+            <input id="{{ $id }}-zoom" type="range" min="1" max="4" step="0.01" value="1" data-photo-zoom>
+            <p class="photo-picker__error" role="alert" data-crop-error></p>
+        </div>
         <div class="photo-cropper__actions">
             <button type="button" class="photo-picker__button" data-photo-reset>Atur ulang</button>
             <button type="button" class="photo-picker__button" data-photo-cancel>Batal</button>

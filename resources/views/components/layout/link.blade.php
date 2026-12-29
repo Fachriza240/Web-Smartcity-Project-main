@@ -50,6 +50,7 @@
     <script src="{{ asset('vendor/aos/aos.js') }}"></script>
     <script src="{{ asset('js/profile-photo.js') }}"></script>
     <script src="{{ asset('js/validation.js') }}"></script>
+    <script src="{{ asset('js/long-select.js') }}"></script>
     <script src="{{ asset('js/main.js') }}"></script>
 </body>
 

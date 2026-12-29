@@ -129,8 +129,9 @@
 
     .proj-list__grid {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 28px;
+        align-items: start;
     }
 
     .proj-card {
@@ -225,7 +226,36 @@
         color: var(--text-gray);
         line-height: 1.7;
         font-family: "Lato", sans-serif;
-        flex: 1;
+    }
+
+    .proj-card__expand {
+        align-self: flex-start;
+        border: 0;
+        background: transparent;
+        padding: 0;
+        color: var(--primary-blue);
+        text-align: left;
+        text-decoration: underline;
+    }
+
+    .proj-description .modal-title,
+    .proj-description .modal-body {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .proj-description .modal-title {
+        font-size: 1.15rem;
+        line-height: 1.5;
+    }
+
+    .proj-description .btn-close {
+        flex-shrink: 0;
+    }
+
+    .proj-description__content {
+        white-space: pre-wrap;
+        line-height: 1.7;
     }
 
     .proj-card__partner {
@@ -287,7 +317,7 @@
 
     @media (max-width: 991px) {
         .proj-list__grid {
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
         .proj-carousel-wrap .carousel-image-container,
@@ -298,7 +328,7 @@
 
     @media (max-width: 576px) {
         .proj-list__grid {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
         }
 
         .proj-carousel-wrap .carousel-image-container,
@@ -445,6 +475,12 @@
                             <p class="proj-card__desc">
                                 {{ \Illuminate\Support\Str::limit($project->deskripsi ?? '', 140) }}
                             </p>
+                            @if (mb_strlen($project->deskripsi ?? '') > 140)
+                                <button type="button" class="proj-card__expand mb-3" data-bs-toggle="modal"
+                                        data-bs-target="#project-description-{{ $project->id }}" aria-haspopup="dialog">
+                                    Deskripsi lengkap
+                                </button>
+                            @endif
 
                             @if($project->partner)
                                 <div class="proj-card__partner">
@@ -465,6 +501,27 @@
                     </div>
                 @endforeach
             </div>
+            @foreach ($projects as $project)
+                @if (mb_strlen($project->deskripsi ?? '') > 140)
+                    <div class="modal fade proj-description" id="project-description-{{ $project->id }}" tabindex="-1"
+                         aria-labelledby="project-description-title-{{ $project->id }}" aria-hidden="true">
+                        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h2 class="modal-title" id="project-description-title-{{ $project->id }}" tabindex="0">{{ $project->judul }}</h2>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup deskripsi"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <p class="proj-description__content mb-0">{{ $project->deskripsi }}</p>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Tutup</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                @endif
+            @endforeach
         </div>
     </section>
 

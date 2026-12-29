@@ -7,8 +7,8 @@
         <label for="judul" class="form-label">Judul Proyek <span class="text-danger">*</span></label>
         <input type="text" id="judul" name="judul" class="form-control @error('judul') is-invalid @enderror"
                value="{{ old('judul', $project->judul) }}" required
-               data-label="Judul" data-rules="required|min:3|max:100|safe">
-        <div class="form-text">Minimal 3 karakter, maksimal 100 karakter.</div>
+               data-label="Judul" data-rules="required|min:3|max:255|safe">
+        <div class="form-text">Minimal 3 karakter, maksimal 255 karakter.</div>
         @error('judul')<div class="invalid-feedback d-block" data-error-for="judul">{{ $message }}</div>@enderror
     </div>
     <div class="col-md-4 mb-3" data-field>

@@ -109,7 +109,7 @@ class ProjectController extends Controller
     public function validatedData(Request $request, ?Project $project = null): array
     {
         $data = $request->validate([
-            'judul' => ['required', 'string', 'min:3', 'max:100', new SafeText],
+            'judul' => ['required', 'string', 'min:3', 'max:255', new SafeText],
             'thumbnail' => ['nullable', 'image', 'max:4096'],
             'deskripsi' => ['nullable', 'string', 'min:20', 'max:5000', new SafeText(false)],
             'kategori' => ['nullable', 'string', 'min:2', 'max:100', new SafeText],

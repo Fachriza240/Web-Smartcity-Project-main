@@ -1,5 +1,30 @@
 .sc-notif__head {
     justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.sc-notif__text,
+.sc-notif__time,
+.sc-notif__head-title {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.sc-notif.dropdown-menu.show {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - var(--sc-nav-h) - 24px);
+    max-height: calc(100dvh - var(--sc-nav-h) - 24px);
+}
+
+.sc-notif__head,
+.sc-notif__foot {
+    flex-shrink: 0;
+}
+
+.sc-notif__list {
+    min-height: 0;
+    overscroll-behavior: contain;
 }
 
 .sc-notif__head-title {

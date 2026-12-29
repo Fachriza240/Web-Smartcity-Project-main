@@ -97,7 +97,7 @@ class RolePageAuditTest extends TestCase
         }
         $records['projects']->update(['tahun' => 2026, 'kategori' => 'Pengembangan Infrastruktur dan Teknologi Kota Cerdas', 'partner' => $longName]);
         $records['partners']->update(['website' => 'https://example.com/'.$token]);
-        $records['teams']->update(['jabatan' => 'Koordinator Pengembangan Infrastruktur dan Kolaborasi Penelitian', 'bidang' => $longTitle, 'email' => $dosen->email]);
+        $records['teams']->update(['jabatan' => 'Koordinator Pengembangan Infrastruktur dan Kolaborasi Penelitian', 'bidang' => $longTitle, 'email' => $dosen->email, 'foto_path' => 'img/projects/simbasa-international-2026/workshop-youtube.jpg']);
         $records['publications']->update(['tahun' => 2026, 'penulis' => $longName.', '.$longName, 'penerbit' => $longTitle]);
         $records['hki']->update(['judul_sertifikat' => $longTitle.' '.$token, 'nomor_sertifikat' => $token, 'pencipta' => $longName.', '.$longName, 'tgl_terbit' => '2026-12-18']);
         $records['aktivitas-dosen']->update(['tahun' => 2026, 'mitra' => $longTitle, 'peran' => 'Ketua Peneliti']);
@@ -107,7 +107,7 @@ class RolePageAuditTest extends TestCase
         $records['news']->update(['konten' => '<p>'.str_repeat($longTitle.' ', 8).$token.'</p>']);
         $records['publications']->update(['abstrak' => str_repeat($longTitle.' ', 8).$token, 'doi' => '10.1234/'.$token]);
         $records['aktivitas-dosen']->update(['keterangan' => str_repeat($longTitle.' ', 8).$token, 'external_contributors' => $longName.', '.$longName]);
-        $dosen->update(['bio' => str_repeat($longTitle.' ', 8).$token, 'bidang_penelitian' => $longTitle]);
+        $dosen->update(['bio' => str_repeat($longTitle.' ', 8).$token, 'bidang_penelitian' => $longTitle, 'foto' => 'img/projects/simbasa-international-2026/workshop-youtube.jpg']);
         foreach ([
             'FORMULASI STRATEGI PENGEMBANGAN BISNIS MENGGUNAKAN METODE QUANTITATIVE STRATEGIC PLANNING MATRIX PADA PT KIN GAZIZ KONSTRUKSI INDONESIA',
             'FORMULATING VALUE PROPOSITION AND BUSINESS MODEL USING BUSINESS MODEL CANVAS AND VALUE PROPOSITION CANVAS: A CASE STUDY OF YUNAMU COFFEE SHOP',

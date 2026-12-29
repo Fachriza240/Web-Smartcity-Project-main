@@ -28,8 +28,8 @@ return [
         'youtube' => [
             'label' => 'YouTube',
             'icon' => 'bi-youtube',
-            'handle' => null,
-            'url' => null,
+            'handle' => '@SmartCity-d5m8h',
+            'url' => 'https://www.youtube.com/@SmartCity-d5m8h',
         ],
     ],
     'maps_embed' => 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d308.19127022138946!2d107.6324650888854!3d-6.972871838821734!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e9adee34340b%3A0x9e4b78b59e959180!2sUnit%20Laboratorium%20Fakultas%20Ilmu%20Terapan%2C%20Universitas%20Telkom!5e1!3m2!1sid!2sid!4v1789373187360!5m2!1sid!2sid',

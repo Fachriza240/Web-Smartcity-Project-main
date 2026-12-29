@@ -18,15 +18,17 @@
 
 <body class="auth-body">
     @if (session('error') && ! request()->routeIs('login'))
-        <div class="auth-alert auth-alert-error" role="alert" style="position:fixed;top:16px;left:50%;transform:translateX(-50%);width:calc(100% - 32px);max-width:560px;z-index:2000">
+        <div class="auth-alert auth-alert-error auth-alert--floating" role="alert">
             <i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i>
-            <span>{{ session('error') }}</span>
+            <span class="auth-alert__message">{{ session('error') }}</span>
+            <button type="button" class="auth-alert__close" data-auth-alert-close aria-label="Tutup notifikasi">&times;</button>
         </div>
     @endif
 
     {{ $slot }}
 
     <script src="{{ asset('js/validation.js') }}"></script>
+    <script src="{{ asset('js/long-select.js') }}"></script>
     <script src="{{ asset('js/auth.js') }}"></script>
 </body>
 

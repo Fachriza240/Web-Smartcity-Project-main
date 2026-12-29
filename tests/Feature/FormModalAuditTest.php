@@ -44,6 +44,7 @@ class FormModalAuditTest extends TestCase
                 'fullname' => $text,
                 'email' => $email,
                 'rejection_reason' => $message,
+                'foto' => 'img/projects/simbasa-international-2026/workshop-youtube.jpg',
             ]));
         }
         $input = array_fill_keys(['fullname', 'judul', 'penulis', 'prodi', 'fakultas', 'bio', 'abstrak', 'deskripsi', 'alasan'], $text);

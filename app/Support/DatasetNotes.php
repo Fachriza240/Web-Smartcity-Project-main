@@ -27,7 +27,6 @@ class DatasetNotes
         }
         if ($tab === 'Aktivitas') {
             $notes = $row['K'] ?? null;
-            // Names embedded in an import note remain available as participants.
             if (preg_match('/Ketua tim\s*:?\s*([^·\r\n]+)/iu', $notes ?? '', $match)) {
                 $row['Q'] = self::merge($row['Q'] ?? null, 'Ketua tim: ' . trim($match[1]));
             }
@@ -45,7 +44,6 @@ class DatasetNotes
         if (! preg_match(self::INTERNAL, $value)) {
             return $value;
         }
-        // Keep an activity topic when it follows the administrative funding note.
         if (preg_match('/Topik(?: yang sebelumnya ditulis di Subjenis)?\s*:\s*(.+)$/iu', $value, $match)) {
             return 'Topik: ' . trim($match[1]);
         }

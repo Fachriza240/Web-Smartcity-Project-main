@@ -151,6 +151,7 @@
                             <span class="sc-avatar-btn__name">{{ \Illuminate\Support\Str::words($user->fullname, 2, '') }}</span>
                         </button>
                         <ul class="dropdown-menu dropdown-menu-end sc-dropdown sc-dropdown--account" aria-labelledby="userDropdown">
+                            <li class="sc-account-identity"><strong>{{ $user->fullname }}</strong><span>{{ $user->email }}</span></li>
                             <li><a class="dropdown-item" href="{{ route('profil.dosen') }}"><i class="bi bi-person" aria-hidden="true"></i> Profil</a></li>
                             <li><a class="dropdown-item" href="{{ route('dosen.publikasi.index') }}"><i class="bi bi-folder2-open" aria-hidden="true"></i> Konten Saya</a></li>
                             <li>

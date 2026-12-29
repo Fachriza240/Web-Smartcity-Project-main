@@ -52,6 +52,7 @@
     <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ asset('js/profile-photo.js') }}"></script>
     <script src="{{ asset('js/validation.js') }}"></script>
+    <script src="{{ asset('js/long-select.js') }}"></script>
     <script src="{{ asset('js/admin.js') }}"></script>
 </body>
 

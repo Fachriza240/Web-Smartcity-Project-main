@@ -139,7 +139,7 @@
                 $hasError = (int) session('tolak_id') === (int) $user->id;
             @endphp
             <div class="modal fade" id="tolak-{{ $user->id }}" tabindex="-1" aria-labelledby="tolak-title-{{ $user->id }}" aria-hidden="true" @if ($hasError) data-show-on-load @endif>
-                <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
                     <form class="modal-content" action="{{ route('admin.validasi.reject', $user->id) }}" method="POST" novalidate data-validate>
                         @csrf
                         <div class="modal-header">

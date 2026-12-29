@@ -72,5 +72,11 @@
     document.addEventListener('DOMContentLoaded', function () {
         initRoleSwitch();
         initPasswordToggle();
+        document.querySelectorAll('[data-auth-alert-close]').forEach(function (button) {
+            button.addEventListener('click', function () {
+                var alert = button.closest('.auth-alert');
+                if (alert) { alert.remove(); }
+            });
+        });
     });
 })();

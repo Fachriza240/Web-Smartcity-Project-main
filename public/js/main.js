@@ -183,6 +183,9 @@
 
     function initFlash() {
         document.querySelectorAll('.flash-stack--floating .alert').forEach(function (alert) {
+            if (alert.textContent.trim().length > 240) {
+                return;
+            }
             window.setTimeout(function () {
                 if (typeof bootstrap !== 'undefined' && document.body.contains(alert)) {
                     bootstrap.Alert.getOrCreateInstance(alert).close();

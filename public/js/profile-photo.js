@@ -166,7 +166,7 @@
             draw();
         });
         root.querySelector('[data-photo-reset]').addEventListener('click', function () { if (image && !busy) { resetPosition(); } });
-        root.querySelector('[data-photo-cancel]').addEventListener('click', cancel);
+        root.querySelectorAll('[data-photo-cancel]').forEach(function (button) { button.addEventListener('click', cancel); });
         dialog.addEventListener('cancel', function (event) { event.preventDefault(); cancel(); });
 
         apply.addEventListener('click', function () {

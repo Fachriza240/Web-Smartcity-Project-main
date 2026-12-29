@@ -1,3 +1,134 @@
+.select-full-value {
+    margin: 6px 0 0;
+    max-width: 100%;
+    min-width: 0;
+    font-size: .8125rem;
+    line-height: 1.5;
+    color: inherit;
+    overflow-wrap: anywhere;
+}
+
+.dropdown-menu .dropdown-item,
+.dropdown-menu .adm-dropdown__head,
+.sc-account-identity {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.sc-account-identity {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 12px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+    font-size: .8125rem;
+}
+
+.sc-account-identity span {
+    font-size: .75rem;
+}
+
+.alert-flash__text {
+    overflow-wrap: anywhere;
+    max-height: min(40vh, 18rem);
+    max-height: min(40dvh, 18rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+
+.flash-stack--floating {
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+
+.flash-stack--floating .alert-flash {
+    flex-shrink: 0;
+}
+
+.auth-alert--floating {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 32px);
+    max-width: 560px;
+    z-index: 2000;
+}
+
+.auth-alert--floating .auth-alert__message {
+    flex: 1;
+    min-width: 0;
+    max-height: calc(100vh - 88px);
+    max-height: calc(100dvh - 88px);
+    overflow: auto;
+    overflow-wrap: anywhere;
+}
+
+.auth-alert__close {
+    flex: 0 0 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.auth-alert__close:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+@media (min-width: 1400px) {
+    .sc-dropdown--account {
+        width: 300px;
+        max-width: calc(100vw - 24px);
+    }
+}
+
+.modal .modal-header {
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.modal .modal-header .modal-title {
+    flex: 1;
+    min-width: 0;
+    max-height: min(30vh, 12rem);
+    max-height: min(30dvh, 12rem);
+    overflow: auto;
+    overflow-wrap: anywhere;
+}
+
+.modal .modal-header .btn-close {
+    flex-shrink: 0;
+    margin-left: 0;
+}
+
+.modal .modal-body {
+    min-width: 0;
+    min-height: 0;
+    overflow-wrap: anywhere;
+}
+
+.modal .modal-footer {
+    flex-shrink: 0;
+}
+
+.modal .modal-footer > * {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
 @media (max-width: 1399.98px) {
     .sc-navbar .navbar-collapse,
     .sc-navbar__right,

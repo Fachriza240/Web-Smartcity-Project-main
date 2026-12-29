@@ -58,9 +58,14 @@
     max-height: calc(100dvh - 24px);
     padding: 20px;
     box-sizing: border-box;
-    overflow: auto;
+    overflow: hidden;
     overscroll-behavior: contain;
 }
+.photo-cropper[open] { display: flex; flex-direction: column; }
+.photo-cropper__header { display: flex; align-items: flex-start; gap: 12px; flex-shrink: 0; }
+.photo-cropper__header .photo-cropper__title { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.photo-cropper__close { flex: 0 0 44px; padding: 0; font-size: 26px; line-height: 1; }
+.photo-cropper__body { min-height: 0; overflow: auto; overscroll-behavior: contain; padding-right: 4px; }
 .photo-cropper::backdrop { background: #020617bb; }
 .photo-cropper__title { font-size: 20px; font-weight: 700; color: inherit; margin: 0 0 8px; }
 .photo-cropper__stage { position: relative; width: min(100%, 340px); margin: 16px auto; }
@@ -68,7 +73,7 @@
 .photo-cropper__stage canvas:active { cursor: grabbing; }
 .photo-cropper__stage::after { content: ''; position: absolute; inset: 0; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px #0f172a; pointer-events: none; }
 .photo-cropper input[type="range"] { display: block; width: 100%; min-height: 40px; accent-color: #28669d; }
-.photo-cropper__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.photo-cropper__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; flex-shrink: 0; }
 .photo-cropper__actions > button { flex: 1 1 110px; }
 html[data-theme="dark"] .photo-picker__error { color: #fda4af; }
 @media (max-width: 359.98px) { .photo-cropper { padding: 14px; } }
